@@ -40,5 +40,5 @@
     "height": { "type": "string", "default": "" },
     "minHeight": { "type": "string", "default": "" }
   },
-  "editorScript": "file:./build/index.js"
+  "editorScript": "nodelogic-graph-builder-editor"
 }

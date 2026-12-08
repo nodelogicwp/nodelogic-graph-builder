@@ -111,7 +111,7 @@ function BoxStyleControls({ attributes = {}, setAttributes }) {
                 <TextControl __next40pxDefaultSize __nextHasNoMarginBottom label="Bottom" type="number" value={String(marginBottom ?? 0)} onChange={(value) => setAttributes({ marginBottom: Number(value) || 0 })} />
                 <TextControl __next40pxDefaultSize __nextHasNoMarginBottom label="Left" type="number" value={String(marginLeft ?? 0)} onChange={(value) => setAttributes({ marginLeft: Number(value) || 0 })} />
             </div>
-            <SelectControl
+            <SelectControl __nextHasNoMarginBottom
                 __next40pxDefaultSize
                 label="Background mode"
                 value={backgroundMode || 'default'}
@@ -120,7 +120,7 @@ function BoxStyleControls({ attributes = {}, setAttributes }) {
             />
             <TextControl __next40pxDefaultSize __nextHasNoMarginBottom label="Background color" value={String(backgroundColor || '')} onChange={(value) => setAttributes({ backgroundColor: value })} />
             <TextControl __next40pxDefaultSize __nextHasNoMarginBottom label="Border width (px)" type="number" value={String(borderWidth || 0)} onChange={(value) => setAttributes({ borderWidth: Number(value) || 0 })} />
-            <SelectControl __next40pxDefaultSize label="Border style" value={borderStyle || 'solid'} options={[{ label: 'Solid', value: 'solid' }, { label: 'Dotted', value: 'dotted' }, { label: 'Dashed', value: 'dashed' }, { label: 'Double', value: 'double' }]} onChange={(value) => setAttributes({ borderStyle: value })} />
+            <SelectControl __nextHasNoMarginBottom __next40pxDefaultSize label="Border style" value={borderStyle || 'solid'} options={[{ label: 'Solid', value: 'solid' }, { label: 'Dotted', value: 'dotted' }, { label: 'Dashed', value: 'dashed' }, { label: 'Double', value: 'double' }]} onChange={(value) => setAttributes({ borderStyle: value })} />
             <TextControl __next40pxDefaultSize __nextHasNoMarginBottom label="Border color" value={String(borderColor || '')} onChange={(value) => setAttributes({ borderColor: value })} />
             <TextControl __next40pxDefaultSize __nextHasNoMarginBottom label="Border radius (px)" type="number" value={String(borderRadius || 0)} onChange={(value) => setAttributes({ borderRadius: Number(value) || 0 })} />
             <TextControl __next40pxDefaultSize __nextHasNoMarginBottom label="Width" value={String(width || '')} onChange={(value) => setAttributes({ width: value })} />
@@ -205,7 +205,7 @@ export function SliderEdit({ attributes = {}, setAttributes }) {
                     <div className="slider-progress" style={{ width: `${pct}%`, background: trackProgressColor }} />
                 </div>
                 <input type="range" id={id || undefined} data-slider-id={id || undefined}
-                    min={safeMin} max={safeMax} value={numVal} className="slider" step={1} />
+                    min={safeMin} max={safeMax} value={numVal} className="slider" step={1} readOnly />
                 <div className="slider-thumb-value" style={{ color: thumbValueColor, background: thumbBackgroundColor, left: `calc(22px + (${pct / 100}) * (100% - 44px))`, top: '24px' }}>{numVal}</div>
             </div>
         </>
@@ -385,7 +385,7 @@ export function SeekbarEdit({ attributes = {}, setAttributes }) {
                     <div className="slider-progress" style={{ width: `${pct}%`, background: trackProgressColor }} />
                 </div>
                 <input type="range" id={id || undefined} data-slider-id={id || undefined}
-                    min={safeMin} max={safeMax} value={numVal} className="slider" step={1} />
+                    min={safeMin} max={safeMax} value={numVal} className="slider" step={1} readOnly />
                 <div className="slider-thumb-value" style={{ color: thumbValueColor, background: thumbBackgroundColor, left: `calc(22px + (${pct / 100}) * (100% - 44px))`, top: '24px' }}>{numVal}</div>
             </div>
         </>

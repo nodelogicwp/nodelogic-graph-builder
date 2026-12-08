@@ -2,9 +2,9 @@
 Contributors: nodelogicwp
 Tags: calculator, gutenberg, no-code, conditional logic, workflow builder
 Requires at least: 6.0
-Tested up to: 7.1
+Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.6.1
+Stable tag: 1.7.0
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -70,6 +70,20 @@ All modern browsers (Chrome, Firefox, Safari, Edge). The graph editor is optimiz
 
 == Changelog ==
 
+= 1.7.0 =
+* Compatibility: WordPress 7.2 (checked against its block editor, components, REST API and PHP 8.6 changes).
+* New: starter presets (block patterns in the "NodeLogic Presets" category). An inserted preset works right away, without opening the graph editor.
+* New: graphs are compiled when the page is saved, so a saved logic block always runs the latest graph. Save Graph in the editor also compiles (no separate Compile click).
+* New: the element blocks (Seekbar, Number Input, Text Input, Radio Group, Select, Checkbox, Label, Button Group, Trigger Group, Array List) are also available as Elementor widgets, and the Elementor logic editor lists them like Gutenberg blocks.
+* New: Blocksy integration. Logic blocks work inside Blocksy Content Blocks (hooks, popups, templates), and element blocks with default colors follow the Blocksy palette.
+* New: logic blocks also work in block theme templates, template parts and synced patterns.
+* New: rename a node with the "Node title" field in the side panel.
+* New: editor bridge for the NodeLogic PRO AI assistant (only used when PRO is active; no external requests from the free plugin).
+* Improved: a preset inserted twice on one page gets unique element IDs, and its graph is updated to match.
+* Improved: previews and drafts load their own graph for logged-in users; a refused graph request names the reason in the browser console.
+* Improved: block settings use the current WordPress control sizes (no deprecation warnings in the editor).
+* Fixed: the block editor script loads once per page instead of once per block (no "block is already registered" warnings, faster editor start).
+
 = 1.6.1 =
 * New: Array Get Item by Index node - retrieve array items by index (supports negative indices).
 * New: First Event Collector node - returns value from first triggered event in For Each subgraphs.
@@ -125,6 +139,9 @@ All modern browsers (Chrome, Firefox, Safari, Edge). The graph editor is optimiz
 * Added/kept readable source files in `src/` and documented source location
 
 == Upgrade Notice ==
+
+= 1.7.0 =
+Tested with WordPress 7.2. Adds starter presets, compile on save, Elementor element widgets and Blocksy support. Existing graphs keep working.
 
 = 1.6.1 =
 Adds new array and event nodes for advanced calculator workflows. Events can now trigger multiple times, and Event Processor accepts element types. Existing graphs keep working.

@@ -3,7 +3,7 @@
  * Plugin Name: NodeLogic Graph Builder
  * Description: Visual no-code calculator and workflow builder for Gutenberg blocks with conditional logic, dynamic content, and reusable presets.
  * Plugin URI: https://nodelogicwp.com
- * Version: 1.6.1
+ * Version: 1.7.0
  * Author: Volodymyr Diadiunov
  * Author URI: https://nodelogicwp.com
  * License: GPL-2.0-or-later
@@ -18,7 +18,7 @@ if (!defined('ABSPATH')) {
 }
 
 if (!defined('NODELOGIC_VERSION')) {
-    define('NODELOGIC_VERSION', '1.6.1');
+    define('NODELOGIC_VERSION', '1.7.0');
 }
 
 /**
@@ -85,6 +85,25 @@ if (!function_exists('nodelogic_find_elementor_logic_widget')) {
         }
 
         return null;
+    }
+}
+
+if (!function_exists('nodelogic_is_logic_source_viewable')) {
+    /**
+     * Whether graphs saved in posts of this type may be served to visitors.
+     * Public post types by default; integrations add types whose content is
+     * shown on public pages without being viewable itself (e.g. Blocksy
+     * Content Blocks), via the `nodelogic_logic_source_viewable` filter. The
+     * logic endpoint still requires the post to be published (or readable).
+     */
+    function nodelogic_is_logic_source_viewable(string $post_type): bool
+    {
+        // Content that is rendered on public pages without being a viewable
+        // post type itself: block theme templates / template parts (Site
+        // Editor) and synced patterns. Their logic is public wherever they are
+        // shown; the endpoint still requires the source to be published.
+        $rendered_on_pages = in_array($post_type, ['wp_template', 'wp_template_part', 'wp_block'], true);
+        return (bool) apply_filters('nodelogic_logic_source_viewable', $rendered_on_pages || is_post_type_viewable($post_type), $post_type);
     }
 }
 
@@ -169,7 +188,7 @@ add_action('rest_api_init', function () {
             $can_read_unpublished = $post && current_user_can('read_post', $post_id);
             if (
                 !$post
-                || !is_post_type_viewable($post->post_type)
+                || !nodelogic_is_logic_source_viewable((string) $post->post_type)
                 || ($post->post_status !== 'publish' && !$can_read_unpublished)
             ) {
                 return new WP_Error('nodelogic_not_found', 'Logic source not found.', ['status' => 404]);
@@ -191,7 +210,7 @@ add_action('rest_api_init', function () {
                 }
                 $owner_id = (int) ($artifact['postId'] ?? $post_id);
                 $owner = get_post($owner_id);
-                $owner_readable = $owner && is_post_type_viewable($owner->post_type)
+                $owner_readable = $owner && nodelogic_is_logic_source_viewable((string) $owner->post_type)
                     && ($owner->post_status === 'publish' || current_user_can('read_post', $owner_id));
                 if (!$owner_readable) {
                     return new WP_Error('nodelogic_not_found', 'Logic source not found.', ['status' => 404]);
@@ -432,6 +451,19 @@ if (!function_exists('nodelogic_graph_builder_build_preset_pattern_content')) {
 }
 
 add_action('init', function () {
+    // One editor script for all blocks. Every block.json names this handle;
+    // with "file:./build/index.js" in each of them WordPress registered one
+    // handle per block, so the editor loaded and ran the bundle 13 times
+    // ("Block ... is already registered" warnings).
+    $editor_asset = include __DIR__ . '/build/index.asset.php';
+    wp_register_script(
+        'nodelogic-graph-builder-editor',
+        plugins_url('build/index.js', __FILE__),
+        $editor_asset['dependencies'] ?? [],
+        $editor_asset['version'] ?? NODELOGIC_VERSION,
+        false
+    );
+
     register_block_type(__DIR__ . '/buttons-block.json');
     register_block_type(__DIR__ . '/logic-block.json');
     register_block_type(__DIR__ . '/preset-container-block.json');
@@ -457,136 +489,8 @@ add_action('init', function () {
         );
     }
 
-    register_block_pattern(
-        'nodelogic-graph-builder/price-calculator-starter',
-        [
-            'title' => __('Price Calculator Starter', 'nodelogic-graph-builder'),
-            'description' => __('A starter preset with unit price, quantity, and a calculated total output.', 'nodelogic-graph-builder'),
-            'categories' => ['nodelogic-presets'],
-            'content' => nodelogic_graph_builder_build_preset_pattern_content([
-                'presetId' => 'price-calculator',
-                'rows' => 4,
-                'columns' => 1,
-                'children' => [
-                    [
-                        'name' => 'custom/element-label',
-                        'attrs' => [
-                            'sliderId' => 'nodelogic_price_title',
-                            'nodelogicLabel' => __('Price Calculator', 'nodelogic-graph-builder'),
-                        ],
-                    ],
-                    [
-                        'name' => 'custom/element-number',
-                        'attrs' => [
-                            'sliderId' => 'nodelogic_price_base',
-                            'min' => 0,
-                            'max' => 9999,
-                            'value' => 29,
-                        ],
-                    ],
-                    [
-                        'name' => 'custom/element-number',
-                        'attrs' => [
-                            'sliderId' => 'nodelogic_price_qty',
-                            'min' => 1,
-                            'max' => 100,
-                            'value' => 1,
-                        ],
-                    ],
-                    [
-                        'name' => 'custom/element-number',
-                        'attrs' => [
-                            'sliderId' => 'nodelogic_price_total',
-                            'min' => 0,
-                            'max' => 999999,
-                            'value' => 29,
-                        ],
-                    ],
-                ],
-                'graphState' => nodelogic_graph_builder_build_calculator_graph_state(
-                    'price-calculator',
-                    'nodelogic_price_base',
-                    'nodelogic_price_qty',
-                    'nodelogic_price_total',
-                    __('Unit Price', 'nodelogic-graph-builder'),
-                    __('Quantity', 'nodelogic-graph-builder')
-                ),
-                'formula' => sprintf(
-                    '({ %s: { "value": ([%s] * [%s]) } })',
-                    wp_json_encode('nodelogic_price_total', JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE),
-                    'nodelogic_price_base',
-                    'nodelogic_price_qty'
-                ),
-            ]),
-        ]
-    );
-
-    register_block_pattern(
-        'nodelogic-graph-builder/estimate-calculator-starter',
-        [
-            'title' => __('Estimate Calculator Starter', 'nodelogic-graph-builder'),
-            'description' => __('A starter preset using a seekbar, a rate input, and a calculated estimate output.', 'nodelogic-graph-builder'),
-            'categories' => ['nodelogic-presets'],
-            'content' => nodelogic_graph_builder_build_preset_pattern_content([
-                'presetId' => 'estimate-calculator',
-                'rows' => 4,
-                'columns' => 1,
-                'children' => [
-                    [
-                        'name' => 'custom/element-label',
-                        'attrs' => [
-                            'sliderId' => 'nodelogic_estimate_title',
-                            'nodelogicLabel' => __('Estimate Calculator', 'nodelogic-graph-builder'),
-                        ],
-                    ],
-                    [
-                        'name' => 'custom/element-seekbar',
-                        'attrs' => [
-                            'sliderId' => 'nodelogic_estimate_hours',
-                            'min' => 1,
-                            'max' => 12,
-                            'value' => 3,
-                            'trackProgressColor' => '#f97316',
-                            'thumbValueColor' => '#111827',
-                            'thumbBackgroundColor' => '#fb923c',
-                        ],
-                    ],
-                    [
-                        'name' => 'custom/element-number',
-                        'attrs' => [
-                            'sliderId' => 'nodelogic_estimate_rate',
-                            'min' => 0,
-                            'max' => 9999,
-                            'value' => 120,
-                        ],
-                    ],
-                    [
-                        'name' => 'custom/element-number',
-                        'attrs' => [
-                            'sliderId' => 'nodelogic_estimate_total',
-                            'min' => 0,
-                            'max' => 999999,
-                            'value' => 360,
-                        ],
-                    ],
-                ],
-                'graphState' => nodelogic_graph_builder_build_calculator_graph_state(
-                    'estimate-calculator',
-                    'nodelogic_estimate_hours',
-                    'nodelogic_estimate_rate',
-                    'nodelogic_estimate_total',
-                    __('Hours', 'nodelogic-graph-builder'),
-                    __('Rate', 'nodelogic-graph-builder')
-                ),
-                'formula' => sprintf(
-                    '({ %s: { "value": ([%s] * [%s]) } })',
-                    wp_json_encode('nodelogic_estimate_total', JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE),
-                    'nodelogic_estimate_hours',
-                    'nodelogic_estimate_rate'
-                ),
-            ]),
-        ]
-    );
+    // The starter presets themselves are registered by presets.php (built
+    // from tools/presets/definitions.js with the real graph editor).
 }, 20);
 
 add_filter('block_categories_all', function ($categories, $blockEditorContext) {
@@ -606,6 +510,18 @@ add_filter('block_categories_all', function ($categories, $blockEditorContext) {
 
     return $categories;
 }, 10, 2);
+
+// The element styles as a registered handle, so page builders can depend on
+// it (Elementor widgets list it in get_style_depends(); its preview iframe
+// does not run the wp_enqueue_scripts callback below).
+add_action('init', function () {
+    wp_register_style(
+        'nodelogic-frontend-style',
+        plugins_url('style.css', __FILE__),
+        [],
+        filemtime(__DIR__ . '/style.css')
+    );
+});
 
 // Editor-only styles for block preview.
 add_action('enqueue_block_assets', function () {
@@ -648,6 +564,10 @@ add_action('wp_enqueue_scripts', function () {
         'nodelogic-frontend',
         'window.nodelogicFrontendConfig = ' . wp_json_encode([
             'logicEndpoint' => rest_url('nodelogic/v1/logic'),
+            // Logged-in users only: lets the REST request run as that user,
+            // so previews and unpublished pages (which need read permission)
+            // load their graph. Visitors (cacheable pages) get no nonce.
+            'restNonce' => is_user_logged_in() ? wp_create_nonce('wp_rest') : '',
         ]) . ';' .
         'window.nodelogicFrontendDebug = ' . wp_json_encode(['canDebug' => is_user_logged_in() && current_user_can('edit_posts')]) . ';',
         'before'
@@ -660,6 +580,15 @@ add_action('wp_enqueue_scripts', function () {
         filemtime(__DIR__ . '/style.css')
     );
 });
+
+// Compile graphs when the page is saved (Gutenberg + Elementor).
+require_once __DIR__ . '/compile-on-save.php';
+
+// More starter presets (block patterns).
+require_once __DIR__ . '/presets.php';
+
+// Blocksy: logic inside Content Blocks, palette colors.
+require_once __DIR__ . '/blocksy.php';
 
 // 1. Ładujesz integracje
 require_once __DIR__ . '/integrations.php';
@@ -688,6 +617,10 @@ add_action('elementor/editor/before_enqueue_scripts', function () {
         filemtime(__DIR__ . '/dist/build/elementor.js'),
         true
     );
+    // Element widgets the logic editor lists like Gutenberg blocks.
+    if (function_exists('nodelogic_elementor_element_map_script')) {
+        wp_add_inline_script('nodelogic-elementor-react', nodelogic_elementor_element_map_script(), 'before');
+    }
 
     wp_enqueue_script(
         'nodelogic-elementor-logic',

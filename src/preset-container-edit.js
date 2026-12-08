@@ -260,14 +260,14 @@ export function PresetContainerEdit({ attributes = {}, setAttributes, clientId }
                         onChange={(value) => setAttributes({ presetId: value })}
                         help="Used by starter presets and future preset libraries."
                     />
-                    <RangeControl
+                    <RangeControl __next40pxDefaultSize __nextHasNoMarginBottom
                         label="Rows"
                         value={safeRows}
                         onChange={(value) => setAttributes({ rows: clampGridValue(value, safeRows) })}
                         min={1}
                         max={12}
                     />
-                    <RangeControl
+                    <RangeControl __next40pxDefaultSize __nextHasNoMarginBottom
                         label="Columns"
                         value={safeColumns}
                         onChange={(value) => setAttributes({ columns: clampGridValue(value, safeColumns) })}
@@ -275,13 +275,13 @@ export function PresetContainerEdit({ attributes = {}, setAttributes, clientId }
                         max={12}
                     />
 
-                    <TextControl
+                    <TextControl __next40pxDefaultSize __nextHasNoMarginBottom
                         label="Columns template (CSS)"
                         help="Optional CSS grid-template-columns value, e.g. '75% 25%' or '2fr 1fr'. Leave empty to use equal columns."
                         value={columnTemplate}
                         onChange={(value) => setAttributes({ columnTemplate: value })}
                     />
-                    <SelectControl
+                    <SelectControl __next40pxDefaultSize __nextHasNoMarginBottom
                         label="Columns preset"
                         help="Quick presets for column widths"
                         value={columnTemplate || 'none'}
@@ -295,13 +295,13 @@ export function PresetContainerEdit({ attributes = {}, setAttributes, clientId }
                         ]}
                         onChange={(v) => setAttributes({ columnTemplate: v === 'none' ? '' : v })}
                     />
-                    <TextControl
+                    <TextControl __next40pxDefaultSize __nextHasNoMarginBottom
                         label="Rows template (CSS)"
                         help="Optional CSS grid-template-rows value, e.g. '60% 40%' or '2fr 1fr'. Leave empty for automatic rows."
                         value={rowTemplate}
                         onChange={(value) => setAttributes({ rowTemplate: value })}
                     />
-                    <SelectControl
+                    <SelectControl __next40pxDefaultSize __nextHasNoMarginBottom
                         label="Rows preset"
                         help="Quick presets for row heights"
                         value={rowTemplate || 'none'}
@@ -316,52 +316,52 @@ export function PresetContainerEdit({ attributes = {}, setAttributes, clientId }
                         onChange={(v) => setAttributes({ rowTemplate: v === 'none' ? '' : v })}
                     />
 
-                    <TextControl
+                    <TextControl __next40pxDefaultSize __nextHasNoMarginBottom
                         label="Gap columns (px)"
                         type="number"
                         value={String(gapColumns)}
                         onChange={(value) => setAttributes({ gapColumns: Number(value) || 0 })}
                     />
-                    <TextControl
+                    <TextControl __next40pxDefaultSize __nextHasNoMarginBottom
                         label="Gap rows (px)"
                         type="number"
                         value={String(gapRows)}
                         onChange={(value) => setAttributes({ gapRows: Number(value) || 0 })}
                     />
 
-                    <SelectControl
+                    <SelectControl __next40pxDefaultSize __nextHasNoMarginBottom
                         label="Justify items"
                         value={justifyItems}
                         options={[{ label: 'Start', value: 'start' }, { label: 'Center', value: 'center' }, { label: 'End', value: 'end' }, { label: 'Stretch', value: 'stretch' }]}
                         onChange={(v) => setAttributes({ justifyItems: v })}
                     />
-                    <SelectControl
+                    <SelectControl __next40pxDefaultSize __nextHasNoMarginBottom
                         label="Align items"
                         value={alignItems}
                         options={[{ label: 'Start', value: 'start' }, { label: 'Center', value: 'center' }, { label: 'End', value: 'end' }, { label: 'Stretch', value: 'stretch' }]}
                         onChange={(v) => setAttributes({ alignItems: v })}
                     />
-                    <SelectControl
+                    <SelectControl __next40pxDefaultSize __nextHasNoMarginBottom
                         label="Justify content"
                         value={justifyContent}
                         options={[{ label: 'Start', value: 'start' }, { label: 'Center', value: 'center' }, { label: 'End', value: 'end' }, { label: 'Space between', value: 'space-between' }, { label: 'Space around', value: 'space-around' }]}
                         onChange={(v) => setAttributes({ justifyContent: v })}
                     />
-                    <SelectControl
+                    <SelectControl __next40pxDefaultSize __nextHasNoMarginBottom
                         label="Align content"
                         value={alignContent}
                         options={[{ label: 'Start', value: 'start' }, { label: 'Center', value: 'center' }, { label: 'End', value: 'end' }, { label: 'Stretch', value: 'stretch' }]}
                         onChange={(v) => setAttributes({ alignContent: v })}
                     />
 
-                    <SelectControl
+                    <SelectControl __next40pxDefaultSize __nextHasNoMarginBottom
                         label="Height mode"
                         value={heightMode}
                         options={[{ label: 'Auto (based on rows)', value: 'auto' }, { label: 'Fixed (px)', value: 'fixed' }]}
                         onChange={(v) => setAttributes({ heightMode: v })}
                     />
                     {heightMode === 'fixed' && (
-                        <TextControl
+                        <TextControl __next40pxDefaultSize __nextHasNoMarginBottom
                             label="Height (px)"
                             type="number"
                             value={String(heightPx || 0)}
@@ -371,66 +371,66 @@ export function PresetContainerEdit({ attributes = {}, setAttributes, clientId }
 
                     <div style={{ fontWeight: 600, marginBottom: '6px' }}>Padding</div>
                     <div style={{ display: 'grid', gap: '8px' }}>
-                        <TextControl label="Top" type="number" value={String(resolvedPaddingTop || 0)} onChange={(value) => setAttributes({ paddingTop: Number(value) || 0 })} />
-                        <TextControl label="Right" type="number" value={String(resolvedPaddingRight || 0)} onChange={(value) => setAttributes({ paddingRight: Number(value) || 0 })} />
-                        <TextControl label="Bottom" type="number" value={String(resolvedPaddingBottom || 0)} onChange={(value) => setAttributes({ paddingBottom: Number(value) || 0 })} />
-                        <TextControl label="Left" type="number" value={String(resolvedPaddingLeft || 0)} onChange={(value) => setAttributes({ paddingLeft: Number(value) || 0 })} />
+                        <TextControl __next40pxDefaultSize __nextHasNoMarginBottom label="Top" type="number" value={String(resolvedPaddingTop || 0)} onChange={(value) => setAttributes({ paddingTop: Number(value) || 0 })} />
+                        <TextControl __next40pxDefaultSize __nextHasNoMarginBottom label="Right" type="number" value={String(resolvedPaddingRight || 0)} onChange={(value) => setAttributes({ paddingRight: Number(value) || 0 })} />
+                        <TextControl __next40pxDefaultSize __nextHasNoMarginBottom label="Bottom" type="number" value={String(resolvedPaddingBottom || 0)} onChange={(value) => setAttributes({ paddingBottom: Number(value) || 0 })} />
+                        <TextControl __next40pxDefaultSize __nextHasNoMarginBottom label="Left" type="number" value={String(resolvedPaddingLeft || 0)} onChange={(value) => setAttributes({ paddingLeft: Number(value) || 0 })} />
                     </div>
                     <Button variant="secondary" onClick={() => setAttributes({ paddingTop: 0, paddingRight: 0, paddingBottom: 0, paddingLeft: 0 })}>Reset padding</Button>
                     <div style={{ fontWeight: 600, margin: '12px 0 6px' }}>Margin</div>
                     <div style={{ display: 'grid', gap: '8px' }}>
-                        <TextControl label="Top" type="number" value={String(resolvedMarginTop || 0)} onChange={(value) => setAttributes({ marginTop: Number(value) || 0 })} />
-                        <TextControl label="Right" type="number" value={String(resolvedMarginRight || 0)} onChange={(value) => setAttributes({ marginRight: Number(value) || 0 })} />
-                        <TextControl label="Bottom" type="number" value={String(resolvedMarginBottom || 0)} onChange={(value) => setAttributes({ marginBottom: Number(value) || 0 })} />
-                        <TextControl label="Left" type="number" value={String(resolvedMarginLeft || 0)} onChange={(value) => setAttributes({ marginLeft: Number(value) || 0 })} />
+                        <TextControl __next40pxDefaultSize __nextHasNoMarginBottom label="Top" type="number" value={String(resolvedMarginTop || 0)} onChange={(value) => setAttributes({ marginTop: Number(value) || 0 })} />
+                        <TextControl __next40pxDefaultSize __nextHasNoMarginBottom label="Right" type="number" value={String(resolvedMarginRight || 0)} onChange={(value) => setAttributes({ marginRight: Number(value) || 0 })} />
+                        <TextControl __next40pxDefaultSize __nextHasNoMarginBottom label="Bottom" type="number" value={String(resolvedMarginBottom || 0)} onChange={(value) => setAttributes({ marginBottom: Number(value) || 0 })} />
+                        <TextControl __next40pxDefaultSize __nextHasNoMarginBottom label="Left" type="number" value={String(resolvedMarginLeft || 0)} onChange={(value) => setAttributes({ marginLeft: Number(value) || 0 })} />
                     </div>
                     <Button variant="secondary" onClick={() => setAttributes({ marginTop: 0, marginRight: 0, marginBottom: 0, marginLeft: 0 })}>Reset margin</Button>
-                    <TextControl
+                    <TextControl __next40pxDefaultSize __nextHasNoMarginBottom
                         label="Width"
                         value={String(width || '')}
                         onChange={(value) => setAttributes({ width: value })}
                         help="Example: 100%, 320px, auto"
                     />
-                    <TextControl
+                    <TextControl __next40pxDefaultSize __nextHasNoMarginBottom
                         label="Height"
                         value={String(height || '')}
                         onChange={(value) => setAttributes({ height: value })}
                         help="Example: 240px, auto"
                     />
-                    <TextControl
+                    <TextControl __next40pxDefaultSize __nextHasNoMarginBottom
                         label="Minimum height"
                         value={String(minHeight || '')}
                         onChange={(value) => setAttributes({ minHeight: value })}
                     />
-                    <TextControl
+                    <TextControl __next40pxDefaultSize __nextHasNoMarginBottom
                         label="Background color"
                         value={String(backgroundColor || '')}
                         onChange={(value) => setAttributes({ backgroundColor: value })}
                     />
-                    <SelectControl
+                    <SelectControl __next40pxDefaultSize __nextHasNoMarginBottom
                         label="Background mode"
                         value={resolvedBackgroundMode}
                         options={[{ label: 'Default container background', value: 'default' }, { label: 'No background', value: 'none' }, { label: 'Use custom background', value: 'custom' }]}
                         onChange={(value) => setAttributes({ backgroundMode: value, backgroundEnabled: value === 'custom' })}
                     />
-                    <TextControl
+                    <TextControl __next40pxDefaultSize __nextHasNoMarginBottom
                         label="Border width (px)"
                         type="number"
                         value={String(borderWidth || 0)}
                         onChange={(value) => setAttributes({ borderWidth: Number(value) || 0 })}
                     />
-                    <SelectControl
+                    <SelectControl __next40pxDefaultSize __nextHasNoMarginBottom
                         label="Border style"
                         value={borderStyle}
                         options={[{ label: 'Solid', value: 'solid' }, { label: 'Dotted', value: 'dotted' }, { label: 'Dashed', value: 'dashed' }, { label: 'Double', value: 'double' }]}
                         onChange={(value) => setAttributes({ borderStyle: value })}
                     />
-                    <TextControl
+                    <TextControl __next40pxDefaultSize __nextHasNoMarginBottom
                         label="Border color"
                         value={String(borderColor || '')}
                         onChange={(value) => setAttributes({ borderColor: value })}
                     />
-                    <TextControl
+                    <TextControl __next40pxDefaultSize __nextHasNoMarginBottom
                         label="Border radius (px)"
                         type="number"
                         value={String(borderRadius || 0)}

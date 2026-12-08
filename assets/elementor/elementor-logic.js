@@ -587,6 +587,25 @@
         }
     }
 
+    async function isCompiledOnServer(editorId, formula) {
+        const postId = window.elementor && window.elementor.config && window.elementor.config.document
+            ? window.elementor.config.document.id
+            : 0;
+        if (!postId || !editorId || !formula || !window.fetch) return 'not-compiled';
+        const api = window.wpApiSettings || {};
+        const endpoint = new URL((api.root || `${window.location.origin}/wp-json/`).replace(/\/$/, '') + '/nodelogic/v1/logic', window.location.href);
+        endpoint.searchParams.set('post_id', String(postId));
+        endpoint.searchParams.set('editor_id', editorId);
+        endpoint.searchParams.set('graph_id', editorId);
+        const response = await fetch(endpoint.toString(), {
+            credentials: 'same-origin',
+            headers: { Accept: 'application/json', ...(api.nonce ? { 'X-WP-Nonce': api.nonce } : {}) },
+        });
+        if (!response.ok) return 'not-compiled';
+        const result = await response.json();
+        return result && String(result.formula || '').trim() === String(formula).trim() ? 'compiled' : 'not-compiled';
+    }
+
     async function compileToServer(payload, editorId) {
         const postId = window.elementor && window.elementor.config && window.elementor.config.document
             ? window.elementor.config.document.id
@@ -936,6 +955,14 @@
 
                     initialCompileStatus:
                         graphData.compiledGraphHash ? 'compiled' : 'not-compiled',
+
+                    // Saving the page compiles the graph on the server
+                    // (compile-on-save.php) without setting
+                    // compiled_graph_hash: ask the server instead.
+                    resolveCompileStatus:
+                        function () {
+                            return isCompiledOnServer(graphData.editorId, graphData.formula);
+                        },
 
 
                     /*

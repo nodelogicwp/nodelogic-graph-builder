@@ -25,7 +25,7 @@
     "marginBottom": { "type": "number", "default": 14 },
     "marginLeft": { "type": "number", "default": 0 }
   },
-  "editorScript": "file:./build/index.js",
+  "editorScript": "nodelogic-graph-builder-editor",
   "render": "file:./element-select-render.php"
 }
 

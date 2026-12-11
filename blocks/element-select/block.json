@@ -31,6 +31,6 @@
                                                    ]
                                    }
                    },
-    "editorScript":  "file:../../build/index.js",
+    "editorScript":  "nodelogic-graph-builder-editor",
     "render":  "file:./render.php"
 }

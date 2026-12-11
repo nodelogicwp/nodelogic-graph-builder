@@ -1,0 +1,5429 @@
+[
+  {
+    "slug": "price-calculator-starter",
+    "title": "Price Calculator Starter",
+    "description": "A starter preset with unit price, quantity, and a calculated total output.",
+    "children": [
+      {
+        "name": "custom/element-label",
+        "attrs": {
+          "sliderId": "nodelogic_price_title",
+          "nodelogicLabel": "Price Calculator"
+        }
+      },
+      {
+        "name": "custom/element-label",
+        "attrs": {
+          "sliderId": "nodelogic_price_base_label",
+          "nodelogicLabel": "Unit price"
+        }
+      },
+      {
+        "name": "custom/element-number",
+        "attrs": {
+          "sliderId": "nodelogic_price_base",
+          "min": 0,
+          "max": 9999,
+          "value": 29
+        }
+      },
+      {
+        "name": "custom/element-label",
+        "attrs": {
+          "sliderId": "nodelogic_price_qty_label",
+          "nodelogicLabel": "Quantity"
+        }
+      },
+      {
+        "name": "custom/element-number",
+        "attrs": {
+          "sliderId": "nodelogic_price_qty",
+          "min": 1,
+          "max": 100,
+          "value": 1
+        }
+      },
+      {
+        "name": "custom/element-label",
+        "attrs": {
+          "sliderId": "nodelogic_price_total_label",
+          "nodelogicLabel": "Total"
+        }
+      },
+      {
+        "name": "custom/element-label",
+        "attrs": {
+          "sliderId": "nodelogic_price_total",
+          "nodelogicLabel": "29"
+        }
+      }
+    ],
+    "graphState": {
+      "elements": [
+        {
+          "id": "price-calculator-price",
+          "name": "Unit price",
+          "type": "element",
+          "x": 60,
+          "y": 80,
+          "data": {
+            "selectedElement": "nodelogic_price_base"
+          },
+          "valueType": "number"
+        },
+        {
+          "id": "price-calculator-qty",
+          "name": "Quantity",
+          "type": "element",
+          "x": 60,
+          "y": 220,
+          "data": {
+            "selectedElement": "nodelogic_price_qty"
+          },
+          "valueType": "number"
+        },
+        {
+          "id": "price-calculator-total",
+          "name": "Unit price x quantity",
+          "type": "calculation",
+          "x": 340,
+          "y": 140,
+          "data": {
+            "operation": "*",
+            "inputCount": 2,
+            "inputValues": [
+              0,
+              0
+            ],
+            "inputOperations": {
+              "input0": "*"
+            }
+          },
+          "valueType": "number"
+        },
+        {
+          "id": "price-calculator-out",
+          "name": "Total",
+          "type": "output",
+          "x": 620,
+          "y": 140,
+          "data": {
+            "selectedElement": "nodelogic_price_total",
+            "executeOnLoad": true,
+            "useIdInput": false,
+            "outputs": [],
+            "outputTargetElementPin": true
+          },
+          "valueType": "number"
+        }
+      ],
+      "connections": [
+        {
+          "id": "price-calculator-w1",
+          "fromId": "price-calculator-price",
+          "fromOutput": "output0",
+          "toId": "price-calculator-total",
+          "toInput": "input0"
+        },
+        {
+          "id": "price-calculator-w2",
+          "fromId": "price-calculator-qty",
+          "fromOutput": "output0",
+          "toId": "price-calculator-total",
+          "toInput": "input1"
+        },
+        {
+          "id": "price-calculator-w3",
+          "fromId": "price-calculator-total",
+          "fromOutput": "output0",
+          "toId": "price-calculator-out",
+          "toInput": "input1"
+        }
+      ],
+      "formula": "({ \" nlOutTarget:price-calculator-out\": { \"__targetId\": \"nodelogic_price_total\", \"value\": (__nodeGetElementProp(__nodeGetElement(\"nodelogic_price_base\"), \"value\") * __nodeGetElementProp(__nodeGetElement(\"nodelogic_price_qty\"), \"value\")) } })",
+      "customNodeUi": null,
+      "groups": [
+        {
+          "id": "price-calculator-group-1",
+          "name": "Inputs",
+          "description": "Reads the unit price and the quantity the visitor enters.",
+          "color": "#38bdf8",
+          "visible": true,
+          "showTerrain": true,
+          "memberIds": [
+            "price-calculator-price",
+            "price-calculator-qty"
+          ]
+        },
+        {
+          "id": "price-calculator-group-2",
+          "name": "Total",
+          "description": "Multiplies the unit price by the quantity.",
+          "color": "#a78bfa",
+          "visible": true,
+          "showTerrain": true,
+          "memberIds": [
+            "price-calculator-total"
+          ]
+        },
+        {
+          "id": "price-calculator-group-3",
+          "name": "Result",
+          "description": "Writes the total into the \"Total\" label.",
+          "color": "#34d399",
+          "visible": true,
+          "showTerrain": true,
+          "memberIds": [
+            "price-calculator-out"
+          ]
+        }
+      ],
+      "updatedAt": 0,
+      "formatVersion": 2,
+      "revision": 1,
+      "publishedAt": 0,
+      "contentHash": "s1:10bc72001b6bcf0adcdb1263f12d"
+    },
+    "outputConfigs": {
+      "nodelogic_price_total": {
+        "executeOnLoad": true
+      }
+    },
+    "checks": [
+      {
+        "name": "default values",
+        "expect": {
+          "nodelogic_price_total": "29"
+        }
+      },
+      {
+        "name": "quantity 3",
+        "set": {
+          "nodelogic_price_qty": 3
+        },
+        "expect": {
+          "nodelogic_price_total": "87"
+        }
+      }
+    ]
+  },
+  {
+    "slug": "estimate-calculator-starter",
+    "title": "Estimate Calculator Starter",
+    "description": "A starter preset using a seekbar, a rate input, and a calculated estimate output.",
+    "children": [
+      {
+        "name": "custom/element-label",
+        "attrs": {
+          "sliderId": "nodelogic_estimate_title",
+          "nodelogicLabel": "Estimate Calculator"
+        }
+      },
+      {
+        "name": "custom/element-label",
+        "attrs": {
+          "sliderId": "nodelogic_estimate_hours_label",
+          "nodelogicLabel": "Hours"
+        }
+      },
+      {
+        "name": "custom/element-seekbar",
+        "attrs": {
+          "sliderId": "nodelogic_estimate_hours",
+          "min": 1,
+          "max": 12,
+          "value": 3,
+          "trackProgressColor": "#f97316",
+          "thumbValueColor": "#111827",
+          "thumbBackgroundColor": "#f97316"
+        }
+      },
+      {
+        "name": "custom/element-label",
+        "attrs": {
+          "sliderId": "nodelogic_estimate_rate_label",
+          "nodelogicLabel": "Hourly rate"
+        }
+      },
+      {
+        "name": "custom/element-number",
+        "attrs": {
+          "sliderId": "nodelogic_estimate_rate",
+          "min": 0,
+          "max": 9999,
+          "value": 120
+        }
+      },
+      {
+        "name": "custom/element-label",
+        "attrs": {
+          "sliderId": "nodelogic_estimate_total_label",
+          "nodelogicLabel": "Estimate"
+        }
+      },
+      {
+        "name": "custom/element-label",
+        "attrs": {
+          "sliderId": "nodelogic_estimate_total",
+          "nodelogicLabel": "360"
+        }
+      }
+    ],
+    "graphState": {
+      "elements": [
+        {
+          "id": "estimate-calculator-hours",
+          "name": "Hours",
+          "type": "element",
+          "x": 60,
+          "y": 80,
+          "data": {
+            "selectedElement": "nodelogic_estimate_hours"
+          },
+          "valueType": "number"
+        },
+        {
+          "id": "estimate-calculator-rate",
+          "name": "Hourly rate",
+          "type": "element",
+          "x": 60,
+          "y": 220,
+          "data": {
+            "selectedElement": "nodelogic_estimate_rate"
+          },
+          "valueType": "number"
+        },
+        {
+          "id": "estimate-calculator-total",
+          "name": "Hours x rate",
+          "type": "calculation",
+          "x": 340,
+          "y": 140,
+          "data": {
+            "operation": "*",
+            "inputCount": 2,
+            "inputValues": [
+              0,
+              0
+            ],
+            "inputOperations": {
+              "input0": "*"
+            }
+          },
+          "valueType": "number"
+        },
+        {
+          "id": "estimate-calculator-out",
+          "name": "Estimate",
+          "type": "output",
+          "x": 620,
+          "y": 140,
+          "data": {
+            "selectedElement": "nodelogic_estimate_total",
+            "executeOnLoad": true,
+            "useIdInput": false,
+            "outputs": [],
+            "outputTargetElementPin": true
+          },
+          "valueType": "number"
+        }
+      ],
+      "connections": [
+        {
+          "id": "estimate-calculator-w1",
+          "fromId": "estimate-calculator-hours",
+          "fromOutput": "output0",
+          "toId": "estimate-calculator-total",
+          "toInput": "input0"
+        },
+        {
+          "id": "estimate-calculator-w2",
+          "fromId": "estimate-calculator-rate",
+          "fromOutput": "output0",
+          "toId": "estimate-calculator-total",
+          "toInput": "input1"
+        },
+        {
+          "id": "estimate-calculator-w3",
+          "fromId": "estimate-calculator-total",
+          "fromOutput": "output0",
+          "toId": "estimate-calculator-out",
+          "toInput": "input1"
+        }
+      ],
+      "formula": "({ \" nlOutTarget:estimate-calculator-out\": { \"__targetId\": \"nodelogic_estimate_total\", \"value\": (__nodeGetElementProp(__nodeGetElement(\"nodelogic_estimate_hours\"), \"value\") * __nodeGetElementProp(__nodeGetElement(\"nodelogic_estimate_rate\"), \"value\")) } })",
+      "customNodeUi": null,
+      "groups": [
+        {
+          "id": "estimate-calculator-group-1",
+          "name": "Inputs",
+          "description": "Reads the hours from the slider and the hourly rate.",
+          "color": "#38bdf8",
+          "visible": true,
+          "showTerrain": true,
+          "memberIds": [
+            "estimate-calculator-hours",
+            "estimate-calculator-rate"
+          ]
+        },
+        {
+          "id": "estimate-calculator-group-2",
+          "name": "Estimate",
+          "description": "Multiplies the hours by the hourly rate.",
+          "color": "#a78bfa",
+          "visible": true,
+          "showTerrain": true,
+          "memberIds": [
+            "estimate-calculator-total"
+          ]
+        },
+        {
+          "id": "estimate-calculator-group-3",
+          "name": "Result",
+          "description": "Writes the estimate into the \"Estimate\" label.",
+          "color": "#34d399",
+          "visible": true,
+          "showTerrain": true,
+          "memberIds": [
+            "estimate-calculator-out"
+          ]
+        }
+      ],
+      "updatedAt": 0,
+      "formatVersion": 2,
+      "revision": 1,
+      "publishedAt": 0,
+      "contentHash": "s1:092444bd488d691ff5c3c2b7bc8e"
+    },
+    "outputConfigs": {
+      "nodelogic_estimate_total": {
+        "executeOnLoad": true
+      }
+    },
+    "checks": [
+      {
+        "name": "default values",
+        "expect": {
+          "nodelogic_estimate_total": "360"
+        }
+      },
+      {
+        "name": "8 hours",
+        "set": {
+          "nodelogic_estimate_hours": 8
+        },
+        "expect": {
+          "nodelogic_estimate_total": "960"
+        }
+      }
+    ]
+  },
+  {
+    "slug": "discount-calculator-starter",
+    "title": "Discount Calculator",
+    "description": "Price and a discount slider; shows the final price and how much the visitor saves.",
+    "children": [
+      {
+        "name": "custom/element-label",
+        "attrs": {
+          "sliderId": "nodelogic_discount_title",
+          "nodelogicLabel": "Discount Calculator"
+        }
+      },
+      {
+        "name": "custom/element-label",
+        "attrs": {
+          "sliderId": "nodelogic_discount_price_label",
+          "nodelogicLabel": "Price"
+        }
+      },
+      {
+        "name": "custom/element-number",
+        "attrs": {
+          "sliderId": "nodelogic_discount_price",
+          "min": 0,
+          "max": 999999,
+          "value": 120
+        }
+      },
+      {
+        "name": "custom/element-label",
+        "attrs": {
+          "sliderId": "nodelogic_discount_percent_label",
+          "nodelogicLabel": "Discount (%)"
+        }
+      },
+      {
+        "name": "custom/element-seekbar",
+        "attrs": {
+          "sliderId": "nodelogic_discount_percent",
+          "min": 0,
+          "max": 90,
+          "value": 15,
+          "trackProgressColor": "#16a34a",
+          "thumbValueColor": "#111827",
+          "thumbBackgroundColor": "#16a34a"
+        }
+      },
+      {
+        "name": "custom/element-label",
+        "attrs": {
+          "sliderId": "nodelogic_discount_final_label",
+          "nodelogicLabel": "Final price"
+        }
+      },
+      {
+        "name": "custom/element-label",
+        "attrs": {
+          "sliderId": "nodelogic_discount_final",
+          "nodelogicLabel": "102"
+        }
+      },
+      {
+        "name": "custom/element-label",
+        "attrs": {
+          "sliderId": "nodelogic_discount_saved_label",
+          "nodelogicLabel": "You save"
+        }
+      },
+      {
+        "name": "custom/element-label",
+        "attrs": {
+          "sliderId": "nodelogic_discount_saved",
+          "nodelogicLabel": "18"
+        }
+      }
+    ],
+    "graphState": {
+      "elements": [
+        {
+          "id": "discount-calculator-price",
+          "name": "Price",
+          "type": "element",
+          "x": 60,
+          "y": 60,
+          "data": {
+            "selectedElement": "nodelogic_discount_price"
+          },
+          "valueType": "number"
+        },
+        {
+          "id": "discount-calculator-percent",
+          "name": "Discount %",
+          "type": "element",
+          "x": 60,
+          "y": 200,
+          "data": {
+            "selectedElement": "nodelogic_discount_percent"
+          },
+          "valueType": "number"
+        },
+        {
+          "id": "discount-calculator-hundred",
+          "name": "100",
+          "type": "number",
+          "x": 60,
+          "y": 340,
+          "data": {
+            "value": 100,
+            "valueText": "100"
+          },
+          "valueType": "number"
+        },
+        {
+          "id": "discount-calculator-keep",
+          "name": "100 - discount",
+          "type": "calculation",
+          "x": 300,
+          "y": 260,
+          "data": {
+            "operation": "-",
+            "inputCount": 2,
+            "inputValues": [
+              0,
+              0
+            ],
+            "inputOperations": {
+              "input0": "-"
+            }
+          },
+          "valueType": "number"
+        },
+        {
+          "id": "discount-calculator-final",
+          "name": "Price x kept % / 100",
+          "type": "calculation",
+          "x": 540,
+          "y": 120,
+          "data": {
+            "operation": "*",
+            "inputCount": 3,
+            "inputValues": [
+              0,
+              0,
+              0
+            ],
+            "inputOperations": {
+              "input0": "*",
+              "input1": "/"
+            }
+          },
+          "valueType": "number"
+        },
+        {
+          "id": "discount-calculator-final-r-f",
+          "name": "x100",
+          "type": "number",
+          "x": 780,
+          "y": 210,
+          "data": {
+            "value": 100,
+            "valueText": "100"
+          },
+          "valueType": "number"
+        },
+        {
+          "id": "discount-calculator-final-r-half",
+          "name": "0.5",
+          "type": "number",
+          "x": 780,
+          "y": 290,
+          "data": {
+            "value": 0.5,
+            "valueText": "0.5"
+          },
+          "valueType": "number"
+        },
+        {
+          "id": "discount-calculator-final-r-one",
+          "name": "1",
+          "type": "number",
+          "x": 780,
+          "y": 370,
+          "data": {
+            "value": 1,
+            "valueText": "1"
+          },
+          "valueType": "number"
+        },
+        {
+          "id": "discount-calculator-final-r-scaled",
+          "name": "Scale and add 0.5",
+          "type": "calculation",
+          "x": 1000,
+          "y": 60,
+          "data": {
+            "operation": "*",
+            "inputCount": 3,
+            "inputValues": [
+              0,
+              0,
+              0
+            ],
+            "inputOperations": {
+              "input0": "*",
+              "input1": "+"
+            }
+          },
+          "valueType": "number"
+        },
+        {
+          "id": "discount-calculator-final-r-frac",
+          "name": "Fraction part",
+          "type": "calculation",
+          "x": 1000,
+          "y": 240,
+          "data": {
+            "operation": "%",
+            "inputCount": 2,
+            "inputValues": [
+              0,
+              0
+            ],
+            "inputOperations": {
+              "input0": "%"
+            }
+          },
+          "valueType": "number"
+        },
+        {
+          "id": "discount-calculator-final-r",
+          "name": "Rounded (2 decimals)",
+          "type": "calculation",
+          "x": 1240,
+          "y": 120,
+          "data": {
+            "operation": "-",
+            "inputCount": 3,
+            "inputValues": [
+              0,
+              0,
+              0
+            ],
+            "inputOperations": {
+              "input0": "-",
+              "input1": "/"
+            }
+          },
+          "valueType": "number"
+        },
+        {
+          "id": "discount-calculator-saved",
+          "name": "Price - final price",
+          "type": "calculation",
+          "x": 1300,
+          "y": 300,
+          "data": {
+            "operation": "-",
+            "inputCount": 2,
+            "inputValues": [
+              0,
+              0
+            ],
+            "inputOperations": {
+              "input0": "-"
+            }
+          },
+          "valueType": "number"
+        },
+        {
+          "id": "discount-calculator-saved-r-f",
+          "name": "x100",
+          "type": "number",
+          "x": 1540,
+          "y": 450,
+          "data": {
+            "value": 100,
+            "valueText": "100"
+          },
+          "valueType": "number"
+        },
+        {
+          "id": "discount-calculator-saved-r-half",
+          "name": "0.5",
+          "type": "number",
+          "x": 1540,
+          "y": 530,
+          "data": {
+            "value": 0.5,
+            "valueText": "0.5"
+          },
+          "valueType": "number"
+        },
+        {
+          "id": "discount-calculator-saved-r-one",
+          "name": "1",
+          "type": "number",
+          "x": 1540,
+          "y": 610,
+          "data": {
+            "value": 1,
+            "valueText": "1"
+          },
+          "valueType": "number"
+        },
+        {
+          "id": "discount-calculator-saved-r-scaled",
+          "name": "Scale and add 0.5",
+          "type": "calculation",
+          "x": 1760,
+          "y": 300,
+          "data": {
+            "operation": "*",
+            "inputCount": 3,
+            "inputValues": [
+              0,
+              0,
+              0
+            ],
+            "inputOperations": {
+              "input0": "*",
+              "input1": "+"
+            }
+          },
+          "valueType": "number"
+        },
+        {
+          "id": "discount-calculator-saved-r-frac",
+          "name": "Fraction part",
+          "type": "calculation",
+          "x": 1760,
+          "y": 480,
+          "data": {
+            "operation": "%",
+            "inputCount": 2,
+            "inputValues": [
+              0,
+              0
+            ],
+            "inputOperations": {
+              "input0": "%"
+            }
+          },
+          "valueType": "number"
+        },
+        {
+          "id": "discount-calculator-saved-r",
+          "name": "Rounded (2 decimals)",
+          "type": "calculation",
+          "x": 2000,
+          "y": 360,
+          "data": {
+            "operation": "-",
+            "inputCount": 3,
+            "inputValues": [
+              0,
+              0,
+              0
+            ],
+            "inputOperations": {
+              "input0": "-",
+              "input1": "/"
+            }
+          },
+          "valueType": "number"
+        },
+        {
+          "id": "discount-calculator-out-final",
+          "name": "Final price",
+          "type": "output",
+          "x": 1360,
+          "y": 60,
+          "data": {
+            "selectedElement": "nodelogic_discount_final",
+            "executeOnLoad": true,
+            "useIdInput": false,
+            "outputs": [],
+            "outputTargetElementPin": true
+          },
+          "valueType": "number"
+        },
+        {
+          "id": "discount-calculator-out-saved",
+          "name": "You save",
+          "type": "output",
+          "x": 2080,
+          "y": 360,
+          "data": {
+            "selectedElement": "nodelogic_discount_saved",
+            "executeOnLoad": true,
+            "useIdInput": false,
+            "outputs": [],
+            "outputTargetElementPin": true
+          },
+          "valueType": "number"
+        }
+      ],
+      "connections": [
+        {
+          "id": "discount-calculator-w1",
+          "fromId": "discount-calculator-hundred",
+          "fromOutput": "output0",
+          "toId": "discount-calculator-keep",
+          "toInput": "input0"
+        },
+        {
+          "id": "discount-calculator-w2",
+          "fromId": "discount-calculator-percent",
+          "fromOutput": "output0",
+          "toId": "discount-calculator-keep",
+          "toInput": "input1"
+        },
+        {
+          "id": "discount-calculator-w3",
+          "fromId": "discount-calculator-price",
+          "fromOutput": "output0",
+          "toId": "discount-calculator-final",
+          "toInput": "input0"
+        },
+        {
+          "id": "discount-calculator-w4",
+          "fromId": "discount-calculator-keep",
+          "fromOutput": "output0",
+          "toId": "discount-calculator-final",
+          "toInput": "input1"
+        },
+        {
+          "id": "discount-calculator-w5",
+          "fromId": "discount-calculator-hundred",
+          "fromOutput": "output0",
+          "toId": "discount-calculator-final",
+          "toInput": "input2"
+        },
+        {
+          "id": "discount-calculator-w6",
+          "fromId": "discount-calculator-final",
+          "fromOutput": "output0",
+          "toId": "discount-calculator-final-r-scaled",
+          "toInput": "input0"
+        },
+        {
+          "id": "discount-calculator-w7",
+          "fromId": "discount-calculator-final-r-f",
+          "fromOutput": "output0",
+          "toId": "discount-calculator-final-r-scaled",
+          "toInput": "input1"
+        },
+        {
+          "id": "discount-calculator-w8",
+          "fromId": "discount-calculator-final-r-half",
+          "fromOutput": "output0",
+          "toId": "discount-calculator-final-r-scaled",
+          "toInput": "input2"
+        },
+        {
+          "id": "discount-calculator-w9",
+          "fromId": "discount-calculator-final-r-scaled",
+          "fromOutput": "output0",
+          "toId": "discount-calculator-final-r-frac",
+          "toInput": "input0"
+        },
+        {
+          "id": "discount-calculator-w10",
+          "fromId": "discount-calculator-final-r-one",
+          "fromOutput": "output0",
+          "toId": "discount-calculator-final-r-frac",
+          "toInput": "input1"
+        },
+        {
+          "id": "discount-calculator-w11",
+          "fromId": "discount-calculator-final-r-scaled",
+          "fromOutput": "output0",
+          "toId": "discount-calculator-final-r",
+          "toInput": "input0"
+        },
+        {
+          "id": "discount-calculator-w12",
+          "fromId": "discount-calculator-final-r-frac",
+          "fromOutput": "output0",
+          "toId": "discount-calculator-final-r",
+          "toInput": "input1"
+        },
+        {
+          "id": "discount-calculator-w13",
+          "fromId": "discount-calculator-final-r-f",
+          "fromOutput": "output0",
+          "toId": "discount-calculator-final-r",
+          "toInput": "input2"
+        },
+        {
+          "id": "discount-calculator-w14",
+          "fromId": "discount-calculator-price",
+          "fromOutput": "output0",
+          "toId": "discount-calculator-saved",
+          "toInput": "input0"
+        },
+        {
+          "id": "discount-calculator-w15",
+          "fromId": "discount-calculator-final-r",
+          "fromOutput": "output0",
+          "toId": "discount-calculator-saved",
+          "toInput": "input1"
+        },
+        {
+          "id": "discount-calculator-w16",
+          "fromId": "discount-calculator-saved",
+          "fromOutput": "output0",
+          "toId": "discount-calculator-saved-r-scaled",
+          "toInput": "input0"
+        },
+        {
+          "id": "discount-calculator-w17",
+          "fromId": "discount-calculator-saved-r-f",
+          "fromOutput": "output0",
+          "toId": "discount-calculator-saved-r-scaled",
+          "toInput": "input1"
+        },
+        {
+          "id": "discount-calculator-w18",
+          "fromId": "discount-calculator-saved-r-half",
+          "fromOutput": "output0",
+          "toId": "discount-calculator-saved-r-scaled",
+          "toInput": "input2"
+        },
+        {
+          "id": "discount-calculator-w19",
+          "fromId": "discount-calculator-saved-r-scaled",
+          "fromOutput": "output0",
+          "toId": "discount-calculator-saved-r-frac",
+          "toInput": "input0"
+        },
+        {
+          "id": "discount-calculator-w20",
+          "fromId": "discount-calculator-saved-r-one",
+          "fromOutput": "output0",
+          "toId": "discount-calculator-saved-r-frac",
+          "toInput": "input1"
+        },
+        {
+          "id": "discount-calculator-w21",
+          "fromId": "discount-calculator-saved-r-scaled",
+          "fromOutput": "output0",
+          "toId": "discount-calculator-saved-r",
+          "toInput": "input0"
+        },
+        {
+          "id": "discount-calculator-w22",
+          "fromId": "discount-calculator-saved-r-frac",
+          "fromOutput": "output0",
+          "toId": "discount-calculator-saved-r",
+          "toInput": "input1"
+        },
+        {
+          "id": "discount-calculator-w23",
+          "fromId": "discount-calculator-saved-r-f",
+          "fromOutput": "output0",
+          "toId": "discount-calculator-saved-r",
+          "toInput": "input2"
+        },
+        {
+          "id": "discount-calculator-w24",
+          "fromId": "discount-calculator-final-r",
+          "fromOutput": "output0",
+          "toId": "discount-calculator-out-final",
+          "toInput": "input1"
+        },
+        {
+          "id": "discount-calculator-w25",
+          "fromId": "discount-calculator-saved-r",
+          "fromOutput": "output0",
+          "toId": "discount-calculator-out-saved",
+          "toInput": "input1"
+        }
+      ],
+      "formula": "({ \" nlOutTarget:discount-calculator-out-final\": { \"__targetId\": \"nodelogic_discount_final\", \"value\": ((((((__nodeGetElementProp(__nodeGetElement(\"nodelogic_discount_price\"), \"value\") * (100 - __nodeGetElementProp(__nodeGetElement(\"nodelogic_discount_percent\"), \"value\"))) / 100) * 100) + 0.5) - (((((__nodeGetElementProp(__nodeGetElement(\"nodelogic_discount_price\"), \"value\") * (100 - __nodeGetElementProp(__nodeGetElement(\"nodelogic_discount_percent\"), \"value\"))) / 100) * 100) + 0.5) % 1)) / 100) }, \" nlOutTarget:discount-calculator-out-saved\": { \"__targetId\": \"nodelogic_discount_saved\", \"value\": (((((__nodeGetElementProp(__nodeGetElement(\"nodelogic_discount_price\"), \"value\") - ((((((__nodeGetElementProp(__nodeGetElement(\"nodelogic_discount_price\"), \"value\") * (100 - __nodeGetElementProp(__nodeGetElement(\"nodelogic_discount_percent\"), \"value\"))) / 100) * 100) + 0.5) - (((((__nodeGetElementProp(__nodeGetElement(\"nodelogic_discount_price\"), \"value\") * (100 - __nodeGetElementProp(__nodeGetElement(\"nodelogic_discount_percent\"), \"value\"))) / 100) * 100) + 0.5) % 1)) / 100)) * 100) + 0.5) - ((((__nodeGetElementProp(__nodeGetElement(\"nodelogic_discount_price\"), \"value\") - ((((((__nodeGetElementProp(__nodeGetElement(\"nodelogic_discount_price\"), \"value\") * (100 - __nodeGetElementProp(__nodeGetElement(\"nodelogic_discount_percent\"), \"value\"))) / 100) * 100) + 0.5) - (((((__nodeGetElementProp(__nodeGetElement(\"nodelogic_discount_price\"), \"value\") * (100 - __nodeGetElementProp(__nodeGetElement(\"nodelogic_discount_percent\"), \"value\"))) / 100) * 100) + 0.5) % 1)) / 100)) * 100) + 0.5) % 1)) / 100) } })",
+      "customNodeUi": null,
+      "groups": [
+        {
+          "id": "discount-calculator-group-1",
+          "name": "Inputs",
+          "description": "Reads the price and the discount percentage from the slider.",
+          "color": "#38bdf8",
+          "visible": true,
+          "showTerrain": true,
+          "memberIds": [
+            "discount-calculator-price",
+            "discount-calculator-percent",
+            "discount-calculator-hundred"
+          ]
+        },
+        {
+          "id": "discount-calculator-group-2",
+          "name": "Discount math",
+          "description": "Final price = price x (100 - discount) / 100; savings = price - final price.",
+          "color": "#a78bfa",
+          "visible": true,
+          "showTerrain": true,
+          "memberIds": [
+            "discount-calculator-keep",
+            "discount-calculator-final",
+            "discount-calculator-saved"
+          ]
+        },
+        {
+          "id": "discount-calculator-group-3",
+          "name": "Rounding",
+          "description": "Rounds both amounts to 2 decimals (free plan: done with Calculation nodes).",
+          "color": "#f59e0b",
+          "visible": true,
+          "showTerrain": true,
+          "memberIds": [
+            "discount-calculator-final-r-f",
+            "discount-calculator-final-r-half",
+            "discount-calculator-final-r-one",
+            "discount-calculator-final-r-scaled",
+            "discount-calculator-final-r-frac",
+            "discount-calculator-final-r",
+            "discount-calculator-saved-r-f",
+            "discount-calculator-saved-r-half",
+            "discount-calculator-saved-r-one",
+            "discount-calculator-saved-r-scaled",
+            "discount-calculator-saved-r-frac",
+            "discount-calculator-saved-r"
+          ]
+        },
+        {
+          "id": "discount-calculator-group-4",
+          "name": "Results",
+          "description": "Writes the final price and the savings into their labels.",
+          "color": "#34d399",
+          "visible": true,
+          "showTerrain": true,
+          "memberIds": [
+            "discount-calculator-out-final",
+            "discount-calculator-out-saved"
+          ]
+        }
+      ],
+      "updatedAt": 0,
+      "formatVersion": 2,
+      "revision": 1,
+      "publishedAt": 0,
+      "contentHash": "s1:06ee8ccd7860390720ee67606eee"
+    },
+    "outputConfigs": {
+      "nodelogic_discount_final": {
+        "executeOnLoad": true
+      },
+      "nodelogic_discount_saved": {
+        "executeOnLoad": true
+      }
+    },
+    "checks": [
+      {
+        "name": "default values",
+        "expect": {
+          "nodelogic_discount_final": "102",
+          "nodelogic_discount_saved": "18"
+        }
+      },
+      {
+        "name": "33% off 49.99",
+        "set": {
+          "nodelogic_discount_price": 49.99,
+          "nodelogic_discount_percent": 33
+        },
+        "expect": {
+          "nodelogic_discount_final": "33.49",
+          "nodelogic_discount_saved": "16.5"
+        }
+      }
+    ]
+  },
+  {
+    "slug": "tip-splitter-starter",
+    "title": "Tip & Bill Splitter",
+    "description": "Bill, tip percentage and number of people; shows the total with tip and what each person pays.",
+    "children": [
+      {
+        "name": "custom/element-label",
+        "attrs": {
+          "sliderId": "nodelogic_tip_title",
+          "nodelogicLabel": "Tip & Bill Splitter"
+        }
+      },
+      {
+        "name": "custom/element-label",
+        "attrs": {
+          "sliderId": "nodelogic_tip_bill_label",
+          "nodelogicLabel": "Bill amount"
+        }
+      },
+      {
+        "name": "custom/element-number",
+        "attrs": {
+          "sliderId": "nodelogic_tip_bill",
+          "min": 0,
+          "max": 99999,
+          "value": 80
+        }
+      },
+      {
+        "name": "custom/element-label",
+        "attrs": {
+          "sliderId": "nodelogic_tip_percent_label",
+          "nodelogicLabel": "Tip (%)"
+        }
+      },
+      {
+        "name": "custom/element-seekbar",
+        "attrs": {
+          "sliderId": "nodelogic_tip_percent",
+          "min": 0,
+          "max": 30,
+          "value": 15,
+          "trackProgressColor": "#f59e0b",
+          "thumbValueColor": "#111827",
+          "thumbBackgroundColor": "#f59e0b"
+        }
+      },
+      {
+        "name": "custom/element-label",
+        "attrs": {
+          "sliderId": "nodelogic_tip_people_label",
+          "nodelogicLabel": "Number of people"
+        }
+      },
+      {
+        "name": "custom/element-number",
+        "attrs": {
+          "sliderId": "nodelogic_tip_people",
+          "min": 1,
+          "max": 50,
+          "value": 2
+        }
+      },
+      {
+        "name": "custom/element-label",
+        "attrs": {
+          "sliderId": "nodelogic_tip_total_label",
+          "nodelogicLabel": "Total with tip"
+        }
+      },
+      {
+        "name": "custom/element-label",
+        "attrs": {
+          "sliderId": "nodelogic_tip_total",
+          "nodelogicLabel": "92"
+        }
+      },
+      {
+        "name": "custom/element-label",
+        "attrs": {
+          "sliderId": "nodelogic_tip_each_label",
+          "nodelogicLabel": "Each person pays"
+        }
+      },
+      {
+        "name": "custom/element-label",
+        "attrs": {
+          "sliderId": "nodelogic_tip_each",
+          "nodelogicLabel": "46"
+        }
+      }
+    ],
+    "graphState": {
+      "elements": [
+        {
+          "id": "tip-splitter-bill",
+          "name": "Bill",
+          "type": "element",
+          "x": 60,
+          "y": 60,
+          "data": {
+            "selectedElement": "nodelogic_tip_bill"
+          },
+          "valueType": "number"
+        },
+        {
+          "id": "tip-splitter-tip",
+          "name": "Tip %",
+          "type": "element",
+          "x": 60,
+          "y": 200,
+          "data": {
+            "selectedElement": "nodelogic_tip_percent"
+          },
+          "valueType": "number"
+        },
+        {
+          "id": "tip-splitter-people",
+          "name": "People",
+          "type": "element",
+          "x": 60,
+          "y": 340,
+          "data": {
+            "selectedElement": "nodelogic_tip_people"
+          },
+          "valueType": "number"
+        },
+        {
+          "id": "tip-splitter-hundred",
+          "name": "100",
+          "type": "number",
+          "x": 60,
+          "y": 480,
+          "data": {
+            "value": 100,
+            "valueText": "100"
+          },
+          "valueType": "number"
+        },
+        {
+          "id": "tip-splitter-factor",
+          "name": "100 + tip",
+          "type": "calculation",
+          "x": 300,
+          "y": 260,
+          "data": {
+            "operation": "+",
+            "inputCount": 2,
+            "inputValues": [
+              0,
+              0
+            ],
+            "inputOperations": {
+              "input0": "+"
+            }
+          },
+          "valueType": "number"
+        },
+        {
+          "id": "tip-splitter-total",
+          "name": "Bill x (100 + tip) / 100",
+          "type": "calculation",
+          "x": 540,
+          "y": 100,
+          "data": {
+            "operation": "*",
+            "inputCount": 3,
+            "inputValues": [
+              0,
+              0,
+              0
+            ],
+            "inputOperations": {
+              "input0": "*",
+              "input1": "/"
+            }
+          },
+          "valueType": "number"
+        },
+        {
+          "id": "tip-splitter-each",
+          "name": "Total / people",
+          "type": "calculation",
+          "x": 540,
+          "y": 380,
+          "data": {
+            "operation": "/",
+            "inputCount": 2,
+            "inputValues": [
+              0,
+              0
+            ],
+            "inputOperations": {
+              "input0": "/"
+            }
+          },
+          "valueType": "number"
+        },
+        {
+          "id": "tip-splitter-total-r-f",
+          "name": "x100",
+          "type": "number",
+          "x": 780,
+          "y": 150,
+          "data": {
+            "value": 100,
+            "valueText": "100"
+          },
+          "valueType": "number"
+        },
+        {
+          "id": "tip-splitter-total-r-half",
+          "name": "0.5",
+          "type": "number",
+          "x": 780,
+          "y": 230,
+          "data": {
+            "value": 0.5,
+            "valueText": "0.5"
+          },
+          "valueType": "number"
+        },
+        {
+          "id": "tip-splitter-total-r-one",
+          "name": "1",
+          "type": "number",
+          "x": 780,
+          "y": 310,
+          "data": {
+            "value": 1,
+            "valueText": "1"
+          },
+          "valueType": "number"
+        },
+        {
+          "id": "tip-splitter-total-r-scaled",
+          "name": "Scale and add 0.5",
+          "type": "calculation",
+          "x": 1000,
+          "y": 0,
+          "data": {
+            "operation": "*",
+            "inputCount": 3,
+            "inputValues": [
+              0,
+              0,
+              0
+            ],
+            "inputOperations": {
+              "input0": "*",
+              "input1": "+"
+            }
+          },
+          "valueType": "number"
+        },
+        {
+          "id": "tip-splitter-total-r-frac",
+          "name": "Fraction part",
+          "type": "calculation",
+          "x": 1000,
+          "y": 180,
+          "data": {
+            "operation": "%",
+            "inputCount": 2,
+            "inputValues": [
+              0,
+              0
+            ],
+            "inputOperations": {
+              "input0": "%"
+            }
+          },
+          "valueType": "number"
+        },
+        {
+          "id": "tip-splitter-total-r",
+          "name": "Rounded (2 decimals)",
+          "type": "calculation",
+          "x": 1240,
+          "y": 60,
+          "data": {
+            "operation": "-",
+            "inputCount": 3,
+            "inputValues": [
+              0,
+              0,
+              0
+            ],
+            "inputOperations": {
+              "input0": "-",
+              "input1": "/"
+            }
+          },
+          "valueType": "number"
+        },
+        {
+          "id": "tip-splitter-each-r-f",
+          "name": "x100",
+          "type": "number",
+          "x": 780,
+          "y": 570,
+          "data": {
+            "value": 100,
+            "valueText": "100"
+          },
+          "valueType": "number"
+        },
+        {
+          "id": "tip-splitter-each-r-half",
+          "name": "0.5",
+          "type": "number",
+          "x": 780,
+          "y": 650,
+          "data": {
+            "value": 0.5,
+            "valueText": "0.5"
+          },
+          "valueType": "number"
+        },
+        {
+          "id": "tip-splitter-each-r-one",
+          "name": "1",
+          "type": "number",
+          "x": 780,
+          "y": 730,
+          "data": {
+            "value": 1,
+            "valueText": "1"
+          },
+          "valueType": "number"
+        },
+        {
+          "id": "tip-splitter-each-r-scaled",
+          "name": "Scale and add 0.5",
+          "type": "calculation",
+          "x": 1000,
+          "y": 420,
+          "data": {
+            "operation": "*",
+            "inputCount": 3,
+            "inputValues": [
+              0,
+              0,
+              0
+            ],
+            "inputOperations": {
+              "input0": "*",
+              "input1": "+"
+            }
+          },
+          "valueType": "number"
+        },
+        {
+          "id": "tip-splitter-each-r-frac",
+          "name": "Fraction part",
+          "type": "calculation",
+          "x": 1000,
+          "y": 600,
+          "data": {
+            "operation": "%",
+            "inputCount": 2,
+            "inputValues": [
+              0,
+              0
+            ],
+            "inputOperations": {
+              "input0": "%"
+            }
+          },
+          "valueType": "number"
+        },
+        {
+          "id": "tip-splitter-each-r",
+          "name": "Rounded (2 decimals)",
+          "type": "calculation",
+          "x": 1240,
+          "y": 480,
+          "data": {
+            "operation": "-",
+            "inputCount": 3,
+            "inputValues": [
+              0,
+              0,
+              0
+            ],
+            "inputOperations": {
+              "input0": "-",
+              "input1": "/"
+            }
+          },
+          "valueType": "number"
+        },
+        {
+          "id": "tip-splitter-out-total",
+          "name": "Total with tip",
+          "type": "output",
+          "x": 1360,
+          "y": 60,
+          "data": {
+            "selectedElement": "nodelogic_tip_total",
+            "executeOnLoad": true,
+            "useIdInput": false,
+            "outputs": [],
+            "outputTargetElementPin": true
+          },
+          "valueType": "number"
+        },
+        {
+          "id": "tip-splitter-out-each",
+          "name": "Each pays",
+          "type": "output",
+          "x": 1360,
+          "y": 480,
+          "data": {
+            "selectedElement": "nodelogic_tip_each",
+            "executeOnLoad": true,
+            "useIdInput": false,
+            "outputs": [],
+            "outputTargetElementPin": true
+          },
+          "valueType": "number"
+        }
+      ],
+      "connections": [
+        {
+          "id": "tip-splitter-w1",
+          "fromId": "tip-splitter-hundred",
+          "fromOutput": "output0",
+          "toId": "tip-splitter-factor",
+          "toInput": "input0"
+        },
+        {
+          "id": "tip-splitter-w2",
+          "fromId": "tip-splitter-tip",
+          "fromOutput": "output0",
+          "toId": "tip-splitter-factor",
+          "toInput": "input1"
+        },
+        {
+          "id": "tip-splitter-w3",
+          "fromId": "tip-splitter-bill",
+          "fromOutput": "output0",
+          "toId": "tip-splitter-total",
+          "toInput": "input0"
+        },
+        {
+          "id": "tip-splitter-w4",
+          "fromId": "tip-splitter-factor",
+          "fromOutput": "output0",
+          "toId": "tip-splitter-total",
+          "toInput": "input1"
+        },
+        {
+          "id": "tip-splitter-w5",
+          "fromId": "tip-splitter-hundred",
+          "fromOutput": "output0",
+          "toId": "tip-splitter-total",
+          "toInput": "input2"
+        },
+        {
+          "id": "tip-splitter-w6",
+          "fromId": "tip-splitter-total",
+          "fromOutput": "output0",
+          "toId": "tip-splitter-each",
+          "toInput": "input0"
+        },
+        {
+          "id": "tip-splitter-w7",
+          "fromId": "tip-splitter-people",
+          "fromOutput": "output0",
+          "toId": "tip-splitter-each",
+          "toInput": "input1"
+        },
+        {
+          "id": "tip-splitter-w8",
+          "fromId": "tip-splitter-total",
+          "fromOutput": "output0",
+          "toId": "tip-splitter-total-r-scaled",
+          "toInput": "input0"
+        },
+        {
+          "id": "tip-splitter-w9",
+          "fromId": "tip-splitter-total-r-f",
+          "fromOutput": "output0",
+          "toId": "tip-splitter-total-r-scaled",
+          "toInput": "input1"
+        },
+        {
+          "id": "tip-splitter-w10",
+          "fromId": "tip-splitter-total-r-half",
+          "fromOutput": "output0",
+          "toId": "tip-splitter-total-r-scaled",
+          "toInput": "input2"
+        },
+        {
+          "id": "tip-splitter-w11",
+          "fromId": "tip-splitter-total-r-scaled",
+          "fromOutput": "output0",
+          "toId": "tip-splitter-total-r-frac",
+          "toInput": "input0"
+        },
+        {
+          "id": "tip-splitter-w12",
+          "fromId": "tip-splitter-total-r-one",
+          "fromOutput": "output0",
+          "toId": "tip-splitter-total-r-frac",
+          "toInput": "input1"
+        },
+        {
+          "id": "tip-splitter-w13",
+          "fromId": "tip-splitter-total-r-scaled",
+          "fromOutput": "output0",
+          "toId": "tip-splitter-total-r",
+          "toInput": "input0"
+        },
+        {
+          "id": "tip-splitter-w14",
+          "fromId": "tip-splitter-total-r-frac",
+          "fromOutput": "output0",
+          "toId": "tip-splitter-total-r",
+          "toInput": "input1"
+        },
+        {
+          "id": "tip-splitter-w15",
+          "fromId": "tip-splitter-total-r-f",
+          "fromOutput": "output0",
+          "toId": "tip-splitter-total-r",
+          "toInput": "input2"
+        },
+        {
+          "id": "tip-splitter-w16",
+          "fromId": "tip-splitter-each",
+          "fromOutput": "output0",
+          "toId": "tip-splitter-each-r-scaled",
+          "toInput": "input0"
+        },
+        {
+          "id": "tip-splitter-w17",
+          "fromId": "tip-splitter-each-r-f",
+          "fromOutput": "output0",
+          "toId": "tip-splitter-each-r-scaled",
+          "toInput": "input1"
+        },
+        {
+          "id": "tip-splitter-w18",
+          "fromId": "tip-splitter-each-r-half",
+          "fromOutput": "output0",
+          "toId": "tip-splitter-each-r-scaled",
+          "toInput": "input2"
+        },
+        {
+          "id": "tip-splitter-w19",
+          "fromId": "tip-splitter-each-r-scaled",
+          "fromOutput": "output0",
+          "toId": "tip-splitter-each-r-frac",
+          "toInput": "input0"
+        },
+        {
+          "id": "tip-splitter-w20",
+          "fromId": "tip-splitter-each-r-one",
+          "fromOutput": "output0",
+          "toId": "tip-splitter-each-r-frac",
+          "toInput": "input1"
+        },
+        {
+          "id": "tip-splitter-w21",
+          "fromId": "tip-splitter-each-r-scaled",
+          "fromOutput": "output0",
+          "toId": "tip-splitter-each-r",
+          "toInput": "input0"
+        },
+        {
+          "id": "tip-splitter-w22",
+          "fromId": "tip-splitter-each-r-frac",
+          "fromOutput": "output0",
+          "toId": "tip-splitter-each-r",
+          "toInput": "input1"
+        },
+        {
+          "id": "tip-splitter-w23",
+          "fromId": "tip-splitter-each-r-f",
+          "fromOutput": "output0",
+          "toId": "tip-splitter-each-r",
+          "toInput": "input2"
+        },
+        {
+          "id": "tip-splitter-w24",
+          "fromId": "tip-splitter-total-r",
+          "fromOutput": "output0",
+          "toId": "tip-splitter-out-total",
+          "toInput": "input1"
+        },
+        {
+          "id": "tip-splitter-w25",
+          "fromId": "tip-splitter-each-r",
+          "fromOutput": "output0",
+          "toId": "tip-splitter-out-each",
+          "toInput": "input1"
+        }
+      ],
+      "formula": "({ \" nlOutTarget:tip-splitter-out-total\": { \"__targetId\": \"nodelogic_tip_total\", \"value\": ((((((__nodeGetElementProp(__nodeGetElement(\"nodelogic_tip_bill\"), \"value\") * (100 + __nodeGetElementProp(__nodeGetElement(\"nodelogic_tip_percent\"), \"value\"))) / 100) * 100) + 0.5) - (((((__nodeGetElementProp(__nodeGetElement(\"nodelogic_tip_bill\"), \"value\") * (100 + __nodeGetElementProp(__nodeGetElement(\"nodelogic_tip_percent\"), \"value\"))) / 100) * 100) + 0.5) % 1)) / 100) }, \" nlOutTarget:tip-splitter-out-each\": { \"__targetId\": \"nodelogic_tip_each\", \"value\": (((((((__nodeGetElementProp(__nodeGetElement(\"nodelogic_tip_bill\"), \"value\") * (100 + __nodeGetElementProp(__nodeGetElement(\"nodelogic_tip_percent\"), \"value\"))) / 100) / __nodeGetElementProp(__nodeGetElement(\"nodelogic_tip_people\"), \"value\")) * 100) + 0.5) - ((((((__nodeGetElementProp(__nodeGetElement(\"nodelogic_tip_bill\"), \"value\") * (100 + __nodeGetElementProp(__nodeGetElement(\"nodelogic_tip_percent\"), \"value\"))) / 100) / __nodeGetElementProp(__nodeGetElement(\"nodelogic_tip_people\"), \"value\")) * 100) + 0.5) % 1)) / 100) } })",
+      "customNodeUi": null,
+      "groups": [
+        {
+          "id": "tip-splitter-group-1",
+          "name": "Inputs",
+          "description": "Reads the bill, the tip percentage and the number of people.",
+          "color": "#38bdf8",
+          "visible": true,
+          "showTerrain": true,
+          "memberIds": [
+            "tip-splitter-bill",
+            "tip-splitter-tip",
+            "tip-splitter-people",
+            "tip-splitter-hundred"
+          ]
+        },
+        {
+          "id": "tip-splitter-group-2",
+          "name": "Bill math",
+          "description": "Total = bill x (100 + tip) / 100; each person pays total / people.",
+          "color": "#a78bfa",
+          "visible": true,
+          "showTerrain": true,
+          "memberIds": [
+            "tip-splitter-factor",
+            "tip-splitter-total",
+            "tip-splitter-each"
+          ]
+        },
+        {
+          "id": "tip-splitter-group-3",
+          "name": "Rounding",
+          "description": "Rounds both amounts to 2 decimals.",
+          "color": "#f59e0b",
+          "visible": true,
+          "showTerrain": true,
+          "memberIds": [
+            "tip-splitter-total-r-f",
+            "tip-splitter-total-r-half",
+            "tip-splitter-total-r-one",
+            "tip-splitter-total-r-scaled",
+            "tip-splitter-total-r-frac",
+            "tip-splitter-total-r",
+            "tip-splitter-each-r-f",
+            "tip-splitter-each-r-half",
+            "tip-splitter-each-r-one",
+            "tip-splitter-each-r-scaled",
+            "tip-splitter-each-r-frac",
+            "tip-splitter-each-r"
+          ]
+        },
+        {
+          "id": "tip-splitter-group-4",
+          "name": "Results",
+          "description": "Writes the total with tip and the share per person.",
+          "color": "#34d399",
+          "visible": true,
+          "showTerrain": true,
+          "memberIds": [
+            "tip-splitter-out-total",
+            "tip-splitter-out-each"
+          ]
+        }
+      ],
+      "updatedAt": 0,
+      "formatVersion": 2,
+      "revision": 1,
+      "publishedAt": 0,
+      "contentHash": "s1:05e6913d8e66a10b009a6e461902"
+    },
+    "outputConfigs": {
+      "nodelogic_tip_total": {
+        "executeOnLoad": true
+      },
+      "nodelogic_tip_each": {
+        "executeOnLoad": true
+      }
+    },
+    "checks": [
+      {
+        "name": "default values",
+        "expect": {
+          "nodelogic_tip_total": "92",
+          "nodelogic_tip_each": "46"
+        }
+      },
+      {
+        "name": "3 people, 20%",
+        "set": {
+          "nodelogic_tip_people": 3,
+          "nodelogic_tip_percent": 20,
+          "nodelogic_tip_bill": 100
+        },
+        "expect": {
+          "nodelogic_tip_total": "120",
+          "nodelogic_tip_each": "40"
+        }
+      }
+    ]
+  },
+  {
+    "slug": "loan-calculator-starter",
+    "title": "Loan Payment Calculator",
+    "description": "Loan amount, yearly interest and term; shows the monthly payment (amortized) and the total repaid. The interest rate must be above 0.",
+    "children": [
+      {
+        "name": "custom/element-label",
+        "attrs": {
+          "sliderId": "nodelogic_loan_title",
+          "nodelogicLabel": "Loan Payment Calculator"
+        }
+      },
+      {
+        "name": "custom/element-label",
+        "attrs": {
+          "sliderId": "nodelogic_loan_amount_label",
+          "nodelogicLabel": "Loan amount"
+        }
+      },
+      {
+        "name": "custom/element-number",
+        "attrs": {
+          "sliderId": "nodelogic_loan_amount",
+          "min": 0,
+          "max": 10000000,
+          "value": 20000
+        }
+      },
+      {
+        "name": "custom/element-label",
+        "attrs": {
+          "sliderId": "nodelogic_loan_rate_label",
+          "nodelogicLabel": "Interest rate (% per year)"
+        }
+      },
+      {
+        "name": "custom/element-number",
+        "attrs": {
+          "sliderId": "nodelogic_loan_rate",
+          "min": 0.1,
+          "max": 50,
+          "value": 6
+        }
+      },
+      {
+        "name": "custom/element-label",
+        "attrs": {
+          "sliderId": "nodelogic_loan_years_label",
+          "nodelogicLabel": "Term (years)"
+        }
+      },
+      {
+        "name": "custom/element-seekbar",
+        "attrs": {
+          "sliderId": "nodelogic_loan_years",
+          "min": 1,
+          "max": 30,
+          "value": 5,
+          "trackProgressColor": "#2563eb",
+          "thumbValueColor": "#111827",
+          "thumbBackgroundColor": "#2563eb"
+        }
+      },
+      {
+        "name": "custom/element-label",
+        "attrs": {
+          "sliderId": "nodelogic_loan_payment_label",
+          "nodelogicLabel": "Monthly payment"
+        }
+      },
+      {
+        "name": "custom/element-label",
+        "attrs": {
+          "sliderId": "nodelogic_loan_payment",
+          "nodelogicLabel": "386.66"
+        }
+      },
+      {
+        "name": "custom/element-label",
+        "attrs": {
+          "sliderId": "nodelogic_loan_total_label",
+          "nodelogicLabel": "Total repaid"
+        }
+      },
+      {
+        "name": "custom/element-label",
+        "attrs": {
+          "sliderId": "nodelogic_loan_total",
+          "nodelogicLabel": "23199.6"
+        }
+      }
+    ],
+    "graphState": {
+      "elements": [
+        {
+          "id": "loan-calculator-amount",
+          "name": "Loan amount",
+          "type": "element",
+          "x": 60,
+          "y": 40,
+          "data": {
+            "selectedElement": "nodelogic_loan_amount"
+          },
+          "valueType": "number"
+        },
+        {
+          "id": "loan-calculator-rate",
+          "name": "Interest % / year",
+          "type": "element",
+          "x": 60,
+          "y": 180,
+          "data": {
+            "selectedElement": "nodelogic_loan_rate"
+          },
+          "valueType": "number"
+        },
+        {
+          "id": "loan-calculator-years",
+          "name": "Years",
+          "type": "element",
+          "x": 60,
+          "y": 320,
+          "data": {
+            "selectedElement": "nodelogic_loan_years"
+          },
+          "valueType": "number"
+        },
+        {
+          "id": "loan-calculator-c1200",
+          "name": "1200",
+          "type": "number",
+          "x": 60,
+          "y": 460,
+          "data": {
+            "value": 1200,
+            "valueText": "1200"
+          },
+          "valueType": "number"
+        },
+        {
+          "id": "loan-calculator-c12",
+          "name": "12",
+          "type": "number",
+          "x": 60,
+          "y": 540,
+          "data": {
+            "value": 12,
+            "valueText": "12"
+          },
+          "valueType": "number"
+        },
+        {
+          "id": "loan-calculator-c1",
+          "name": "1",
+          "type": "number",
+          "x": 60,
+          "y": 620,
+          "data": {
+            "value": 1,
+            "valueText": "1"
+          },
+          "valueType": "number"
+        },
+        {
+          "id": "loan-calculator-r",
+          "name": "Monthly rate (rate / 1200)",
+          "type": "calculation",
+          "x": 300,
+          "y": 200,
+          "data": {
+            "operation": "/",
+            "inputCount": 2,
+            "inputValues": [
+              0,
+              0
+            ],
+            "inputOperations": {
+              "input0": "/"
+            }
+          },
+          "valueType": "number"
+        },
+        {
+          "id": "loan-calculator-n",
+          "name": "Payments (years x 12)",
+          "type": "calculation",
+          "x": 300,
+          "y": 400,
+          "data": {
+            "operation": "*",
+            "inputCount": 2,
+            "inputValues": [
+              0,
+              0
+            ],
+            "inputOperations": {
+              "input0": "*"
+            }
+          },
+          "valueType": "number"
+        },
+        {
+          "id": "loan-calculator-growth",
+          "name": "(1 + r) ^ n",
+          "type": "calculation",
+          "x": 540,
+          "y": 320,
+          "data": {
+            "operation": "+",
+            "inputCount": 3,
+            "inputValues": [
+              0,
+              0,
+              0
+            ],
+            "inputOperations": {
+              "input0": "+",
+              "input1": "**"
+            }
+          },
+          "valueType": "number"
+        },
+        {
+          "id": "loan-calculator-top",
+          "name": "P x r x (1 + r) ^ n",
+          "type": "calculation",
+          "x": 780,
+          "y": 120,
+          "data": {
+            "operation": "*",
+            "inputCount": 3,
+            "inputValues": [
+              0,
+              0,
+              0
+            ],
+            "inputOperations": {
+              "input0": "*",
+              "input1": "*"
+            }
+          },
+          "valueType": "number"
+        },
+        {
+          "id": "loan-calculator-bottom",
+          "name": "(1 + r) ^ n - 1",
+          "type": "calculation",
+          "x": 780,
+          "y": 400,
+          "data": {
+            "operation": "-",
+            "inputCount": 2,
+            "inputValues": [
+              0,
+              0
+            ],
+            "inputOperations": {
+              "input0": "-"
+            }
+          },
+          "valueType": "number"
+        },
+        {
+          "id": "loan-calculator-payment",
+          "name": "Monthly payment",
+          "type": "calculation",
+          "x": 1020,
+          "y": 240,
+          "data": {
+            "operation": "/",
+            "inputCount": 2,
+            "inputValues": [
+              0,
+              0
+            ],
+            "inputOperations": {
+              "input0": "/"
+            }
+          },
+          "valueType": "number"
+        },
+        {
+          "id": "loan-calculator-payment-r-f",
+          "name": "x100",
+          "type": "number",
+          "x": 1260,
+          "y": 270,
+          "data": {
+            "value": 100,
+            "valueText": "100"
+          },
+          "valueType": "number"
+        },
+        {
+          "id": "loan-calculator-payment-r-half",
+          "name": "0.5",
+          "type": "number",
+          "x": 1260,
+          "y": 350,
+          "data": {
+            "value": 0.5,
+            "valueText": "0.5"
+          },
+          "valueType": "number"
+        },
+        {
+          "id": "loan-calculator-payment-r-one",
+          "name": "1",
+          "type": "number",
+          "x": 1260,
+          "y": 430,
+          "data": {
+            "value": 1,
+            "valueText": "1"
+          },
+          "valueType": "number"
+        },
+        {
+          "id": "loan-calculator-payment-r-scaled",
+          "name": "Scale and add 0.5",
+          "type": "calculation",
+          "x": 1480,
+          "y": 120,
+          "data": {
+            "operation": "*",
+            "inputCount": 3,
+            "inputValues": [
+              0,
+              0,
+              0
+            ],
+            "inputOperations": {
+              "input0": "*",
+              "input1": "+"
+            }
+          },
+          "valueType": "number"
+        },
+        {
+          "id": "loan-calculator-payment-r-frac",
+          "name": "Fraction part",
+          "type": "calculation",
+          "x": 1480,
+          "y": 300,
+          "data": {
+            "operation": "%",
+            "inputCount": 2,
+            "inputValues": [
+              0,
+              0
+            ],
+            "inputOperations": {
+              "input0": "%"
+            }
+          },
+          "valueType": "number"
+        },
+        {
+          "id": "loan-calculator-payment-r",
+          "name": "Rounded (2 decimals)",
+          "type": "calculation",
+          "x": 1720,
+          "y": 180,
+          "data": {
+            "operation": "-",
+            "inputCount": 3,
+            "inputValues": [
+              0,
+              0,
+              0
+            ],
+            "inputOperations": {
+              "input0": "-",
+              "input1": "/"
+            }
+          },
+          "valueType": "number"
+        },
+        {
+          "id": "loan-calculator-total",
+          "name": "Payment x payments",
+          "type": "calculation",
+          "x": 1780,
+          "y": 420,
+          "data": {
+            "operation": "*",
+            "inputCount": 2,
+            "inputValues": [
+              0,
+              0
+            ],
+            "inputOperations": {
+              "input0": "*"
+            }
+          },
+          "valueType": "number"
+        },
+        {
+          "id": "loan-calculator-total-r-f",
+          "name": "x100",
+          "type": "number",
+          "x": 2020,
+          "y": 570,
+          "data": {
+            "value": 100,
+            "valueText": "100"
+          },
+          "valueType": "number"
+        },
+        {
+          "id": "loan-calculator-total-r-half",
+          "name": "0.5",
+          "type": "number",
+          "x": 2020,
+          "y": 650,
+          "data": {
+            "value": 0.5,
+            "valueText": "0.5"
+          },
+          "valueType": "number"
+        },
+        {
+          "id": "loan-calculator-total-r-one",
+          "name": "1",
+          "type": "number",
+          "x": 2020,
+          "y": 730,
+          "data": {
+            "value": 1,
+            "valueText": "1"
+          },
+          "valueType": "number"
+        },
+        {
+          "id": "loan-calculator-total-r-scaled",
+          "name": "Scale and add 0.5",
+          "type": "calculation",
+          "x": 2240,
+          "y": 420,
+          "data": {
+            "operation": "*",
+            "inputCount": 3,
+            "inputValues": [
+              0,
+              0,
+              0
+            ],
+            "inputOperations": {
+              "input0": "*",
+              "input1": "+"
+            }
+          },
+          "valueType": "number"
+        },
+        {
+          "id": "loan-calculator-total-r-frac",
+          "name": "Fraction part",
+          "type": "calculation",
+          "x": 2240,
+          "y": 600,
+          "data": {
+            "operation": "%",
+            "inputCount": 2,
+            "inputValues": [
+              0,
+              0
+            ],
+            "inputOperations": {
+              "input0": "%"
+            }
+          },
+          "valueType": "number"
+        },
+        {
+          "id": "loan-calculator-total-r",
+          "name": "Rounded (2 decimals)",
+          "type": "calculation",
+          "x": 2480,
+          "y": 480,
+          "data": {
+            "operation": "-",
+            "inputCount": 3,
+            "inputValues": [
+              0,
+              0,
+              0
+            ],
+            "inputOperations": {
+              "input0": "-",
+              "input1": "/"
+            }
+          },
+          "valueType": "number"
+        },
+        {
+          "id": "loan-calculator-out-payment",
+          "name": "Monthly payment",
+          "type": "output",
+          "x": 1840,
+          "y": 140,
+          "data": {
+            "selectedElement": "nodelogic_loan_payment",
+            "executeOnLoad": true,
+            "useIdInput": false,
+            "outputs": [],
+            "outputTargetElementPin": true
+          },
+          "valueType": "number"
+        },
+        {
+          "id": "loan-calculator-out-total",
+          "name": "Total repaid",
+          "type": "output",
+          "x": 2560,
+          "y": 480,
+          "data": {
+            "selectedElement": "nodelogic_loan_total",
+            "executeOnLoad": true,
+            "useIdInput": false,
+            "outputs": [],
+            "outputTargetElementPin": true
+          },
+          "valueType": "number"
+        }
+      ],
+      "connections": [
+        {
+          "id": "loan-calculator-w1",
+          "fromId": "loan-calculator-rate",
+          "fromOutput": "output0",
+          "toId": "loan-calculator-r",
+          "toInput": "input0"
+        },
+        {
+          "id": "loan-calculator-w2",
+          "fromId": "loan-calculator-c1200",
+          "fromOutput": "output0",
+          "toId": "loan-calculator-r",
+          "toInput": "input1"
+        },
+        {
+          "id": "loan-calculator-w3",
+          "fromId": "loan-calculator-years",
+          "fromOutput": "output0",
+          "toId": "loan-calculator-n",
+          "toInput": "input0"
+        },
+        {
+          "id": "loan-calculator-w4",
+          "fromId": "loan-calculator-c12",
+          "fromOutput": "output0",
+          "toId": "loan-calculator-n",
+          "toInput": "input1"
+        },
+        {
+          "id": "loan-calculator-w5",
+          "fromId": "loan-calculator-c1",
+          "fromOutput": "output0",
+          "toId": "loan-calculator-growth",
+          "toInput": "input0"
+        },
+        {
+          "id": "loan-calculator-w6",
+          "fromId": "loan-calculator-r",
+          "fromOutput": "output0",
+          "toId": "loan-calculator-growth",
+          "toInput": "input1"
+        },
+        {
+          "id": "loan-calculator-w7",
+          "fromId": "loan-calculator-n",
+          "fromOutput": "output0",
+          "toId": "loan-calculator-growth",
+          "toInput": "input2"
+        },
+        {
+          "id": "loan-calculator-w8",
+          "fromId": "loan-calculator-amount",
+          "fromOutput": "output0",
+          "toId": "loan-calculator-top",
+          "toInput": "input0"
+        },
+        {
+          "id": "loan-calculator-w9",
+          "fromId": "loan-calculator-r",
+          "fromOutput": "output0",
+          "toId": "loan-calculator-top",
+          "toInput": "input1"
+        },
+        {
+          "id": "loan-calculator-w10",
+          "fromId": "loan-calculator-growth",
+          "fromOutput": "output0",
+          "toId": "loan-calculator-top",
+          "toInput": "input2"
+        },
+        {
+          "id": "loan-calculator-w11",
+          "fromId": "loan-calculator-growth",
+          "fromOutput": "output0",
+          "toId": "loan-calculator-bottom",
+          "toInput": "input0"
+        },
+        {
+          "id": "loan-calculator-w12",
+          "fromId": "loan-calculator-c1",
+          "fromOutput": "output0",
+          "toId": "loan-calculator-bottom",
+          "toInput": "input1"
+        },
+        {
+          "id": "loan-calculator-w13",
+          "fromId": "loan-calculator-top",
+          "fromOutput": "output0",
+          "toId": "loan-calculator-payment",
+          "toInput": "input0"
+        },
+        {
+          "id": "loan-calculator-w14",
+          "fromId": "loan-calculator-bottom",
+          "fromOutput": "output0",
+          "toId": "loan-calculator-payment",
+          "toInput": "input1"
+        },
+        {
+          "id": "loan-calculator-w15",
+          "fromId": "loan-calculator-payment",
+          "fromOutput": "output0",
+          "toId": "loan-calculator-payment-r-scaled",
+          "toInput": "input0"
+        },
+        {
+          "id": "loan-calculator-w16",
+          "fromId": "loan-calculator-payment-r-f",
+          "fromOutput": "output0",
+          "toId": "loan-calculator-payment-r-scaled",
+          "toInput": "input1"
+        },
+        {
+          "id": "loan-calculator-w17",
+          "fromId": "loan-calculator-payment-r-half",
+          "fromOutput": "output0",
+          "toId": "loan-calculator-payment-r-scaled",
+          "toInput": "input2"
+        },
+        {
+          "id": "loan-calculator-w18",
+          "fromId": "loan-calculator-payment-r-scaled",
+          "fromOutput": "output0",
+          "toId": "loan-calculator-payment-r-frac",
+          "toInput": "input0"
+        },
+        {
+          "id": "loan-calculator-w19",
+          "fromId": "loan-calculator-payment-r-one",
+          "fromOutput": "output0",
+          "toId": "loan-calculator-payment-r-frac",
+          "toInput": "input1"
+        },
+        {
+          "id": "loan-calculator-w20",
+          "fromId": "loan-calculator-payment-r-scaled",
+          "fromOutput": "output0",
+          "toId": "loan-calculator-payment-r",
+          "toInput": "input0"
+        },
+        {
+          "id": "loan-calculator-w21",
+          "fromId": "loan-calculator-payment-r-frac",
+          "fromOutput": "output0",
+          "toId": "loan-calculator-payment-r",
+          "toInput": "input1"
+        },
+        {
+          "id": "loan-calculator-w22",
+          "fromId": "loan-calculator-payment-r-f",
+          "fromOutput": "output0",
+          "toId": "loan-calculator-payment-r",
+          "toInput": "input2"
+        },
+        {
+          "id": "loan-calculator-w23",
+          "fromId": "loan-calculator-payment-r",
+          "fromOutput": "output0",
+          "toId": "loan-calculator-total",
+          "toInput": "input0"
+        },
+        {
+          "id": "loan-calculator-w24",
+          "fromId": "loan-calculator-n",
+          "fromOutput": "output0",
+          "toId": "loan-calculator-total",
+          "toInput": "input1"
+        },
+        {
+          "id": "loan-calculator-w25",
+          "fromId": "loan-calculator-total",
+          "fromOutput": "output0",
+          "toId": "loan-calculator-total-r-scaled",
+          "toInput": "input0"
+        },
+        {
+          "id": "loan-calculator-w26",
+          "fromId": "loan-calculator-total-r-f",
+          "fromOutput": "output0",
+          "toId": "loan-calculator-total-r-scaled",
+          "toInput": "input1"
+        },
+        {
+          "id": "loan-calculator-w27",
+          "fromId": "loan-calculator-total-r-half",
+          "fromOutput": "output0",
+          "toId": "loan-calculator-total-r-scaled",
+          "toInput": "input2"
+        },
+        {
+          "id": "loan-calculator-w28",
+          "fromId": "loan-calculator-total-r-scaled",
+          "fromOutput": "output0",
+          "toId": "loan-calculator-total-r-frac",
+          "toInput": "input0"
+        },
+        {
+          "id": "loan-calculator-w29",
+          "fromId": "loan-calculator-total-r-one",
+          "fromOutput": "output0",
+          "toId": "loan-calculator-total-r-frac",
+          "toInput": "input1"
+        },
+        {
+          "id": "loan-calculator-w30",
+          "fromId": "loan-calculator-total-r-scaled",
+          "fromOutput": "output0",
+          "toId": "loan-calculator-total-r",
+          "toInput": "input0"
+        },
+        {
+          "id": "loan-calculator-w31",
+          "fromId": "loan-calculator-total-r-frac",
+          "fromOutput": "output0",
+          "toId": "loan-calculator-total-r",
+          "toInput": "input1"
+        },
+        {
+          "id": "loan-calculator-w32",
+          "fromId": "loan-calculator-total-r-f",
+          "fromOutput": "output0",
+          "toId": "loan-calculator-total-r",
+          "toInput": "input2"
+        },
+        {
+          "id": "loan-calculator-w33",
+          "fromId": "loan-calculator-payment-r",
+          "fromOutput": "output0",
+          "toId": "loan-calculator-out-payment",
+          "toInput": "input1"
+        },
+        {
+          "id": "loan-calculator-w34",
+          "fromId": "loan-calculator-total-r",
+          "fromOutput": "output0",
+          "toId": "loan-calculator-out-total",
+          "toInput": "input1"
+        }
+      ],
+      "formula": "({ \" nlOutTarget:loan-calculator-out-payment\": { \"__targetId\": \"nodelogic_loan_payment\", \"value\": (((((((__nodeGetElementProp(__nodeGetElement(\"nodelogic_loan_amount\"), \"value\") * (__nodeGetElementProp(__nodeGetElement(\"nodelogic_loan_rate\"), \"value\") / 1200)) * ((1 + (__nodeGetElementProp(__nodeGetElement(\"nodelogic_loan_rate\"), \"value\") / 1200)) ** (__nodeGetElementProp(__nodeGetElement(\"nodelogic_loan_years\"), \"value\") * 12))) / (((1 + (__nodeGetElementProp(__nodeGetElement(\"nodelogic_loan_rate\"), \"value\") / 1200)) ** (__nodeGetElementProp(__nodeGetElement(\"nodelogic_loan_years\"), \"value\") * 12)) - 1)) * 100) + 0.5) - ((((((__nodeGetElementProp(__nodeGetElement(\"nodelogic_loan_amount\"), \"value\") * (__nodeGetElementProp(__nodeGetElement(\"nodelogic_loan_rate\"), \"value\") / 1200)) * ((1 + (__nodeGetElementProp(__nodeGetElement(\"nodelogic_loan_rate\"), \"value\") / 1200)) ** (__nodeGetElementProp(__nodeGetElement(\"nodelogic_loan_years\"), \"value\") * 12))) / (((1 + (__nodeGetElementProp(__nodeGetElement(\"nodelogic_loan_rate\"), \"value\") / 1200)) ** (__nodeGetElementProp(__nodeGetElement(\"nodelogic_loan_years\"), \"value\") * 12)) - 1)) * 100) + 0.5) % 1)) / 100) }, \" nlOutTarget:loan-calculator-out-total\": { \"__targetId\": \"nodelogic_loan_total\", \"value\": ((((((((((((__nodeGetElementProp(__nodeGetElement(\"nodelogic_loan_amount\"), \"value\") * (__nodeGetElementProp(__nodeGetElement(\"nodelogic_loan_rate\"), \"value\") / 1200)) * ((1 + (__nodeGetElementProp(__nodeGetElement(\"nodelogic_loan_rate\"), \"value\") / 1200)) ** (__nodeGetElementProp(__nodeGetElement(\"nodelogic_loan_years\"), \"value\") * 12))) / (((1 + (__nodeGetElementProp(__nodeGetElement(\"nodelogic_loan_rate\"), \"value\") / 1200)) ** (__nodeGetElementProp(__nodeGetElement(\"nodelogic_loan_years\"), \"value\") * 12)) - 1)) * 100) + 0.5) - ((((((__nodeGetElementProp(__nodeGetElement(\"nodelogic_loan_amount\"), \"value\") * (__nodeGetElementProp(__nodeGetElement(\"nodelogic_loan_rate\"), \"value\") / 1200)) * ((1 + (__nodeGetElementProp(__nodeGetElement(\"nodelogic_loan_rate\"), \"value\") / 1200)) ** (__nodeGetElementProp(__nodeGetElement(\"nodelogic_loan_years\"), \"value\") * 12))) / (((1 + (__nodeGetElementProp(__nodeGetElement(\"nodelogic_loan_rate\"), \"value\") / 1200)) ** (__nodeGetElementProp(__nodeGetElement(\"nodelogic_loan_years\"), \"value\") * 12)) - 1)) * 100) + 0.5) % 1)) / 100) * (__nodeGetElementProp(__nodeGetElement(\"nodelogic_loan_years\"), \"value\") * 12)) * 100) + 0.5) - (((((((((((__nodeGetElementProp(__nodeGetElement(\"nodelogic_loan_amount\"), \"value\") * (__nodeGetElementProp(__nodeGetElement(\"nodelogic_loan_rate\"), \"value\") / 1200)) * ((1 + (__nodeGetElementProp(__nodeGetElement(\"nodelogic_loan_rate\"), \"value\") / 1200)) ** (__nodeGetElementProp(__nodeGetElement(\"nodelogic_loan_years\"), \"value\") * 12))) / (((1 + (__nodeGetElementProp(__nodeGetElement(\"nodelogic_loan_rate\"), \"value\") / 1200)) ** (__nodeGetElementProp(__nodeGetElement(\"nodelogic_loan_years\"), \"value\") * 12)) - 1)) * 100) + 0.5) - ((((((__nodeGetElementProp(__nodeGetElement(\"nodelogic_loan_amount\"), \"value\") * (__nodeGetElementProp(__nodeGetElement(\"nodelogic_loan_rate\"), \"value\") / 1200)) * ((1 + (__nodeGetElementProp(__nodeGetElement(\"nodelogic_loan_rate\"), \"value\") / 1200)) ** (__nodeGetElementProp(__nodeGetElement(\"nodelogic_loan_years\"), \"value\") * 12))) / (((1 + (__nodeGetElementProp(__nodeGetElement(\"nodelogic_loan_rate\"), \"value\") / 1200)) ** (__nodeGetElementProp(__nodeGetElement(\"nodelogic_loan_years\"), \"value\") * 12)) - 1)) * 100) + 0.5) % 1)) / 100) * (__nodeGetElementProp(__nodeGetElement(\"nodelogic_loan_years\"), \"value\") * 12)) * 100) + 0.5) % 1)) / 100) } })",
+      "customNodeUi": null,
+      "groups": [
+        {
+          "id": "loan-calculator-group-1",
+          "name": "Inputs",
+          "description": "Reads the loan amount, the yearly interest rate and the term in years.",
+          "color": "#38bdf8",
+          "visible": true,
+          "showTerrain": true,
+          "memberIds": [
+            "loan-calculator-amount",
+            "loan-calculator-rate",
+            "loan-calculator-years",
+            "loan-calculator-c1200",
+            "loan-calculator-c12",
+            "loan-calculator-c1"
+          ]
+        },
+        {
+          "id": "loan-calculator-group-2",
+          "name": "Amortized payment",
+          "description": "Monthly payment = P x r x (1 + r)^n / ((1 + r)^n - 1), with r = rate / 1200 and n = years x 12; total = payment x n.",
+          "color": "#a78bfa",
+          "visible": true,
+          "showTerrain": true,
+          "memberIds": [
+            "loan-calculator-r",
+            "loan-calculator-n",
+            "loan-calculator-growth",
+            "loan-calculator-top",
+            "loan-calculator-bottom",
+            "loan-calculator-payment",
+            "loan-calculator-total"
+          ]
+        },
+        {
+          "id": "loan-calculator-group-3",
+          "name": "Rounding",
+          "description": "Rounds the payment and the total to 2 decimals.",
+          "color": "#f59e0b",
+          "visible": true,
+          "showTerrain": true,
+          "memberIds": [
+            "loan-calculator-payment-r-f",
+            "loan-calculator-payment-r-half",
+            "loan-calculator-payment-r-one",
+            "loan-calculator-payment-r-scaled",
+            "loan-calculator-payment-r-frac",
+            "loan-calculator-payment-r",
+            "loan-calculator-total-r-f",
+            "loan-calculator-total-r-half",
+            "loan-calculator-total-r-one",
+            "loan-calculator-total-r-scaled",
+            "loan-calculator-total-r-frac",
+            "loan-calculator-total-r"
+          ]
+        },
+        {
+          "id": "loan-calculator-group-4",
+          "name": "Results",
+          "description": "Writes the monthly payment and the total repaid.",
+          "color": "#34d399",
+          "visible": true,
+          "showTerrain": true,
+          "memberIds": [
+            "loan-calculator-out-payment",
+            "loan-calculator-out-total"
+          ]
+        }
+      ],
+      "updatedAt": 0,
+      "formatVersion": 2,
+      "revision": 1,
+      "publishedAt": 0,
+      "contentHash": "s1:115aba53c7c2ca098703d6d3ea88"
+    },
+    "outputConfigs": {
+      "nodelogic_loan_payment": {
+        "executeOnLoad": true
+      },
+      "nodelogic_loan_total": {
+        "executeOnLoad": true
+      }
+    },
+    "checks": [
+      {
+        "name": "default values",
+        "expect": {
+          "nodelogic_loan_payment": "386.66",
+          "nodelogic_loan_total": "23199.6"
+        }
+      },
+      {
+        "name": "10 years",
+        "set": {
+          "nodelogic_loan_years": 10
+        },
+        "expect": {
+          "nodelogic_loan_payment": "222.04",
+          "nodelogic_loan_total": "26644.8"
+        }
+      }
+    ]
+  },
+  {
+    "slug": "bmi-calculator-starter",
+    "title": "BMI Calculator",
+    "description": "Weight and height sliders; shows the body mass index with one decimal.",
+    "children": [
+      {
+        "name": "custom/element-label",
+        "attrs": {
+          "sliderId": "nodelogic_bmi_title",
+          "nodelogicLabel": "BMI Calculator"
+        }
+      },
+      {
+        "name": "custom/element-label",
+        "attrs": {
+          "sliderId": "nodelogic_bmi_weight_label",
+          "nodelogicLabel": "Weight (kg)"
+        }
+      },
+      {
+        "name": "custom/element-seekbar",
+        "attrs": {
+          "sliderId": "nodelogic_bmi_weight",
+          "min": 30,
+          "max": 200,
+          "value": 70,
+          "trackProgressColor": "#0d9488",
+          "thumbValueColor": "#111827",
+          "thumbBackgroundColor": "#0d9488"
+        }
+      },
+      {
+        "name": "custom/element-label",
+        "attrs": {
+          "sliderId": "nodelogic_bmi_height_label",
+          "nodelogicLabel": "Height (cm)"
+        }
+      },
+      {
+        "name": "custom/element-seekbar",
+        "attrs": {
+          "sliderId": "nodelogic_bmi_height",
+          "min": 120,
+          "max": 220,
+          "value": 175,
+          "trackProgressColor": "#0d9488",
+          "thumbValueColor": "#111827",
+          "thumbBackgroundColor": "#0d9488"
+        }
+      },
+      {
+        "name": "custom/element-label",
+        "attrs": {
+          "sliderId": "nodelogic_bmi_result_label",
+          "nodelogicLabel": "Your BMI"
+        }
+      },
+      {
+        "name": "custom/element-label",
+        "attrs": {
+          "sliderId": "nodelogic_bmi_result",
+          "nodelogicLabel": "22.9"
+        }
+      }
+    ],
+    "graphState": {
+      "elements": [
+        {
+          "id": "bmi-calculator-weight",
+          "name": "Weight (kg)",
+          "type": "element",
+          "x": 60,
+          "y": 60,
+          "data": {
+            "selectedElement": "nodelogic_bmi_weight"
+          },
+          "valueType": "number"
+        },
+        {
+          "id": "bmi-calculator-height",
+          "name": "Height (cm)",
+          "type": "element",
+          "x": 60,
+          "y": 200,
+          "data": {
+            "selectedElement": "nodelogic_bmi_height"
+          },
+          "valueType": "number"
+        },
+        {
+          "id": "bmi-calculator-c100",
+          "name": "100",
+          "type": "number",
+          "x": 60,
+          "y": 340,
+          "data": {
+            "value": 100,
+            "valueText": "100"
+          },
+          "valueType": "number"
+        },
+        {
+          "id": "bmi-calculator-c2",
+          "name": "2",
+          "type": "number",
+          "x": 60,
+          "y": 420,
+          "data": {
+            "value": 2,
+            "valueText": "2"
+          },
+          "valueType": "number"
+        },
+        {
+          "id": "bmi-calculator-meters",
+          "name": "Height in m, squared",
+          "type": "calculation",
+          "x": 300,
+          "y": 240,
+          "data": {
+            "operation": "/",
+            "inputCount": 3,
+            "inputValues": [
+              0,
+              0,
+              0
+            ],
+            "inputOperations": {
+              "input0": "/",
+              "input1": "**"
+            }
+          },
+          "valueType": "number"
+        },
+        {
+          "id": "bmi-calculator-bmi",
+          "name": "Weight / height²",
+          "type": "calculation",
+          "x": 540,
+          "y": 120,
+          "data": {
+            "operation": "/",
+            "inputCount": 2,
+            "inputValues": [
+              0,
+              0
+            ],
+            "inputOperations": {
+              "input0": "/"
+            }
+          },
+          "valueType": "number"
+        },
+        {
+          "id": "bmi-calculator-bmi-r-f",
+          "name": "x10",
+          "type": "number",
+          "x": 780,
+          "y": 210,
+          "data": {
+            "value": 10,
+            "valueText": "10"
+          },
+          "valueType": "number"
+        },
+        {
+          "id": "bmi-calculator-bmi-r-half",
+          "name": "0.5",
+          "type": "number",
+          "x": 780,
+          "y": 290,
+          "data": {
+            "value": 0.5,
+            "valueText": "0.5"
+          },
+          "valueType": "number"
+        },
+        {
+          "id": "bmi-calculator-bmi-r-one",
+          "name": "1",
+          "type": "number",
+          "x": 780,
+          "y": 370,
+          "data": {
+            "value": 1,
+            "valueText": "1"
+          },
+          "valueType": "number"
+        },
+        {
+          "id": "bmi-calculator-bmi-r-scaled",
+          "name": "Scale and add 0.5",
+          "type": "calculation",
+          "x": 1000,
+          "y": 60,
+          "data": {
+            "operation": "*",
+            "inputCount": 3,
+            "inputValues": [
+              0,
+              0,
+              0
+            ],
+            "inputOperations": {
+              "input0": "*",
+              "input1": "+"
+            }
+          },
+          "valueType": "number"
+        },
+        {
+          "id": "bmi-calculator-bmi-r-frac",
+          "name": "Fraction part",
+          "type": "calculation",
+          "x": 1000,
+          "y": 240,
+          "data": {
+            "operation": "%",
+            "inputCount": 2,
+            "inputValues": [
+              0,
+              0
+            ],
+            "inputOperations": {
+              "input0": "%"
+            }
+          },
+          "valueType": "number"
+        },
+        {
+          "id": "bmi-calculator-bmi-r",
+          "name": "Rounded (1 decimals)",
+          "type": "calculation",
+          "x": 1240,
+          "y": 120,
+          "data": {
+            "operation": "-",
+            "inputCount": 3,
+            "inputValues": [
+              0,
+              0,
+              0
+            ],
+            "inputOperations": {
+              "input0": "-",
+              "input1": "/"
+            }
+          },
+          "valueType": "number"
+        },
+        {
+          "id": "bmi-calculator-out",
+          "name": "BMI",
+          "type": "output",
+          "x": 1340,
+          "y": 120,
+          "data": {
+            "selectedElement": "nodelogic_bmi_result",
+            "executeOnLoad": true,
+            "useIdInput": false,
+            "outputs": [],
+            "outputTargetElementPin": true
+          },
+          "valueType": "number"
+        }
+      ],
+      "connections": [
+        {
+          "id": "bmi-calculator-w1",
+          "fromId": "bmi-calculator-height",
+          "fromOutput": "output0",
+          "toId": "bmi-calculator-meters",
+          "toInput": "input0"
+        },
+        {
+          "id": "bmi-calculator-w2",
+          "fromId": "bmi-calculator-c100",
+          "fromOutput": "output0",
+          "toId": "bmi-calculator-meters",
+          "toInput": "input1"
+        },
+        {
+          "id": "bmi-calculator-w3",
+          "fromId": "bmi-calculator-c2",
+          "fromOutput": "output0",
+          "toId": "bmi-calculator-meters",
+          "toInput": "input2"
+        },
+        {
+          "id": "bmi-calculator-w4",
+          "fromId": "bmi-calculator-weight",
+          "fromOutput": "output0",
+          "toId": "bmi-calculator-bmi",
+          "toInput": "input0"
+        },
+        {
+          "id": "bmi-calculator-w5",
+          "fromId": "bmi-calculator-meters",
+          "fromOutput": "output0",
+          "toId": "bmi-calculator-bmi",
+          "toInput": "input1"
+        },
+        {
+          "id": "bmi-calculator-w6",
+          "fromId": "bmi-calculator-bmi",
+          "fromOutput": "output0",
+          "toId": "bmi-calculator-bmi-r-scaled",
+          "toInput": "input0"
+        },
+        {
+          "id": "bmi-calculator-w7",
+          "fromId": "bmi-calculator-bmi-r-f",
+          "fromOutput": "output0",
+          "toId": "bmi-calculator-bmi-r-scaled",
+          "toInput": "input1"
+        },
+        {
+          "id": "bmi-calculator-w8",
+          "fromId": "bmi-calculator-bmi-r-half",
+          "fromOutput": "output0",
+          "toId": "bmi-calculator-bmi-r-scaled",
+          "toInput": "input2"
+        },
+        {
+          "id": "bmi-calculator-w9",
+          "fromId": "bmi-calculator-bmi-r-scaled",
+          "fromOutput": "output0",
+          "toId": "bmi-calculator-bmi-r-frac",
+          "toInput": "input0"
+        },
+        {
+          "id": "bmi-calculator-w10",
+          "fromId": "bmi-calculator-bmi-r-one",
+          "fromOutput": "output0",
+          "toId": "bmi-calculator-bmi-r-frac",
+          "toInput": "input1"
+        },
+        {
+          "id": "bmi-calculator-w11",
+          "fromId": "bmi-calculator-bmi-r-scaled",
+          "fromOutput": "output0",
+          "toId": "bmi-calculator-bmi-r",
+          "toInput": "input0"
+        },
+        {
+          "id": "bmi-calculator-w12",
+          "fromId": "bmi-calculator-bmi-r-frac",
+          "fromOutput": "output0",
+          "toId": "bmi-calculator-bmi-r",
+          "toInput": "input1"
+        },
+        {
+          "id": "bmi-calculator-w13",
+          "fromId": "bmi-calculator-bmi-r-f",
+          "fromOutput": "output0",
+          "toId": "bmi-calculator-bmi-r",
+          "toInput": "input2"
+        },
+        {
+          "id": "bmi-calculator-w14",
+          "fromId": "bmi-calculator-bmi-r",
+          "fromOutput": "output0",
+          "toId": "bmi-calculator-out",
+          "toInput": "input1"
+        }
+      ],
+      "formula": "({ \" nlOutTarget:bmi-calculator-out\": { \"__targetId\": \"nodelogic_bmi_result\", \"value\": (((((__nodeGetElementProp(__nodeGetElement(\"nodelogic_bmi_weight\"), \"value\") / ((__nodeGetElementProp(__nodeGetElement(\"nodelogic_bmi_height\"), \"value\") / 100) ** 2)) * 10) + 0.5) - ((((__nodeGetElementProp(__nodeGetElement(\"nodelogic_bmi_weight\"), \"value\") / ((__nodeGetElementProp(__nodeGetElement(\"nodelogic_bmi_height\"), \"value\") / 100) ** 2)) * 10) + 0.5) % 1)) / 10) } })",
+      "customNodeUi": null,
+      "groups": [
+        {
+          "id": "bmi-calculator-group-1",
+          "name": "Inputs",
+          "description": "Reads the weight and the height from the sliders.",
+          "color": "#38bdf8",
+          "visible": true,
+          "showTerrain": true,
+          "memberIds": [
+            "bmi-calculator-weight",
+            "bmi-calculator-height",
+            "bmi-calculator-c100",
+            "bmi-calculator-c2"
+          ]
+        },
+        {
+          "id": "bmi-calculator-group-2",
+          "name": "BMI",
+          "description": "BMI = weight / (height in meters)².",
+          "color": "#a78bfa",
+          "visible": true,
+          "showTerrain": true,
+          "memberIds": [
+            "bmi-calculator-meters",
+            "bmi-calculator-bmi"
+          ]
+        },
+        {
+          "id": "bmi-calculator-group-3",
+          "name": "Rounding",
+          "description": "Rounds the BMI to 1 decimal.",
+          "color": "#f59e0b",
+          "visible": true,
+          "showTerrain": true,
+          "memberIds": [
+            "bmi-calculator-bmi-r-f",
+            "bmi-calculator-bmi-r-half",
+            "bmi-calculator-bmi-r-one",
+            "bmi-calculator-bmi-r-scaled",
+            "bmi-calculator-bmi-r-frac",
+            "bmi-calculator-bmi-r"
+          ]
+        },
+        {
+          "id": "bmi-calculator-group-4",
+          "name": "Result",
+          "description": "Writes the BMI into the \"Your BMI\" label.",
+          "color": "#34d399",
+          "visible": true,
+          "showTerrain": true,
+          "memberIds": [
+            "bmi-calculator-out"
+          ]
+        }
+      ],
+      "updatedAt": 0,
+      "formatVersion": 2,
+      "revision": 1,
+      "publishedAt": 0,
+      "contentHash": "s1:05e905332ce2fd102010a5502a36"
+    },
+    "outputConfigs": {
+      "nodelogic_bmi_result": {
+        "executeOnLoad": true
+      }
+    },
+    "checks": [
+      {
+        "name": "default values",
+        "expect": {
+          "nodelogic_bmi_result": "22.9"
+        }
+      },
+      {
+        "name": "90 kg",
+        "set": {
+          "nodelogic_bmi_weight": 90
+        },
+        "expect": {
+          "nodelogic_bmi_result": "29.4"
+        }
+      }
+    ]
+  },
+  {
+    "slug": "temperature-converter-starter",
+    "title": "Temperature Converter",
+    "description": "Converts degrees Celsius to Fahrenheit as the visitor types.",
+    "children": [
+      {
+        "name": "custom/element-label",
+        "attrs": {
+          "sliderId": "nodelogic_temp_title",
+          "nodelogicLabel": "Temperature Converter"
+        }
+      },
+      {
+        "name": "custom/element-label",
+        "attrs": {
+          "sliderId": "nodelogic_temp_celsius_label",
+          "nodelogicLabel": "Degrees Celsius"
+        }
+      },
+      {
+        "name": "custom/element-number",
+        "attrs": {
+          "sliderId": "nodelogic_temp_celsius",
+          "min": -100,
+          "max": 1000,
+          "value": 20
+        }
+      },
+      {
+        "name": "custom/element-label",
+        "attrs": {
+          "sliderId": "nodelogic_temp_fahrenheit_label",
+          "nodelogicLabel": "Degrees Fahrenheit"
+        }
+      },
+      {
+        "name": "custom/element-label",
+        "attrs": {
+          "sliderId": "nodelogic_temp_fahrenheit",
+          "nodelogicLabel": "68"
+        }
+      }
+    ],
+    "graphState": {
+      "elements": [
+        {
+          "id": "temperature-converter-celsius",
+          "name": "Celsius",
+          "type": "element",
+          "x": 60,
+          "y": 60,
+          "data": {
+            "selectedElement": "nodelogic_temp_celsius"
+          },
+          "valueType": "number"
+        },
+        {
+          "id": "temperature-converter-c9",
+          "name": "9",
+          "type": "number",
+          "x": 60,
+          "y": 200,
+          "data": {
+            "value": 9,
+            "valueText": "9"
+          },
+          "valueType": "number"
+        },
+        {
+          "id": "temperature-converter-c5",
+          "name": "5",
+          "type": "number",
+          "x": 60,
+          "y": 280,
+          "data": {
+            "value": 5,
+            "valueText": "5"
+          },
+          "valueType": "number"
+        },
+        {
+          "id": "temperature-converter-c32",
+          "name": "32",
+          "type": "number",
+          "x": 60,
+          "y": 360,
+          "data": {
+            "value": 32,
+            "valueText": "32"
+          },
+          "valueType": "number"
+        },
+        {
+          "id": "temperature-converter-f",
+          "name": "°C x 9 / 5 + 32",
+          "type": "calculation",
+          "x": 300,
+          "y": 120,
+          "data": {
+            "operation": "*",
+            "inputCount": 4,
+            "inputValues": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "inputOperations": {
+              "input0": "*",
+              "input1": "/",
+              "input2": "+"
+            }
+          },
+          "valueType": "number"
+        },
+        {
+          "id": "temperature-converter-f-r-f",
+          "name": "x10",
+          "type": "number",
+          "x": 540,
+          "y": 210,
+          "data": {
+            "value": 10,
+            "valueText": "10"
+          },
+          "valueType": "number"
+        },
+        {
+          "id": "temperature-converter-f-r-half",
+          "name": "0.5",
+          "type": "number",
+          "x": 540,
+          "y": 290,
+          "data": {
+            "value": 0.5,
+            "valueText": "0.5"
+          },
+          "valueType": "number"
+        },
+        {
+          "id": "temperature-converter-f-r-one",
+          "name": "1",
+          "type": "number",
+          "x": 540,
+          "y": 370,
+          "data": {
+            "value": 1,
+            "valueText": "1"
+          },
+          "valueType": "number"
+        },
+        {
+          "id": "temperature-converter-f-r-scaled",
+          "name": "Scale and add 0.5",
+          "type": "calculation",
+          "x": 760,
+          "y": 60,
+          "data": {
+            "operation": "*",
+            "inputCount": 3,
+            "inputValues": [
+              0,
+              0,
+              0
+            ],
+            "inputOperations": {
+              "input0": "*",
+              "input1": "+"
+            }
+          },
+          "valueType": "number"
+        },
+        {
+          "id": "temperature-converter-f-r-frac",
+          "name": "Fraction part",
+          "type": "calculation",
+          "x": 760,
+          "y": 240,
+          "data": {
+            "operation": "%",
+            "inputCount": 2,
+            "inputValues": [
+              0,
+              0
+            ],
+            "inputOperations": {
+              "input0": "%"
+            }
+          },
+          "valueType": "number"
+        },
+        {
+          "id": "temperature-converter-f-r",
+          "name": "Rounded (1 decimals)",
+          "type": "calculation",
+          "x": 1000,
+          "y": 120,
+          "data": {
+            "operation": "-",
+            "inputCount": 3,
+            "inputValues": [
+              0,
+              0,
+              0
+            ],
+            "inputOperations": {
+              "input0": "-",
+              "input1": "/"
+            }
+          },
+          "valueType": "number"
+        },
+        {
+          "id": "temperature-converter-out",
+          "name": "Fahrenheit",
+          "type": "output",
+          "x": 1100,
+          "y": 120,
+          "data": {
+            "selectedElement": "nodelogic_temp_fahrenheit",
+            "executeOnLoad": true,
+            "useIdInput": false,
+            "outputs": [],
+            "outputTargetElementPin": true
+          },
+          "valueType": "number"
+        }
+      ],
+      "connections": [
+        {
+          "id": "temperature-converter-w1",
+          "fromId": "temperature-converter-celsius",
+          "fromOutput": "output0",
+          "toId": "temperature-converter-f",
+          "toInput": "input0"
+        },
+        {
+          "id": "temperature-converter-w2",
+          "fromId": "temperature-converter-c9",
+          "fromOutput": "output0",
+          "toId": "temperature-converter-f",
+          "toInput": "input1"
+        },
+        {
+          "id": "temperature-converter-w3",
+          "fromId": "temperature-converter-c5",
+          "fromOutput": "output0",
+          "toId": "temperature-converter-f",
+          "toInput": "input2"
+        },
+        {
+          "id": "temperature-converter-w4",
+          "fromId": "temperature-converter-c32",
+          "fromOutput": "output0",
+          "toId": "temperature-converter-f",
+          "toInput": "input3"
+        },
+        {
+          "id": "temperature-converter-w5",
+          "fromId": "temperature-converter-f",
+          "fromOutput": "output0",
+          "toId": "temperature-converter-f-r-scaled",
+          "toInput": "input0"
+        },
+        {
+          "id": "temperature-converter-w6",
+          "fromId": "temperature-converter-f-r-f",
+          "fromOutput": "output0",
+          "toId": "temperature-converter-f-r-scaled",
+          "toInput": "input1"
+        },
+        {
+          "id": "temperature-converter-w7",
+          "fromId": "temperature-converter-f-r-half",
+          "fromOutput": "output0",
+          "toId": "temperature-converter-f-r-scaled",
+          "toInput": "input2"
+        },
+        {
+          "id": "temperature-converter-w8",
+          "fromId": "temperature-converter-f-r-scaled",
+          "fromOutput": "output0",
+          "toId": "temperature-converter-f-r-frac",
+          "toInput": "input0"
+        },
+        {
+          "id": "temperature-converter-w9",
+          "fromId": "temperature-converter-f-r-one",
+          "fromOutput": "output0",
+          "toId": "temperature-converter-f-r-frac",
+          "toInput": "input1"
+        },
+        {
+          "id": "temperature-converter-w10",
+          "fromId": "temperature-converter-f-r-scaled",
+          "fromOutput": "output0",
+          "toId": "temperature-converter-f-r",
+          "toInput": "input0"
+        },
+        {
+          "id": "temperature-converter-w11",
+          "fromId": "temperature-converter-f-r-frac",
+          "fromOutput": "output0",
+          "toId": "temperature-converter-f-r",
+          "toInput": "input1"
+        },
+        {
+          "id": "temperature-converter-w12",
+          "fromId": "temperature-converter-f-r-f",
+          "fromOutput": "output0",
+          "toId": "temperature-converter-f-r",
+          "toInput": "input2"
+        },
+        {
+          "id": "temperature-converter-w13",
+          "fromId": "temperature-converter-f-r",
+          "fromOutput": "output0",
+          "toId": "temperature-converter-out",
+          "toInput": "input1"
+        }
+      ],
+      "formula": "({ \" nlOutTarget:temperature-converter-out\": { \"__targetId\": \"nodelogic_temp_fahrenheit\", \"value\": (((((((__nodeGetElementProp(__nodeGetElement(\"nodelogic_temp_celsius\"), \"value\") * 9) / 5) + 32) * 10) + 0.5) - ((((((__nodeGetElementProp(__nodeGetElement(\"nodelogic_temp_celsius\"), \"value\") * 9) / 5) + 32) * 10) + 0.5) % 1)) / 10) } })",
+      "customNodeUi": null,
+      "groups": [
+        {
+          "id": "temperature-converter-group-1",
+          "name": "Input",
+          "description": "Reads the temperature in degrees Celsius.",
+          "color": "#38bdf8",
+          "visible": true,
+          "showTerrain": true,
+          "memberIds": [
+            "temperature-converter-celsius",
+            "temperature-converter-c9",
+            "temperature-converter-c5",
+            "temperature-converter-c32"
+          ]
+        },
+        {
+          "id": "temperature-converter-group-2",
+          "name": "Conversion",
+          "description": "°F = °C x 9 / 5 + 32.",
+          "color": "#a78bfa",
+          "visible": true,
+          "showTerrain": true,
+          "memberIds": [
+            "temperature-converter-f"
+          ]
+        },
+        {
+          "id": "temperature-converter-group-3",
+          "name": "Rounding",
+          "description": "Rounds to 1 decimal.",
+          "color": "#f59e0b",
+          "visible": true,
+          "showTerrain": true,
+          "memberIds": [
+            "temperature-converter-f-r-f",
+            "temperature-converter-f-r-half",
+            "temperature-converter-f-r-one",
+            "temperature-converter-f-r-scaled",
+            "temperature-converter-f-r-frac",
+            "temperature-converter-f-r"
+          ]
+        },
+        {
+          "id": "temperature-converter-group-4",
+          "name": "Result",
+          "description": "Writes the temperature in °F.",
+          "color": "#34d399",
+          "visible": true,
+          "showTerrain": true,
+          "memberIds": [
+            "temperature-converter-out"
+          ]
+        }
+      ],
+      "updatedAt": 0,
+      "formatVersion": 2,
+      "revision": 1,
+      "publishedAt": 0,
+      "contentHash": "s1:07d0fd481ec84c01e74fec790694"
+    },
+    "outputConfigs": {
+      "nodelogic_temp_fahrenheit": {
+        "executeOnLoad": true
+      }
+    },
+    "checks": [
+      {
+        "name": "default values",
+        "expect": {
+          "nodelogic_temp_fahrenheit": "68"
+        }
+      },
+      {
+        "name": "37 °C",
+        "set": {
+          "nodelogic_temp_celsius": 37
+        },
+        "expect": {
+          "nodelogic_temp_fahrenheit": "98.6"
+        }
+      }
+    ]
+  },
+  {
+    "slug": "project-quote-starter",
+    "title": "Project Quote",
+    "description": "Number of pages, price per page and a setup fee; shows the live project quote.",
+    "children": [
+      {
+        "name": "custom/element-label",
+        "attrs": {
+          "sliderId": "nodelogic_quote_title",
+          "nodelogicLabel": "Project Quote"
+        }
+      },
+      {
+        "name": "custom/element-label",
+        "attrs": {
+          "sliderId": "nodelogic_quote_pages_label",
+          "nodelogicLabel": "Number of pages"
+        }
+      },
+      {
+        "name": "custom/element-seekbar",
+        "attrs": {
+          "sliderId": "nodelogic_quote_pages",
+          "min": 1,
+          "max": 30,
+          "value": 5,
+          "trackProgressColor": "#7c3aed",
+          "thumbValueColor": "#111827",
+          "thumbBackgroundColor": "#7c3aed"
+        }
+      },
+      {
+        "name": "custom/element-label",
+        "attrs": {
+          "sliderId": "nodelogic_quote_rate_label",
+          "nodelogicLabel": "Price per page"
+        }
+      },
+      {
+        "name": "custom/element-number",
+        "attrs": {
+          "sliderId": "nodelogic_quote_rate",
+          "min": 0,
+          "max": 99999,
+          "value": 150
+        }
+      },
+      {
+        "name": "custom/element-label",
+        "attrs": {
+          "sliderId": "nodelogic_quote_setup_label",
+          "nodelogicLabel": "Setup fee"
+        }
+      },
+      {
+        "name": "custom/element-number",
+        "attrs": {
+          "sliderId": "nodelogic_quote_setup",
+          "min": 0,
+          "max": 99999,
+          "value": 300
+        }
+      },
+      {
+        "name": "custom/element-label",
+        "attrs": {
+          "sliderId": "nodelogic_quote_total_label",
+          "nodelogicLabel": "Your quote"
+        }
+      },
+      {
+        "name": "custom/element-label",
+        "attrs": {
+          "sliderId": "nodelogic_quote_total",
+          "nodelogicLabel": "1050"
+        }
+      }
+    ],
+    "graphState": {
+      "elements": [
+        {
+          "id": "project-quote-pages",
+          "name": "Pages",
+          "type": "element",
+          "x": 60,
+          "y": 60,
+          "data": {
+            "selectedElement": "nodelogic_quote_pages"
+          },
+          "valueType": "number"
+        },
+        {
+          "id": "project-quote-rate",
+          "name": "Price per page",
+          "type": "element",
+          "x": 60,
+          "y": 200,
+          "data": {
+            "selectedElement": "nodelogic_quote_rate"
+          },
+          "valueType": "number"
+        },
+        {
+          "id": "project-quote-setup",
+          "name": "Setup fee",
+          "type": "element",
+          "x": 60,
+          "y": 340,
+          "data": {
+            "selectedElement": "nodelogic_quote_setup"
+          },
+          "valueType": "number"
+        },
+        {
+          "id": "project-quote-total",
+          "name": "Pages x price + setup",
+          "type": "calculation",
+          "x": 320,
+          "y": 180,
+          "data": {
+            "operation": "*",
+            "inputCount": 3,
+            "inputValues": [
+              0,
+              0,
+              0
+            ],
+            "inputOperations": {
+              "input0": "*",
+              "input1": "+"
+            }
+          },
+          "valueType": "number"
+        },
+        {
+          "id": "project-quote-out",
+          "name": "Quote",
+          "type": "output",
+          "x": 600,
+          "y": 180,
+          "data": {
+            "selectedElement": "nodelogic_quote_total",
+            "executeOnLoad": true,
+            "useIdInput": false,
+            "outputs": [],
+            "outputTargetElementPin": true
+          },
+          "valueType": "number"
+        }
+      ],
+      "connections": [
+        {
+          "id": "project-quote-w1",
+          "fromId": "project-quote-pages",
+          "fromOutput": "output0",
+          "toId": "project-quote-total",
+          "toInput": "input0"
+        },
+        {
+          "id": "project-quote-w2",
+          "fromId": "project-quote-rate",
+          "fromOutput": "output0",
+          "toId": "project-quote-total",
+          "toInput": "input1"
+        },
+        {
+          "id": "project-quote-w3",
+          "fromId": "project-quote-setup",
+          "fromOutput": "output0",
+          "toId": "project-quote-total",
+          "toInput": "input2"
+        },
+        {
+          "id": "project-quote-w4",
+          "fromId": "project-quote-total",
+          "fromOutput": "output0",
+          "toId": "project-quote-out",
+          "toInput": "input1"
+        }
+      ],
+      "formula": "({ \" nlOutTarget:project-quote-out\": { \"__targetId\": \"nodelogic_quote_total\", \"value\": ((__nodeGetElementProp(__nodeGetElement(\"nodelogic_quote_pages\"), \"value\") * __nodeGetElementProp(__nodeGetElement(\"nodelogic_quote_rate\"), \"value\")) + __nodeGetElementProp(__nodeGetElement(\"nodelogic_quote_setup\"), \"value\")) } })",
+      "customNodeUi": null,
+      "groups": [
+        {
+          "id": "project-quote-group-1",
+          "name": "Inputs",
+          "description": "Reads the number of pages, the price per page and the setup fee.",
+          "color": "#38bdf8",
+          "visible": true,
+          "showTerrain": true,
+          "memberIds": [
+            "project-quote-pages",
+            "project-quote-rate",
+            "project-quote-setup"
+          ]
+        },
+        {
+          "id": "project-quote-group-2",
+          "name": "Quote",
+          "description": "Quote = pages x price per page + setup fee.",
+          "color": "#a78bfa",
+          "visible": true,
+          "showTerrain": true,
+          "memberIds": [
+            "project-quote-total"
+          ]
+        },
+        {
+          "id": "project-quote-group-3",
+          "name": "Result",
+          "description": "Writes the quote into the \"Your quote\" label.",
+          "color": "#34d399",
+          "visible": true,
+          "showTerrain": true,
+          "memberIds": [
+            "project-quote-out"
+          ]
+        }
+      ],
+      "updatedAt": 0,
+      "formatVersion": 2,
+      "revision": 1,
+      "publishedAt": 0,
+      "contentHash": "s1:1b9cddbfecaaee01dad7e5a97897"
+    },
+    "outputConfigs": {
+      "nodelogic_quote_total": {
+        "executeOnLoad": true
+      }
+    },
+    "checks": [
+      {
+        "name": "default values",
+        "expect": {
+          "nodelogic_quote_total": "1050"
+        }
+      },
+      {
+        "name": "12 pages",
+        "set": {
+          "nodelogic_quote_pages": 12
+        },
+        "expect": {
+          "nodelogic_quote_total": "2100"
+        }
+      }
+    ]
+  },
+  {
+    "slug": "plan-picker-advanced",
+    "title": "Plan Picker (Switch, If Branch, Actions)",
+    "description": "Select a plan and seats: a Switch node looks up the price, If Branch nodes choose a message and Action If shows a volume badge.",
+    "children": [
+      {
+        "name": "custom/element-label",
+        "attrs": {
+          "sliderId": "nodelogic_plan_title",
+          "nodelogicLabel": "Choose your plan"
+        }
+      },
+      {
+        "name": "custom/element-label",
+        "attrs": {
+          "sliderId": "nodelogic_plan_choice_label",
+          "nodelogicLabel": "Plan"
+        }
+      },
+      {
+        "name": "custom/element-select",
+        "attrs": {
+          "sliderId": "nodelogic_plan_choice",
+          "value": "pro",
+          "options": [
+            {
+              "label": "Basic ($9 / seat)",
+              "value": "basic"
+            },
+            {
+              "label": "Pro ($19 / seat)",
+              "value": "pro"
+            },
+            {
+              "label": "Business ($39 / seat)",
+              "value": "business"
+            }
+          ]
+        }
+      },
+      {
+        "name": "custom/element-label",
+        "attrs": {
+          "sliderId": "nodelogic_plan_seats_label",
+          "nodelogicLabel": "Seats"
+        }
+      },
+      {
+        "name": "custom/element-number",
+        "attrs": {
+          "sliderId": "nodelogic_plan_seats",
+          "min": 1,
+          "max": 500,
+          "value": 5
+        }
+      },
+      {
+        "name": "custom/element-label",
+        "attrs": {
+          "sliderId": "nodelogic_plan_price_label",
+          "nodelogicLabel": "Price per seat"
+        }
+      },
+      {
+        "name": "custom/element-label",
+        "attrs": {
+          "sliderId": "nodelogic_plan_price",
+          "nodelogicLabel": "19"
+        }
+      },
+      {
+        "name": "custom/element-label",
+        "attrs": {
+          "sliderId": "nodelogic_plan_total_label",
+          "nodelogicLabel": "Total per month"
+        }
+      },
+      {
+        "name": "custom/element-label",
+        "attrs": {
+          "sliderId": "nodelogic_plan_total",
+          "nodelogicLabel": "95"
+        }
+      },
+      {
+        "name": "custom/element-label",
+        "attrs": {
+          "sliderId": "nodelogic_plan_note",
+          "nodelogicLabel": "Add 10 or more seats for volume pricing."
+        }
+      },
+      {
+        "name": "custom/element-label",
+        "attrs": {
+          "sliderId": "nodelogic_plan_badge",
+          "nodelogicLabel": "Volume pricing"
+        }
+      }
+    ],
+    "graphState": {
+      "elements": [
+        {
+          "id": "plan-picker-plan",
+          "name": "Chosen plan",
+          "type": "element",
+          "x": 60,
+          "y": 80,
+          "data": {
+            "selectedElement": "nodelogic_plan_choice"
+          },
+          "valueType": "number"
+        },
+        {
+          "id": "plan-picker-seats",
+          "name": "Seats",
+          "type": "element",
+          "x": 60,
+          "y": 640,
+          "data": {
+            "selectedElement": "nodelogic_plan_seats"
+          },
+          "valueType": "number"
+        },
+        {
+          "id": "plan-picker-k-basic",
+          "name": "\"basic\"",
+          "type": "constant-string",
+          "x": 300,
+          "y": 0,
+          "data": {
+            "value": "basic"
+          },
+          "valueType": "string"
+        },
+        {
+          "id": "plan-picker-p-basic",
+          "name": "9",
+          "type": "number",
+          "x": 300,
+          "y": 80,
+          "data": {
+            "value": 9,
+            "valueText": "9"
+          },
+          "valueType": "number"
+        },
+        {
+          "id": "plan-picker-k-pro",
+          "name": "\"pro\"",
+          "type": "constant-string",
+          "x": 300,
+          "y": 180,
+          "data": {
+            "value": "pro"
+          },
+          "valueType": "string"
+        },
+        {
+          "id": "plan-picker-p-pro",
+          "name": "19",
+          "type": "number",
+          "x": 300,
+          "y": 260,
+          "data": {
+            "value": 19,
+            "valueText": "19"
+          },
+          "valueType": "number"
+        },
+        {
+          "id": "plan-picker-k-biz",
+          "name": "\"business\"",
+          "type": "constant-string",
+          "x": 300,
+          "y": 360,
+          "data": {
+            "value": "business"
+          },
+          "valueType": "string"
+        },
+        {
+          "id": "plan-picker-p-biz",
+          "name": "39",
+          "type": "number",
+          "x": 300,
+          "y": 440,
+          "data": {
+            "value": 39,
+            "valueText": "39"
+          },
+          "valueType": "number"
+        },
+        {
+          "id": "plan-picker-case-basic",
+          "name": "Case basic",
+          "type": "case-value",
+          "x": 540,
+          "y": 20,
+          "data": {},
+          "valueType": "case"
+        },
+        {
+          "id": "plan-picker-case-pro",
+          "name": "Case pro",
+          "type": "case-value",
+          "x": 540,
+          "y": 200,
+          "data": {},
+          "valueType": "case"
+        },
+        {
+          "id": "plan-picker-case-biz",
+          "name": "Case business",
+          "type": "case-value",
+          "x": 540,
+          "y": 380,
+          "data": {},
+          "valueType": "case"
+        },
+        {
+          "id": "plan-picker-case-default",
+          "name": "Default",
+          "type": "case-default",
+          "x": 540,
+          "y": 520,
+          "data": {},
+          "valueType": "case"
+        },
+        {
+          "id": "plan-picker-switch",
+          "name": "Price per seat",
+          "type": "switch",
+          "x": 800,
+          "y": 240,
+          "data": {},
+          "valueType": "number"
+        },
+        {
+          "id": "plan-picker-total",
+          "name": "Price x seats",
+          "type": "calculation",
+          "x": 1040,
+          "y": 420,
+          "data": {
+            "operation": "*",
+            "inputCount": 2,
+            "inputValues": [
+              0,
+              0
+            ],
+            "inputOperations": {
+              "input0": "*"
+            }
+          },
+          "valueType": "number"
+        },
+        {
+          "id": "plan-picker-out-price",
+          "name": "Price per seat",
+          "type": "output",
+          "x": 1300,
+          "y": 240,
+          "data": {
+            "selectedElement": "nodelogic_plan_price",
+            "executeOnLoad": true,
+            "useIdInput": false,
+            "outputs": [],
+            "outputTargetElementPin": true
+          },
+          "valueType": "number"
+        },
+        {
+          "id": "plan-picker-out-total",
+          "name": "Total per month",
+          "type": "output",
+          "x": 1300,
+          "y": 420,
+          "data": {
+            "selectedElement": "nodelogic_plan_total",
+            "executeOnLoad": true,
+            "useIdInput": false,
+            "outputs": [],
+            "outputTargetElementPin": true
+          },
+          "valueType": "number"
+        },
+        {
+          "id": "plan-picker-c10",
+          "name": "10",
+          "type": "number",
+          "x": 300,
+          "y": 720,
+          "data": {
+            "value": 10,
+            "valueText": "10"
+          },
+          "valueType": "number"
+        },
+        {
+          "id": "plan-picker-volume",
+          "name": "Seats >= 10",
+          "type": "condition",
+          "x": 540,
+          "y": 680,
+          "data": {
+            "operation": ">="
+          },
+          "valueType": "boolean"
+        },
+        {
+          "id": "plan-picker-msg-yes",
+          "name": "Volume message",
+          "type": "constant-string",
+          "x": 800,
+          "y": 600,
+          "data": {
+            "value": "Volume pricing: talk to us for a 10% discount."
+          },
+          "valueType": "string"
+        },
+        {
+          "id": "plan-picker-msg-no",
+          "name": "Upsell message",
+          "type": "constant-string",
+          "x": 800,
+          "y": 760,
+          "data": {
+            "value": "Add 10 or more seats for volume pricing."
+          },
+          "valueType": "string"
+        },
+        {
+          "id": "plan-picker-branch-yes",
+          "name": "If 10+ seats",
+          "type": "node-branch",
+          "x": 1040,
+          "y": 620,
+          "data": {},
+          "valueType": "number"
+        },
+        {
+          "id": "plan-picker-branch-no",
+          "name": "If fewer seats",
+          "type": "node-branch",
+          "x": 1040,
+          "y": 780,
+          "data": {},
+          "valueType": "number"
+        },
+        {
+          "id": "plan-picker-not-volume",
+          "name": "Not 10+",
+          "type": "not",
+          "x": 800,
+          "y": 860,
+          "data": {},
+          "valueType": "boolean"
+        },
+        {
+          "id": "plan-picker-out-note-yes",
+          "name": "Note (10+ seats)",
+          "type": "output",
+          "x": 1300,
+          "y": 620,
+          "data": {
+            "selectedElement": "nodelogic_plan_note",
+            "executeOnLoad": true,
+            "useIdInput": false,
+            "outputs": [],
+            "outputTargetElementPin": true
+          },
+          "valueType": "number"
+        },
+        {
+          "id": "plan-picker-out-note-no",
+          "name": "Note (fewer seats)",
+          "type": "output",
+          "x": 1300,
+          "y": 780,
+          "data": {
+            "selectedElement": "nodelogic_plan_note",
+            "executeOnLoad": true,
+            "useIdInput": false,
+            "outputs": [],
+            "outputTargetElementPin": true
+          },
+          "valueType": "number"
+        },
+        {
+          "id": "plan-picker-out-badge",
+          "name": "Volume badge",
+          "type": "output",
+          "x": 1300,
+          "y": 960,
+          "data": {
+            "selectedElement": "nodelogic_plan_badge",
+            "executeOnLoad": true,
+            "useIdInput": false,
+            "outputs": [],
+            "outputTargetElementPin": true
+          },
+          "valueType": "number"
+        },
+        {
+          "id": "plan-picker-badge-if",
+          "name": "Show badge?",
+          "type": "action-if",
+          "x": 1540,
+          "y": 960,
+          "data": {
+            "actionIfCondition": false,
+            "valueText": ""
+          },
+          "valueType": "action"
+        },
+        {
+          "id": "plan-picker-badge-show",
+          "name": "Show",
+          "type": "action-set-visibility",
+          "x": 1780,
+          "y": 900,
+          "data": {
+            "actionTargetId": "",
+            "actionTargetUseManual": false,
+            "actionTargetManualId": "",
+            "actionVisibility": "show"
+          },
+          "valueType": "number"
+        },
+        {
+          "id": "plan-picker-badge-hide",
+          "name": "Hide",
+          "type": "action-set-visibility",
+          "x": 1780,
+          "y": 1020,
+          "data": {
+            "actionTargetId": "",
+            "actionTargetUseManual": false,
+            "actionTargetManualId": "",
+            "actionVisibility": "hide"
+          },
+          "valueType": "number"
+        }
+      ],
+      "connections": [
+        {
+          "id": "plan-picker-w1",
+          "fromId": "plan-picker-k-basic",
+          "fromOutput": "output0",
+          "toId": "plan-picker-case-basic",
+          "toInput": "input0"
+        },
+        {
+          "id": "plan-picker-w2",
+          "fromId": "plan-picker-p-basic",
+          "fromOutput": "output0",
+          "toId": "plan-picker-case-basic",
+          "toInput": "input1"
+        },
+        {
+          "id": "plan-picker-w3",
+          "fromId": "plan-picker-k-pro",
+          "fromOutput": "output0",
+          "toId": "plan-picker-case-pro",
+          "toInput": "input0"
+        },
+        {
+          "id": "plan-picker-w4",
+          "fromId": "plan-picker-p-pro",
+          "fromOutput": "output0",
+          "toId": "plan-picker-case-pro",
+          "toInput": "input1"
+        },
+        {
+          "id": "plan-picker-w5",
+          "fromId": "plan-picker-k-biz",
+          "fromOutput": "output0",
+          "toId": "plan-picker-case-biz",
+          "toInput": "input0"
+        },
+        {
+          "id": "plan-picker-w6",
+          "fromId": "plan-picker-p-biz",
+          "fromOutput": "output0",
+          "toId": "plan-picker-case-biz",
+          "toInput": "input1"
+        },
+        {
+          "id": "plan-picker-w7",
+          "fromId": "plan-picker-p-basic",
+          "fromOutput": "output0",
+          "toId": "plan-picker-case-default",
+          "toInput": "input0"
+        },
+        {
+          "id": "plan-picker-w8",
+          "fromId": "plan-picker-plan",
+          "fromOutput": "output0",
+          "toId": "plan-picker-switch",
+          "toInput": "input0"
+        },
+        {
+          "id": "plan-picker-w9",
+          "fromId": "plan-picker-case-basic",
+          "fromOutput": "output0",
+          "toId": "plan-picker-switch",
+          "toInput": "input1"
+        },
+        {
+          "id": "plan-picker-w10",
+          "fromId": "plan-picker-case-pro",
+          "fromOutput": "output0",
+          "toId": "plan-picker-switch",
+          "toInput": "input2"
+        },
+        {
+          "id": "plan-picker-w11",
+          "fromId": "plan-picker-case-biz",
+          "fromOutput": "output0",
+          "toId": "plan-picker-switch",
+          "toInput": "input3"
+        },
+        {
+          "id": "plan-picker-w12",
+          "fromId": "plan-picker-case-default",
+          "fromOutput": "output0",
+          "toId": "plan-picker-switch",
+          "toInput": "input4"
+        },
+        {
+          "id": "plan-picker-w13",
+          "fromId": "plan-picker-switch",
+          "fromOutput": "output0",
+          "toId": "plan-picker-total",
+          "toInput": "input0"
+        },
+        {
+          "id": "plan-picker-w14",
+          "fromId": "plan-picker-seats",
+          "fromOutput": "output0",
+          "toId": "plan-picker-total",
+          "toInput": "input1"
+        },
+        {
+          "id": "plan-picker-w15",
+          "fromId": "plan-picker-switch",
+          "fromOutput": "output0",
+          "toId": "plan-picker-out-price",
+          "toInput": "input1"
+        },
+        {
+          "id": "plan-picker-w16",
+          "fromId": "plan-picker-total",
+          "fromOutput": "output0",
+          "toId": "plan-picker-out-total",
+          "toInput": "input1"
+        },
+        {
+          "id": "plan-picker-w17",
+          "fromId": "plan-picker-seats",
+          "fromOutput": "output0",
+          "toId": "plan-picker-volume",
+          "toInput": "input0"
+        },
+        {
+          "id": "plan-picker-w18",
+          "fromId": "plan-picker-c10",
+          "fromOutput": "output0",
+          "toId": "plan-picker-volume",
+          "toInput": "input1"
+        },
+        {
+          "id": "plan-picker-w19",
+          "fromId": "plan-picker-volume",
+          "fromOutput": "output0",
+          "toId": "plan-picker-branch-yes",
+          "toInput": "input0"
+        },
+        {
+          "id": "plan-picker-w20",
+          "fromId": "plan-picker-msg-yes",
+          "fromOutput": "output0",
+          "toId": "plan-picker-branch-yes",
+          "toInput": "input1"
+        },
+        {
+          "id": "plan-picker-w21",
+          "fromId": "plan-picker-volume",
+          "fromOutput": "output0",
+          "toId": "plan-picker-not-volume",
+          "toInput": "input0"
+        },
+        {
+          "id": "plan-picker-w22",
+          "fromId": "plan-picker-not-volume",
+          "fromOutput": "output0",
+          "toId": "plan-picker-branch-no",
+          "toInput": "input0"
+        },
+        {
+          "id": "plan-picker-w23",
+          "fromId": "plan-picker-msg-no",
+          "fromOutput": "output0",
+          "toId": "plan-picker-branch-no",
+          "toInput": "input1"
+        },
+        {
+          "id": "plan-picker-w24",
+          "fromId": "plan-picker-branch-yes",
+          "fromOutput": "output0",
+          "toId": "plan-picker-out-note-yes",
+          "toInput": "input1"
+        },
+        {
+          "id": "plan-picker-w25",
+          "fromId": "plan-picker-branch-no",
+          "fromOutput": "output0",
+          "toId": "plan-picker-out-note-no",
+          "toInput": "input1"
+        },
+        {
+          "id": "plan-picker-w26",
+          "fromId": "plan-picker-out-badge",
+          "fromOutput": "output0",
+          "toId": "plan-picker-badge-if",
+          "toInput": "input0"
+        },
+        {
+          "id": "plan-picker-w27",
+          "fromId": "plan-picker-volume",
+          "fromOutput": "output0",
+          "toId": "plan-picker-badge-if",
+          "toInput": "input1"
+        },
+        {
+          "id": "plan-picker-w28",
+          "fromId": "plan-picker-badge-if",
+          "fromOutput": "output0",
+          "toId": "plan-picker-badge-show",
+          "toInput": "input0"
+        },
+        {
+          "id": "plan-picker-w29",
+          "fromId": "plan-picker-badge-if",
+          "fromOutput": "output1",
+          "toId": "plan-picker-badge-hide",
+          "toInput": "input0"
+        }
+      ],
+      "formula": "({ \" nlOutTarget:plan-picker-out-price\": { \"__targetId\": \"nodelogic_plan_price\", \"value\": ((__nodeCaseEquals(__nodeGetElementProp(__nodeGetElement(\"nodelogic_plan_choice\"), \"value\"), \"basic\")) ? (9) : (((__nodeCaseEquals(__nodeGetElementProp(__nodeGetElement(\"nodelogic_plan_choice\"), \"value\"), \"pro\")) ? (19) : (((__nodeCaseEquals(__nodeGetElementProp(__nodeGetElement(\"nodelogic_plan_choice\"), \"value\"), \"business\")) ? (39) : (9)))))) }, \" nlOutTarget:plan-picker-out-total\": { \"__targetId\": \"nodelogic_plan_total\", \"value\": (((__nodeCaseEquals(__nodeGetElementProp(__nodeGetElement(\"nodelogic_plan_choice\"), \"value\"), \"basic\")) ? (9) : (((__nodeCaseEquals(__nodeGetElementProp(__nodeGetElement(\"nodelogic_plan_choice\"), \"value\"), \"pro\")) ? (19) : (((__nodeCaseEquals(__nodeGetElementProp(__nodeGetElement(\"nodelogic_plan_choice\"), \"value\"), \"business\")) ? (39) : (9)))))) * __nodeGetElementProp(__nodeGetElement(\"nodelogic_plan_seats\"), \"value\")) }, \" nlOutTarget:plan-picker-out-note-yes\": { \"__targetId\": \"nodelogic_plan_note\", \"value\": (((__nodeGetElementProp(__nodeGetElement(\"nodelogic_plan_seats\"), \"value\") >= 10)) ? (\"Volume pricing: talk to us for a 10% discount.\") : (undefined)) }, \" nlOutTarget:plan-picker-out-note-no\": { \"__targetId\": \"nodelogic_plan_note\", \"value\": (((!((__nodeGetElementProp(__nodeGetElement(\"nodelogic_plan_seats\"), \"value\") >= 10)))) ? (\"Add 10 or more seats for volume pricing.\") : (undefined)) }, \" nlOutTarget:plan-picker-out-badge\": { \"__targetId\": \"nodelogic_plan_badge\", actions: [({ type: \"actionIf\", condition: (__nodeGetElementProp(__nodeGetElement(\"nodelogic_plan_seats\"), \"value\") >= 10), trueActions: [({ type: \"visibility\", mode: \"show\" })], falseActions: [({ type: \"visibility\", mode: \"hide\" })] })] } })",
+      "customNodeUi": null,
+      "groups": [
+        {
+          "id": "plan-picker-group-1",
+          "name": "Inputs",
+          "description": "Reads the plan chosen in the select and the number of seats.",
+          "color": "#38bdf8",
+          "visible": true,
+          "showTerrain": true,
+          "memberIds": [
+            "plan-picker-plan",
+            "plan-picker-seats"
+          ]
+        },
+        {
+          "id": "plan-picker-group-2",
+          "name": "Price per seat (Switch)",
+          "description": "Matches the plan value against basic / pro / business and returns its price per seat; unknown values fall back to the basic price.",
+          "color": "#a78bfa",
+          "visible": true,
+          "showTerrain": true,
+          "memberIds": [
+            "plan-picker-k-basic",
+            "plan-picker-p-basic",
+            "plan-picker-k-pro",
+            "plan-picker-p-pro",
+            "plan-picker-k-biz",
+            "plan-picker-p-biz",
+            "plan-picker-case-basic",
+            "plan-picker-case-pro",
+            "plan-picker-case-biz",
+            "plan-picker-case-default",
+            "plan-picker-switch"
+          ]
+        },
+        {
+          "id": "plan-picker-group-3",
+          "name": "Prices",
+          "description": "Writes the price per seat and the monthly total (price x seats).",
+          "color": "#34d399",
+          "visible": true,
+          "showTerrain": true,
+          "memberIds": [
+            "plan-picker-total",
+            "plan-picker-out-price",
+            "plan-picker-out-total"
+          ]
+        },
+        {
+          "id": "plan-picker-group-4",
+          "name": "Volume note (If Branch)",
+          "description": "Seats >= 10 picks the volume message, otherwise the upsell message; both If Branch nodes write into the same note label, and only the branch that is true passes a value.",
+          "color": "#a78bfa",
+          "visible": true,
+          "showTerrain": true,
+          "memberIds": [
+            "plan-picker-c10",
+            "plan-picker-volume",
+            "plan-picker-msg-yes",
+            "plan-picker-msg-no",
+            "plan-picker-branch-yes",
+            "plan-picker-branch-no",
+            "plan-picker-not-volume",
+            "plan-picker-out-note-yes",
+            "plan-picker-out-note-no"
+          ]
+        },
+        {
+          "id": "plan-picker-group-5",
+          "name": "Volume badge (Action If)",
+          "description": "Shows the \"Volume pricing\" badge with 10+ seats and hides it otherwise.",
+          "color": "#f472b6",
+          "visible": true,
+          "showTerrain": true,
+          "memberIds": [
+            "plan-picker-out-badge",
+            "plan-picker-badge-if",
+            "plan-picker-badge-show",
+            "plan-picker-badge-hide"
+          ]
+        }
+      ],
+      "updatedAt": 0,
+      "formatVersion": 2,
+      "revision": 1,
+      "publishedAt": 0,
+      "contentHash": "s1:15ad8b66cd1bbc145f1e6616c8f9"
+    },
+    "outputConfigs": {
+      "nodelogic_plan_price": {
+        "executeOnLoad": true
+      },
+      "nodelogic_plan_total": {
+        "executeOnLoad": true
+      },
+      "nodelogic_plan_note": {
+        "executeOnLoad": true
+      },
+      "nodelogic_plan_badge": {
+        "executeOnLoad": true
+      }
+    },
+    "checks": [
+      {
+        "name": "default values (pro, 5 seats)",
+        "expect": {
+          "nodelogic_plan_price": "19",
+          "nodelogic_plan_total": "95",
+          "nodelogic_plan_note": "Add 10 or more seats for volume pricing."
+        },
+        "hidden": {
+          "nodelogic_plan_badge": true
+        }
+      },
+      {
+        "name": "business, 12 seats",
+        "set": {
+          "nodelogic_plan_choice": "business",
+          "nodelogic_plan_seats": 12
+        },
+        "expect": {
+          "nodelogic_plan_price": "39",
+          "nodelogic_plan_total": "468",
+          "nodelogic_plan_note": "Volume pricing: talk to us for a 10% discount."
+        },
+        "hidden": {
+          "nodelogic_plan_badge": false
+        }
+      },
+      {
+        "name": "back to basic, 2 seats",
+        "set": {
+          "nodelogic_plan_choice": "basic",
+          "nodelogic_plan_seats": 2
+        },
+        "expect": {
+          "nodelogic_plan_price": "9",
+          "nodelogic_plan_total": "18",
+          "nodelogic_plan_note": "Add 10 or more seats for volume pricing."
+        },
+        "hidden": {
+          "nodelogic_plan_badge": true
+        }
+      }
+    ]
+  },
+  {
+    "slug": "ticket-order-advanced",
+    "title": "Ticket Order (Get Children, Arrays)",
+    "description": "Any number of quantity fields in one box: Get Children, For Each, Element Property and Array Sum add them up; Elements by Class counts them.",
+    "children": [
+      {
+        "name": "custom/element-label",
+        "attrs": {
+          "sliderId": "nodelogic_tickets_title",
+          "nodelogicLabel": "Tickets"
+        }
+      },
+      {
+        "name": "custom/nodelogic-preset-container",
+        "attrs": {
+          "containerId": "nodelogic_tickets_row",
+          "rows": 1,
+          "columns": 2,
+          "presetId": "ticket-order-row"
+        },
+        "children": [
+          {
+            "name": "custom/nodelogic-preset-container",
+            "attrs": {
+              "containerId": "nodelogic_tickets_names",
+              "rows": 3,
+              "columns": 1,
+              "presetId": "ticket-order-names"
+            },
+            "children": [
+              {
+                "name": "custom/element-label",
+                "attrs": {
+                  "sliderId": "nodelogic_tickets_adult_label",
+                  "nodelogicLabel": "Adults"
+                }
+              },
+              {
+                "name": "custom/element-label",
+                "attrs": {
+                  "sliderId": "nodelogic_tickets_child_label",
+                  "nodelogicLabel": "Children"
+                }
+              },
+              {
+                "name": "custom/element-label",
+                "attrs": {
+                  "sliderId": "nodelogic_tickets_senior_label",
+                  "nodelogicLabel": "Seniors"
+                }
+              }
+            ]
+          },
+          {
+            "name": "custom/nodelogic-preset-container",
+            "attrs": {
+              "containerId": "nodelogic_tickets_items",
+              "rows": 3,
+              "columns": 1,
+              "presetId": "ticket-order-items"
+            },
+            "children": [
+              {
+                "name": "custom/element-number",
+                "attrs": {
+                  "sliderId": "nodelogic_tickets_adult",
+                  "min": 0,
+                  "max": 20,
+                  "value": 2
+                }
+              },
+              {
+                "name": "custom/element-number",
+                "attrs": {
+                  "sliderId": "nodelogic_tickets_child",
+                  "min": 0,
+                  "max": 20,
+                  "value": 1
+                }
+              },
+              {
+                "name": "custom/element-number",
+                "attrs": {
+                  "sliderId": "nodelogic_tickets_senior",
+                  "min": 0,
+                  "max": 20,
+                  "value": 0
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "custom/element-label",
+        "attrs": {
+          "sliderId": "nodelogic_tickets_price_label",
+          "nodelogicLabel": "Ticket price"
+        }
+      },
+      {
+        "name": "custom/element-number",
+        "attrs": {
+          "sliderId": "nodelogic_tickets_price",
+          "min": 0,
+          "max": 9999,
+          "value": 25
+        }
+      },
+      {
+        "name": "custom/element-label",
+        "attrs": {
+          "sliderId": "nodelogic_tickets_count_label",
+          "nodelogicLabel": "Tickets"
+        }
+      },
+      {
+        "name": "custom/element-label",
+        "attrs": {
+          "sliderId": "nodelogic_tickets_count",
+          "nodelogicLabel": "3"
+        }
+      },
+      {
+        "name": "custom/element-label",
+        "attrs": {
+          "sliderId": "nodelogic_tickets_types_label",
+          "nodelogicLabel": "Ticket types"
+        }
+      },
+      {
+        "name": "custom/element-label",
+        "attrs": {
+          "sliderId": "nodelogic_tickets_types",
+          "nodelogicLabel": "3"
+        }
+      },
+      {
+        "name": "custom/element-label",
+        "attrs": {
+          "sliderId": "nodelogic_tickets_total_label",
+          "nodelogicLabel": "Order total"
+        }
+      },
+      {
+        "name": "custom/element-label",
+        "attrs": {
+          "sliderId": "nodelogic_tickets_total",
+          "nodelogicLabel": "75"
+        }
+      }
+    ],
+    "graphState": {
+      "elements": [
+        {
+          "id": "ticket-order-items",
+          "name": "Quantities box",
+          "type": "element-ref",
+          "x": 60,
+          "y": 80,
+          "data": {
+            "selectedElement": "nodelogic_tickets_items",
+            "elementUseManualId": false,
+            "customElementId": ""
+          },
+          "valueType": "element"
+        },
+        {
+          "id": "ticket-order-children",
+          "name": "Get Children",
+          "type": "get-children",
+          "x": 300,
+          "y": 80,
+          "data": {
+            "getChildrenMode": "all",
+            "getChildrenReturnAs": "children",
+            "arrayItemType": "element",
+            "arrayItemSchema": []
+          },
+          "valueType": "array"
+        },
+        {
+          "id": "ticket-order-each",
+          "name": "For Each field",
+          "type": "array-for-each",
+          "x": 540,
+          "y": 80,
+          "data": {
+            "arrayItemType": "element",
+            "arrayItemSchema": []
+          },
+          "valueType": "element"
+        },
+        {
+          "id": "ticket-order-value",
+          "name": "Field value",
+          "type": "element-property",
+          "x": 780,
+          "y": 80,
+          "data": {
+            "elementProperty": "value",
+            "elementPropertyUseManual": false,
+            "elementPropertyType": "number",
+            "elementPropertyMode": "single"
+          },
+          "valueType": "number"
+        },
+        {
+          "id": "ticket-order-sum",
+          "name": "Total tickets",
+          "type": "array-sum",
+          "x": 1020,
+          "y": 80,
+          "data": {},
+          "valueType": "number"
+        },
+        {
+          "id": "ticket-order-out-count",
+          "name": "Tickets",
+          "type": "output",
+          "x": 1260,
+          "y": 80,
+          "data": {
+            "selectedElement": "nodelogic_tickets_count",
+            "executeOnLoad": true,
+            "useIdInput": false,
+            "outputs": [],
+            "outputTargetElementPin": true
+          },
+          "valueType": "number"
+        },
+        {
+          "id": "ticket-order-cls",
+          "name": "\"slider-number\"",
+          "type": "constant-string",
+          "x": 300,
+          "y": 300,
+          "data": {
+            "value": "slider-number"
+          },
+          "valueType": "string"
+        },
+        {
+          "id": "ticket-order-fields",
+          "name": "Quantity fields",
+          "type": "elements-by-class",
+          "x": 540,
+          "y": 300,
+          "data": {
+            "classNames": "slider-number",
+            "arrayItemType": "element",
+            "arrayItemSchema": []
+          },
+          "valueType": "array"
+        },
+        {
+          "id": "ticket-order-out-types",
+          "name": "Ticket types",
+          "type": "output",
+          "x": 1260,
+          "y": 300,
+          "data": {
+            "selectedElement": "nodelogic_tickets_types",
+            "executeOnLoad": true,
+            "useIdInput": false,
+            "outputs": [],
+            "outputTargetElementPin": true
+          },
+          "valueType": "number"
+        },
+        {
+          "id": "ticket-order-price",
+          "name": "Ticket price",
+          "type": "element",
+          "x": 780,
+          "y": 460,
+          "data": {
+            "selectedElement": "nodelogic_tickets_price"
+          },
+          "valueType": "number"
+        },
+        {
+          "id": "ticket-order-total",
+          "name": "Tickets x price",
+          "type": "calculation",
+          "x": 1020,
+          "y": 460,
+          "data": {
+            "operation": "*",
+            "inputCount": 2,
+            "inputValues": [
+              0,
+              0
+            ],
+            "inputOperations": {
+              "input0": "*"
+            }
+          },
+          "valueType": "number"
+        },
+        {
+          "id": "ticket-order-out-total",
+          "name": "Order total",
+          "type": "output",
+          "x": 1260,
+          "y": 460,
+          "data": {
+            "selectedElement": "nodelogic_tickets_total",
+            "executeOnLoad": true,
+            "useIdInput": false,
+            "outputs": [],
+            "outputTargetElementPin": true
+          },
+          "valueType": "number"
+        }
+      ],
+      "connections": [
+        {
+          "id": "ticket-order-w1",
+          "fromId": "ticket-order-items",
+          "fromOutput": "output0",
+          "toId": "ticket-order-children",
+          "toInput": "input0"
+        },
+        {
+          "id": "ticket-order-w2",
+          "fromId": "ticket-order-children",
+          "fromOutput": "output0",
+          "toId": "ticket-order-each",
+          "toInput": "input0"
+        },
+        {
+          "id": "ticket-order-w3",
+          "fromId": "ticket-order-each",
+          "fromOutput": "output0",
+          "toId": "ticket-order-value",
+          "toInput": "input0"
+        },
+        {
+          "id": "ticket-order-w4",
+          "fromId": "ticket-order-value",
+          "fromOutput": "output0",
+          "toId": "ticket-order-sum",
+          "toInput": "input0"
+        },
+        {
+          "id": "ticket-order-w5",
+          "fromId": "ticket-order-sum",
+          "fromOutput": "output0",
+          "toId": "ticket-order-out-count",
+          "toInput": "input1"
+        },
+        {
+          "id": "ticket-order-w6",
+          "fromId": "ticket-order-cls",
+          "fromOutput": "output0",
+          "toId": "ticket-order-fields",
+          "toInput": "input0"
+        },
+        {
+          "id": "ticket-order-w7",
+          "fromId": "ticket-order-items",
+          "fromOutput": "output0",
+          "toId": "ticket-order-fields",
+          "toInput": "input1"
+        },
+        {
+          "id": "ticket-order-w8",
+          "fromId": "ticket-order-fields",
+          "fromOutput": "output1",
+          "toId": "ticket-order-out-types",
+          "toInput": "input1"
+        },
+        {
+          "id": "ticket-order-w9",
+          "fromId": "ticket-order-sum",
+          "fromOutput": "output0",
+          "toId": "ticket-order-total",
+          "toInput": "input0"
+        },
+        {
+          "id": "ticket-order-w10",
+          "fromId": "ticket-order-price",
+          "fromOutput": "output0",
+          "toId": "ticket-order-total",
+          "toInput": "input1"
+        },
+        {
+          "id": "ticket-order-w11",
+          "fromId": "ticket-order-total",
+          "fromOutput": "output0",
+          "toId": "ticket-order-out-total",
+          "toInput": "input1"
+        }
+      ],
+      "formula": "({ \" nlOutTarget:ticket-order-out-count\": { \"__targetId\": \"nodelogic_tickets_count\", \"value\": __nodeArrayReduceGraph(__nodeGetChildren(__nodeGetElement(\"nodelogic_tickets_items\")), __nodeFormulaBody([95,95,110,111,100,101,67,111,101,114,99,101,69,108,101,109,101,110,116,80,114,111,112,101,114,116,121,40,95,95,110,111,100,101,71,101,116,69,108,101,109,101,110,116,80,114,111,112,40,95,95,110,111,100,101,76,111,111,112,73,116,101,109,44,32,34,118,97,108,117,101,34,41,44,32,34,115,116,114,105,110,103,34,41]), \"sum\") }, \" nlOutTarget:ticket-order-out-types\": { \"__targetId\": \"nodelogic_tickets_types\", \"value\": __nodeArrayLength(__nodeElementsByClass(\"slider-number\", __nodeGetElement(\"nodelogic_tickets_items\"))) }, \" nlOutTarget:ticket-order-out-total\": { \"__targetId\": \"nodelogic_tickets_total\", \"value\": (__nodeArrayReduceGraph(__nodeGetChildren(__nodeGetElement(\"nodelogic_tickets_items\")), __nodeFormulaBody([95,95,110,111,100,101,67,111,101,114,99,101,69,108,101,109,101,110,116,80,114,111,112,101,114,116,121,40,95,95,110,111,100,101,71,101,116,69,108,101,109,101,110,116,80,114,111,112,40,95,95,110,111,100,101,76,111,111,112,73,116,101,109,44,32,34,118,97,108,117,101,34,41,44,32,34,115,116,114,105,110,103,34,41]), \"sum\") * __nodeGetElementProp(__nodeGetElement(\"nodelogic_tickets_price\"), \"value\")) } })",
+      "customNodeUi": null,
+      "groups": [
+        {
+          "id": "ticket-order-group-1",
+          "name": "Read all quantities (Get Children + For Each)",
+          "description": "Gets every field inside the \"Quantities\" box, reads each field value with Element Property and adds them up with Array Sum.",
+          "color": "#2dd4bf",
+          "visible": true,
+          "showTerrain": true,
+          "memberIds": [
+            "ticket-order-items",
+            "ticket-order-children",
+            "ticket-order-each",
+            "ticket-order-value",
+            "ticket-order-sum",
+            "ticket-order-out-count"
+          ]
+        },
+        {
+          "id": "ticket-order-group-2",
+          "name": "Count ticket types (Elements by Class)",
+          "description": "Finds the number fields (class \"slider-number\") inside the same box and writes how many ticket types there are.",
+          "color": "#2dd4bf",
+          "visible": true,
+          "showTerrain": true,
+          "memberIds": [
+            "ticket-order-cls",
+            "ticket-order-fields",
+            "ticket-order-out-types"
+          ]
+        },
+        {
+          "id": "ticket-order-group-3",
+          "name": "Order total",
+          "description": "Multiplies the number of tickets by the ticket price.",
+          "color": "#34d399",
+          "visible": true,
+          "showTerrain": true,
+          "memberIds": [
+            "ticket-order-price",
+            "ticket-order-total",
+            "ticket-order-out-total"
+          ]
+        }
+      ],
+      "updatedAt": 0,
+      "formatVersion": 2,
+      "revision": 1,
+      "publishedAt": 0,
+      "contentHash": "s1:1fe81c2b824c9b19c51ff9ab0b73"
+    },
+    "outputConfigs": {
+      "nodelogic_tickets_count": {
+        "executeOnLoad": true
+      },
+      "nodelogic_tickets_types": {
+        "executeOnLoad": true
+      },
+      "nodelogic_tickets_total": {
+        "executeOnLoad": true
+      }
+    },
+    "checks": [
+      {
+        "name": "default values",
+        "expect": {
+          "nodelogic_tickets_count": "3",
+          "nodelogic_tickets_types": "3",
+          "nodelogic_tickets_total": "75"
+        }
+      },
+      {
+        "name": "more tickets",
+        "set": {
+          "nodelogic_tickets_senior": 4,
+          "nodelogic_tickets_adult": 1
+        },
+        "expect": {
+          "nodelogic_tickets_count": "6",
+          "nodelogic_tickets_total": "150"
+        }
+      }
+    ]
+  },
+  {
+    "slug": "faq-switcher-advanced",
+    "title": "FAQ Switcher (Action Events)",
+    "description": "Topic buttons swap the answer text and its accent color on click, using Action Event, Set Text, Set Style and Get Children.",
+    "children": [
+      {
+        "name": "custom/element-label",
+        "attrs": {
+          "sliderId": "nodelogic_faq_title",
+          "nodelogicLabel": "Frequently asked questions"
+        }
+      },
+      {
+        "name": "custom/nodelogic-trigger-group",
+        "attrs": {
+          "groupId": "nodelogic_faq_topics",
+          "title": "Topics",
+          "showTitle": false,
+          "items": [
+            {
+              "id": "nodelogic_faq_t_shipping",
+              "label": "Shipping"
+            },
+            {
+              "id": "nodelogic_faq_t_returns",
+              "label": "Returns"
+            },
+            {
+              "id": "nodelogic_faq_t_payment",
+              "label": "Payment"
+            }
+          ]
+        }
+      },
+      {
+        "name": "custom/nodelogic-preset-container",
+        "attrs": {
+          "containerId": "nodelogic_faq_box",
+          "rows": 2,
+          "columns": 1,
+          "presetId": "faq-switcher-box"
+        },
+        "children": [
+          {
+            "name": "custom/element-label",
+            "attrs": {
+              "sliderId": "nodelogic_faq_heading",
+              "nodelogicLabel": "Answer"
+            }
+          },
+          {
+            "name": "custom/element-label",
+            "attrs": {
+              "sliderId": "nodelogic_faq_answer",
+              "nodelogicLabel": "Choose a topic above."
+            }
+          }
+        ]
+      }
+    ],
+    "graphState": {
+      "elements": [
+        {
+          "id": "faq-switcher-box",
+          "name": "Answer box",
+          "type": "element-ref",
+          "x": 60,
+          "y": 200,
+          "data": {
+            "selectedElement": "nodelogic_faq_box",
+            "elementUseManualId": false,
+            "customElementId": ""
+          },
+          "valueType": "element"
+        },
+        {
+          "id": "faq-switcher-answer",
+          "name": "Answer (2nd child)",
+          "type": "get-children",
+          "x": 300,
+          "y": 200,
+          "data": {
+            "getChildrenMode": "single",
+            "getChildrenSingleIndex": 1,
+            "getChildrenReturnAs": "child"
+          },
+          "valueType": "element"
+        },
+        {
+          "id": "faq-switcher-out",
+          "name": "Answer text",
+          "type": "output",
+          "x": 540,
+          "y": 200,
+          "data": {
+            "selectedElement": "",
+            "executeOnLoad": true,
+            "useIdInput": false,
+            "outputs": [],
+            "outputTargetElementPin": true
+          },
+          "valueType": "number"
+        },
+        {
+          "id": "faq-switcher-on-shipping",
+          "name": "On click: shipping",
+          "type": "action-event",
+          "x": 800,
+          "y": 60,
+          "data": {
+            "actionEventType": "click",
+            "actionTargetId": "nodelogic_faq_t_shipping",
+            "actionTargetManualId": "",
+            "actionUseManualId": false
+          },
+          "valueType": "action"
+        },
+        {
+          "id": "faq-switcher-text-shipping",
+          "name": "Show shipping answer",
+          "type": "action-set-text",
+          "x": 1060,
+          "y": 30,
+          "data": {
+            "actionTargetId": "",
+            "actionTargetUseManual": false,
+            "actionTargetManualId": "",
+            "valueText": "Orders ship within 2 business days; delivery takes 3-5 days."
+          },
+          "valueType": "number"
+        },
+        {
+          "id": "faq-switcher-style-shipping",
+          "name": "Accent shipping",
+          "type": "action-set-style",
+          "x": 1060,
+          "y": 120,
+          "data": {
+            "actionTargetId": "",
+            "actionTargetUseManual": false,
+            "actionTargetManualId": "",
+            "actionStyleProperty": "border-left",
+            "valueText": "4px solid #38bdf8"
+          },
+          "valueType": "number"
+        },
+        {
+          "id": "faq-switcher-on-returns",
+          "name": "On click: returns",
+          "type": "action-event",
+          "x": 800,
+          "y": 280,
+          "data": {
+            "actionEventType": "click",
+            "actionTargetId": "nodelogic_faq_t_returns",
+            "actionTargetManualId": "",
+            "actionUseManualId": false
+          },
+          "valueType": "action"
+        },
+        {
+          "id": "faq-switcher-text-returns",
+          "name": "Show returns answer",
+          "type": "action-set-text",
+          "x": 1060,
+          "y": 250,
+          "data": {
+            "actionTargetId": "",
+            "actionTargetUseManual": false,
+            "actionTargetManualId": "",
+            "valueText": "You can return any item within 30 days for a full refund."
+          },
+          "valueType": "number"
+        },
+        {
+          "id": "faq-switcher-style-returns",
+          "name": "Accent returns",
+          "type": "action-set-style",
+          "x": 1060,
+          "y": 340,
+          "data": {
+            "actionTargetId": "",
+            "actionTargetUseManual": false,
+            "actionTargetManualId": "",
+            "actionStyleProperty": "border-left",
+            "valueText": "4px solid #34d399"
+          },
+          "valueType": "number"
+        },
+        {
+          "id": "faq-switcher-on-payment",
+          "name": "On click: payment",
+          "type": "action-event",
+          "x": 800,
+          "y": 500,
+          "data": {
+            "actionEventType": "click",
+            "actionTargetId": "nodelogic_faq_t_payment",
+            "actionTargetManualId": "",
+            "actionUseManualId": false
+          },
+          "valueType": "action"
+        },
+        {
+          "id": "faq-switcher-text-payment",
+          "name": "Show payment answer",
+          "type": "action-set-text",
+          "x": 1060,
+          "y": 470,
+          "data": {
+            "actionTargetId": "",
+            "actionTargetUseManual": false,
+            "actionTargetManualId": "",
+            "valueText": "We accept all major cards and PayPal."
+          },
+          "valueType": "number"
+        },
+        {
+          "id": "faq-switcher-style-payment",
+          "name": "Accent payment",
+          "type": "action-set-style",
+          "x": 1060,
+          "y": 560,
+          "data": {
+            "actionTargetId": "",
+            "actionTargetUseManual": false,
+            "actionTargetManualId": "",
+            "actionStyleProperty": "border-left",
+            "valueText": "4px solid #f472b6"
+          },
+          "valueType": "number"
+        }
+      ],
+      "connections": [
+        {
+          "id": "faq-switcher-w1",
+          "fromId": "faq-switcher-box",
+          "fromOutput": "output0",
+          "toId": "faq-switcher-answer",
+          "toInput": "input0"
+        },
+        {
+          "id": "faq-switcher-w2",
+          "fromId": "faq-switcher-answer",
+          "fromOutput": "output0",
+          "toId": "faq-switcher-out",
+          "toInput": "input0"
+        },
+        {
+          "id": "faq-switcher-w3",
+          "fromId": "faq-switcher-out",
+          "fromOutput": "output0",
+          "toId": "faq-switcher-on-shipping",
+          "toInput": "input0"
+        },
+        {
+          "id": "faq-switcher-w4",
+          "fromId": "faq-switcher-on-shipping",
+          "fromOutput": "output0",
+          "toId": "faq-switcher-text-shipping",
+          "toInput": "input0"
+        },
+        {
+          "id": "faq-switcher-w5",
+          "fromId": "faq-switcher-on-shipping",
+          "fromOutput": "output0",
+          "toId": "faq-switcher-style-shipping",
+          "toInput": "input0"
+        },
+        {
+          "id": "faq-switcher-w6",
+          "fromId": "faq-switcher-out",
+          "fromOutput": "output0",
+          "toId": "faq-switcher-on-returns",
+          "toInput": "input0"
+        },
+        {
+          "id": "faq-switcher-w7",
+          "fromId": "faq-switcher-on-returns",
+          "fromOutput": "output0",
+          "toId": "faq-switcher-text-returns",
+          "toInput": "input0"
+        },
+        {
+          "id": "faq-switcher-w8",
+          "fromId": "faq-switcher-on-returns",
+          "fromOutput": "output0",
+          "toId": "faq-switcher-style-returns",
+          "toInput": "input0"
+        },
+        {
+          "id": "faq-switcher-w9",
+          "fromId": "faq-switcher-out",
+          "fromOutput": "output0",
+          "toId": "faq-switcher-on-payment",
+          "toInput": "input0"
+        },
+        {
+          "id": "faq-switcher-w10",
+          "fromId": "faq-switcher-on-payment",
+          "fromOutput": "output0",
+          "toId": "faq-switcher-text-payment",
+          "toInput": "input0"
+        },
+        {
+          "id": "faq-switcher-w11",
+          "fromId": "faq-switcher-on-payment",
+          "fromOutput": "output0",
+          "toId": "faq-switcher-style-payment",
+          "toInput": "input0"
+        }
+      ],
+      "formula": "({ \" nlOutEl:faq-switcher-out\": { \"__element\": __nodeGetChildAt(__nodeGetElement(\"nodelogic_faq_box\"), 1), \"__executeOnLoad\": true, actions: [({ type: \"event\", sourceId: \"nodelogic_faq_t_shipping\", eventType: \"click\", actions: [({ type: \"setText\", value: \"Orders ship within 2 business days; delivery takes 3-5 days.\" }), ({ type: \"setStyle\", property: \"border-left\", value: \"4px solid #38bdf8\" })] }), ({ type: \"event\", sourceId: \"nodelogic_faq_t_returns\", eventType: \"click\", actions: [({ type: \"setText\", value: \"You can return any item within 30 days for a full refund.\" }), ({ type: \"setStyle\", property: \"border-left\", value: \"4px solid #34d399\" })] }), ({ type: \"event\", sourceId: \"nodelogic_faq_t_payment\", eventType: \"click\", actions: [({ type: \"setText\", value: \"We accept all major cards and PayPal.\" }), ({ type: \"setStyle\", property: \"border-left\", value: \"4px solid #f472b6\" })] })] } })",
+      "customNodeUi": null,
+      "groups": [
+        {
+          "id": "faq-switcher-group-1",
+          "name": "Answer target (Get Children)",
+          "description": "Element Reference picks the answer box; Get Children returns its 2nd child (the answer text), which the Output targets through its Element pin.",
+          "color": "#2dd4bf",
+          "visible": true,
+          "showTerrain": true,
+          "memberIds": [
+            "faq-switcher-box",
+            "faq-switcher-answer",
+            "faq-switcher-out"
+          ]
+        },
+        {
+          "id": "faq-switcher-group-2",
+          "name": "Topic buttons (Action Event)",
+          "description": "Each button click (Action Event) writes that topic's answer with Set Text and colors the answer border with Set Style.",
+          "color": "#f472b6",
+          "visible": true,
+          "showTerrain": true,
+          "memberIds": [
+            "faq-switcher-on-shipping",
+            "faq-switcher-text-shipping",
+            "faq-switcher-style-shipping",
+            "faq-switcher-on-returns",
+            "faq-switcher-text-returns",
+            "faq-switcher-style-returns",
+            "faq-switcher-on-payment",
+            "faq-switcher-text-payment",
+            "faq-switcher-style-payment"
+          ]
+        }
+      ],
+      "updatedAt": 0,
+      "formatVersion": 2,
+      "revision": 1,
+      "publishedAt": 0,
+      "contentHash": "s1:09987b3a7c497f171d2a3c08c02e"
+    },
+    "outputConfigs": {},
+    "checks": [
+      {
+        "name": "before a click",
+        "expect": {
+          "nodelogic_faq_answer": "Choose a topic above."
+        }
+      },
+      {
+        "name": "click Returns",
+        "click": "nodelogic_faq_t_returns",
+        "expect": {
+          "nodelogic_faq_answer": "You can return any item within 30 days for a full refund."
+        },
+        "style": {
+          "nodelogic_faq_answer": {
+            "border-left": "4px solid #34d399"
+          }
+        }
+      },
+      {
+        "name": "click Payment",
+        "click": "nodelogic_faq_t_payment",
+        "expect": {
+          "nodelogic_faq_answer": "We accept all major cards and PayPal."
+        }
+      }
+    ]
+  }
+]

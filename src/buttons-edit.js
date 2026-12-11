@@ -93,13 +93,13 @@ export default function Edit({ attributes = {}, setAttributes, clientId }) {
                         <span>Show heading</span>
                     </label>
                     <TextControl __next40pxDefaultSize __nextHasNoMarginBottom label="Button gap (px)" type="number" value={buttonGap} onChange={(v) => setAttributes({ buttonGap: Number(v) || 0 })} />
-                    <SelectControl __next40pxDefaultSize label="Button justify" value={buttonJustify} options={[{ label: 'Center', value: 'center' }, { label: 'Start', value: 'flex-start' }, { label: 'End', value: 'flex-end' }, { label: 'Space Between', value: 'space-between' }]} onChange={(v) => setAttributes({ buttonJustify: v })} />
-                    <TextControl label="Button layout (grid-template-columns)" value={buttonLayout} onChange={(v) => setAttributes({ buttonLayout: v })} />
+                    <SelectControl __nextHasNoMarginBottom __next40pxDefaultSize label="Button justify" value={buttonJustify} options={[{ label: 'Center', value: 'center' }, { label: 'Start', value: 'flex-start' }, { label: 'End', value: 'flex-end' }, { label: 'Space Between', value: 'space-between' }]} onChange={(v) => setAttributes({ buttonJustify: v })} />
+                    <TextControl __next40pxDefaultSize __nextHasNoMarginBottom label="Button layout (grid-template-columns)" value={buttonLayout} onChange={(v) => setAttributes({ buttonLayout: v })} />
                     <div style={{ height: 8 }} />
                     <div style={{ fontWeight: 600, marginTop: '6px', marginBottom: '6px' }}>Container</div>
-                    <TextControl label="Container gap (px)" type="number" value={containerGap} onChange={(v) => setAttributes({ containerGap: Number(v) || 0 })} />
-                    <TextControl label="Container layout (grid-template-columns)" value={containerLayout} onChange={(v) => setAttributes({ containerLayout: v })} />
-                    <SelectControl label="Container justify" value={containerJustify} options={[{ label: 'Start', value: 'flex-start' }, { label: 'Center', value: 'center' }, { label: 'End', value: 'flex-end' }]} onChange={(v) => setAttributes({ containerJustify: v })} />
+                    <TextControl __next40pxDefaultSize __nextHasNoMarginBottom label="Container gap (px)" type="number" value={containerGap} onChange={(v) => setAttributes({ containerGap: Number(v) || 0 })} />
+                    <TextControl __next40pxDefaultSize __nextHasNoMarginBottom label="Container layout (grid-template-columns)" value={containerLayout} onChange={(v) => setAttributes({ containerLayout: v })} />
+                    <SelectControl __next40pxDefaultSize __nextHasNoMarginBottom label="Container justify" value={containerJustify} options={[{ label: 'Start', value: 'flex-start' }, { label: 'Center', value: 'center' }, { label: 'End', value: 'flex-end' }]} onChange={(v) => setAttributes({ containerJustify: v })} />
                     <div style={{ fontWeight: 600, marginTop: '10px', marginBottom: '6px' }}>Spacing</div>
                     <TextControl __next40pxDefaultSize __nextHasNoMarginBottom label="Padding top" type="number" value={paddingTop} onChange={(v) => setAttributes({ paddingTop: Number(v) || 0 })} />
                     <TextControl __next40pxDefaultSize __nextHasNoMarginBottom label="Padding right" type="number" value={paddingRight} onChange={(v) => setAttributes({ paddingRight: Number(v) || 0 })} />
@@ -109,7 +109,7 @@ export default function Edit({ attributes = {}, setAttributes, clientId }) {
                     <TextControl __next40pxDefaultSize __nextHasNoMarginBottom label="Margin right" type="number" value={marginRight} onChange={(v) => setAttributes({ marginRight: Number(v) || 0 })} />
                     <TextControl __next40pxDefaultSize __nextHasNoMarginBottom label="Margin bottom" type="number" value={marginBottom} onChange={(v) => setAttributes({ marginBottom: Number(v) || 0 })} />
                     <TextControl __next40pxDefaultSize __nextHasNoMarginBottom label="Margin left" type="number" value={marginLeft} onChange={(v) => setAttributes({ marginLeft: Number(v) || 0 })} />
-                    <SelectControl __next40pxDefaultSize label="Background mode" value={backgroundMode || 'default'} options={[{ label: 'Default', value: 'default' }, { label: 'Custom', value: 'custom' }, { label: 'None', value: 'none' }]} onChange={(v) => setAttributes({ backgroundMode: v })} />
+                    <SelectControl __nextHasNoMarginBottom __next40pxDefaultSize label="Background mode" value={backgroundMode || 'default'} options={[{ label: 'Default', value: 'default' }, { label: 'Custom', value: 'custom' }, { label: 'None', value: 'none' }]} onChange={(v) => setAttributes({ backgroundMode: v })} />
                     <TextControl __next40pxDefaultSize __nextHasNoMarginBottom label="Background color" value={backgroundColor} onChange={(v) => setAttributes({ backgroundColor: v })} />
                     <TextControl __next40pxDefaultSize __nextHasNoMarginBottom label="Border width" type="number" value={borderWidth} onChange={(v) => setAttributes({ borderWidth: Number(v) || 0 })} />
                     <TextControl __next40pxDefaultSize __nextHasNoMarginBottom label="Border radius" type="number" value={borderRadius} onChange={(v) => setAttributes({ borderRadius: Number(v) || 0 })} />

@@ -8830,12 +8830,24 @@
         url.searchParams.set('post_id', postId);
         url.searchParams.set('editor_id', editorId);
         url.searchParams.set('graph_id', graphId);
+        // Logged-in users send the REST nonce, so WordPress runs the request
+        // as them: previews and unpublished pages need read permission.
+        const restNonce = String((window.nodelogicFrontendConfig && window.nodelogicFrontendConfig.restNonce) || '');
         const response = await fetch(url.toString(), {
           credentials: 'same-origin',
-          headers: { Accept: 'application/json' },
+          headers: restNonce ? { Accept: 'application/json', 'X-WP-Nonce': restNonce } : { Accept: 'application/json' },
           cache: 'no-store',
         });
-        if (!response.ok) throw new Error(`server returned ${response.status} for graph ${graphId} on post ${postId}`);
+        if (!response.ok) {
+          // Name the server's reason (e.g. nodelogic_not_compiled: the graph
+          // was never compiled - Save Graph or update the page).
+          let reason = '';
+          try {
+            const body = await response.json();
+            reason = body && body.code ? ` (${body.code}${body.message ? `: ${body.message}` : ''})` : '';
+          } catch {}
+          throw new Error(`server returned ${response.status}${reason} for graph ${graphId} on post ${postId}`);
+        }
         const source = await response.json();
         const rawFormula = typeof source.formula === 'string' ? source.formula.trim() : '';
         const normalizedFormula = repairLegacyLoopBodyEncoding(rawFormula);

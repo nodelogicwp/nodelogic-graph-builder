@@ -1,64 +1,118 @@
-=== NodeLogic Graph Builder ===
+=== NodeLogic Graph Builder – Calculator & Conditional Logic ===
 Contributors: nodelogicwp
-Tags: calculator, gutenberg, no-code, conditional logic, workflow builder
+Tags: calculator, price calculator, cost calculator, conditional logic, elementor
 Requires at least: 6.0
-Tested up to: 7.1
+Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.6.1
+Stable tag: 1.7.1
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-Visual no-code calculator and workflow builder for Gutenberg blocks with conditional logic, dynamic content, and reusable presets.
+Build price, loan and quote calculators in Gutenberg or Elementor. 11 ready-made presets, live results and conditional logic. No code.
 
 == Description ==
 
-NodeLogic Graph Builder lets you build dynamic WordPress page logic, calculators, and reusable workflows without writing code.
+**Add a working calculator to any page in one click, then make it yours.**
 
-You create your setup directly in Gutenberg:
+NodeLogic Graph Builder turns WordPress pages into interactive tools: price and cost calculators, loan and payment calculators, project quotes, plan pickers, converters and content that changes as visitors click. Results update live while visitors type, without page reloads.
 
-1. Add input/output blocks from this plugin to your page.
-2. Add the **NodeLogic Graph Builder Logic** block.
-3. Open the graph editor and connect nodes to control values, conditions, styles, and behavior.
-4. Save and publish.
+Start from a ready-made preset, or build your own logic in a visual editor by connecting nodes instead of writing JavaScript.
 
-**Key Features:**
+= Ready-made calculator presets =
 
-* Visual drag-and-drop node graph editor for calculators and workflows
-* Gutenberg blocks for inputs/outputs and page logic
-* Supports number, string, boolean, color, and basic CSS logic flows in the free version
-* Logic Block for page-level runtime behavior
-* Starter preset layouts for common calculator-style setups
-* Works locally inside WordPress (no license endpoint required)
+Insert a preset from the block inserter (category "NodeLogic Presets") and it works right away, without opening the graph editor:
 
-**Node Types Included:**
+* Price Calculator – unit price × quantity
+* Estimate Calculator – slider and rate with a live estimate
+* Discount Calculator – final price and how much the visitor saves
+* Tip & Bill Splitter – total with tip and the amount per person
+* Loan Payment Calculator – monthly payment and total cost of a loan
+* BMI Calculator
+* Temperature Converter
+* Project Quote – pages × price per page + setup fee
+* Plan Picker – plan and seats with a live price and messages
+* Ticket Order – any number of ticket types with a running total
+* FAQ Switcher – buttons that swap text and colors on click
 
-* Element blocks: Seekbar, Number Input, Text Input, Radio Group, Select, Checkbox, Label, Button Group
-* Graph nodes (free): Calculation, Condition, Switch/If, Boolean Logic, Math helpers, core String Logic, Colors, CSS, Outputs
+Change labels, prices, colors and formulas to fit your site. A preset inserted twice on one page keeps working, because each copy gets its own element IDs.
 
-Source: https://github.com/nodelogicwp/nodelogic-graph-builder
+= How it works =
+
+1. Add input blocks: Number Input, Seekbar (slider), Select, Radio Group, Checkbox, Button Group or Text Input.
+2. Add output blocks such as Label, Image or Array List.
+3. Add the **NodeLogic Graph Builder Logic** block and open the visual graph editor.
+4. Connect inputs to Calculation, Condition, Switch and other nodes, then connect the results to your outputs.
+5. Publish. The graph is compiled when the page is saved, so visitors always get the latest version.
+
+= Key features =
+
+* **Visual logic editor** – drag nodes, connect wires, see the result. No JavaScript.
+* **Live calculations** – math, rounding, percentages and loan formulas, recalculated as visitors type.
+* **Conditional logic** – show different text, prices, colors or styles depending on what the visitor selects.
+* **Interactive content** – buttons and triggers that change text, CSS and visibility on click.
+* **Gutenberg and Elementor** – the input and output elements are available as blocks and as Elementor widgets.
+* **Block themes** – logic works in templates, template parts and synced patterns. Blocksy Content Blocks and the Blocksy color palette are supported.
+* **Version history** – every Save Graph keeps previous versions you can preview, compare and restore. Unsaved work survives a closed tab or a browser crash.
+* **JSON import and export** – move a graph between pages or sites.
+* **Private by design** – everything runs inside your WordPress. The free plugin sends no data to external services and needs no account or license.
+* **Secure runtime** – visitors run only the graph saved by an editor in WordPress. Formulas changed in the browser are blocked.
+
+= Who is it for? =
+
+* Shops and service businesses that want a price or quote calculator on a product or offer page.
+* Finance, real estate and insurance sites that need loan, payment or savings calculators.
+* Agencies that build calculators and interactive pages for many clients.
+* Anyone who wants interactive content without hiring a developer or learning JavaScript.
+
+= NodeLogic Pro =
+
+The free plugin is fully functional, with no time limit and no watermark. The optional [NodeLogic Pro](https://nodelogicwp.com/) extension adds:
+
+* AI assistant that builds a graph from a plain-language description
+* Database nodes (read and write tables) and form data
+* Send Email node
+* Graph templates and custom node UI
+
+Source code: https://github.com/nodelogicwp/nodelogic-graph-builder
 
 == Installation ==
 
-1. Upload the plugin files to `/wp-content/plugins/nodelogic-graph-builder/`
-2. Activate the plugin through the **Plugins** screen in WordPress
-3. Open any page/post in Gutenberg
-4. Add input/output blocks from **NodeLogic Graph Builder**
-5. Add the **NodeLogic Graph Builder Logic** block and open the graph editor
-6. Connect nodes, save, and publish
+1. In WordPress go to **Plugins → Add New**, search for "NodeLogic Graph Builder" and click **Install Now**, then **Activate**.
+2. Open a page in the block editor and insert a preset from the **NodeLogic Presets** pattern category. It works as soon as you publish.
+3. To build your own logic, add input and output blocks, add the **NodeLogic Graph Builder Logic** block and open the graph editor.
+4. Connect nodes, click **Save Graph** and publish the page.
+
+Using Elementor? Drag the NodeLogic element widgets onto the page, add the **NodeLogic Graph Builder** widget and open its graph editor.
 
 == Frequently Asked Questions ==
 
-= Where do I start in the free version? =
+= Do I need to know how to code? =
 
-Open Gutenberg, add the plugin input/output blocks to your page, then add the **NodeLogic Graph Builder Logic** block. Build your graph there and publish.
+No. Presets work without any setup. For your own calculators you connect nodes in a visual editor. Formulas are built from nodes, not typed code.
+
+= Where do I start? =
+
+Insert a preset from the **NodeLogic Presets** pattern category, publish the page and try it. Then open the graph editor in the Logic block to see how it is built and change it.
+
+= Does it work with Elementor? =
+
+Yes. The input and output elements are available as Elementor widgets, and the logic editor in Elementor lists them like Gutenberg blocks.
+
+= Does it work with block themes and Blocksy? =
+
+Yes. Logic blocks work in block theme templates, template parts and synced patterns, and inside Blocksy Content Blocks. Element blocks with default colors follow the Blocksy palette.
+
+= Can visitors change the formula in the browser? =
+
+No. Visitors run only the graph that was saved in WordPress by an editor. A formula changed in the page source is blocked.
 
 = Does this plugin make external HTTP requests? =
 
-No. This plugin works locally in WordPress and does not require a license activation endpoint.
+No. The free plugin works locally in WordPress, sends no data to external services and needs no account or license activation.
 
-= Are there starter presets? =
+= Will my calculators slow down the page? =
 
-Yes. The free version includes starter preset layouts built from the plugin's own blocks so you can begin with a ready-made calculator layout and then adjust it to fit your page.
+Calculations run in the visitor's browser. The page loads the saved graph once, and every change after that is calculated locally, without a request to your server.
 
 = Where is the JavaScript source code? =
 
@@ -66,9 +120,29 @@ The source is included in the `src/` directory. Build artifacts are in `build/`.
 
 = What browsers are supported? =
 
-All modern browsers (Chrome, Firefox, Safari, Edge). The graph editor is optimized for desktop editing.
+All modern browsers (Chrome, Firefox, Safari, Edge). Calculators work on mobile; the graph editor is designed for desktop editing.
 
 == Changelog ==
+
+= 1.7.1 =
+* Fixed: in Elementor the logic editor always knows it runs in Elementor and lists the NodeLogic widgets, even when another plugin loads the block editor data there (the PRO AI assistant saw "Gutenberg" and an empty page).
+* Fixed: PRO AI assistant proposals that turn a number into text (for example a price shown as "120 zł") were rejected as a type mismatch.
+* Improved: new plugin description, tags and FAQ on WordPress.org.
+* Improved: the frontend script loads only on pages that show a NodeLogic block or widget (post content, synced patterns, block theme templates, Blocksy Content Blocks, Elementor), instead of on every page of the site.
+
+= 1.7.0 =
+* Compatibility: WordPress 7.2 (checked against its block editor, components, REST API and PHP 8.6 changes).
+* New: starter presets (block patterns in the "NodeLogic Presets" category). An inserted preset works right away, without opening the graph editor.
+* New: graphs are compiled when the page is saved, so a saved logic block always runs the latest graph. Save Graph in the editor also compiles (no separate Compile click).
+* New: the element blocks (Seekbar, Number Input, Text Input, Radio Group, Select, Checkbox, Label, Button Group, Trigger Group, Array List) are also available as Elementor widgets, and the Elementor logic editor lists them like Gutenberg blocks.
+* New: Blocksy integration. Logic blocks work inside Blocksy Content Blocks (hooks, popups, templates), and element blocks with default colors follow the Blocksy palette.
+* New: logic blocks also work in block theme templates, template parts and synced patterns.
+* New: rename a node with the "Node title" field in the side panel.
+* New: editor bridge for the NodeLogic PRO AI assistant (only used when PRO is active; no external requests from the free plugin).
+* Improved: a preset inserted twice on one page gets unique element IDs, and its graph is updated to match.
+* Improved: previews and drafts load their own graph for logged-in users; a refused graph request names the reason in the browser console.
+* Improved: block settings use the current WordPress control sizes (no deprecation warnings in the editor).
+* Fixed: the block editor script loads once per page instead of once per block (no "block is already registered" warnings, faster editor start).
 
 = 1.6.1 =
 * New: Array Get Item by Index node - retrieve array items by index (supports negative indices).
@@ -125,6 +199,12 @@ All modern browsers (Chrome, Firefox, Safari, Edge). The graph editor is optimiz
 * Added/kept readable source files in `src/` and documented source location
 
 == Upgrade Notice ==
+
+= 1.7.1 =
+Faster pages: the NodeLogic script now loads only on pages that use NodeLogic. Existing calculators keep working.
+
+= 1.7.0 =
+Tested with WordPress 7.2. Adds starter presets, compile on save, Elementor element widgets and Blocksy support. Existing graphs keep working.
 
 = 1.6.1 =
 Adds new array and event nodes for advanced calculator workflows. Events can now trigger multiple times, and Event Processor accepts element types. Existing graphs keep working.

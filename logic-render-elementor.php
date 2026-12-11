@@ -15,6 +15,11 @@ if (!function_exists('nodelogic_render_logic_element')) {
                 : ('elementor-' . $widget_id)
         );
 
+        // The runtime loads only where NodeLogic renders (no-op in the editor).
+        if (function_exists('nodelogic_graph_builder_enqueue_frontend')) {
+            nodelogic_graph_builder_enqueue_frontend();
+        }
+
         // React mount point
         printf(
             '<div

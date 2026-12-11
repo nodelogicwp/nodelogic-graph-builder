@@ -13,6 +13,7 @@ export function mountElementorLogicEditor(
         onPublish,
         onCompile,
         initialCompileStatus,
+        resolveCompileStatus,
         onHistoryLimitChange,
         onFormulaChange,
         onUnsavedChange,
@@ -33,10 +34,12 @@ export function mountElementorLogicEditor(
             liveStateSync={false}
             showTemplateTools={true}
             mainElementType="logic"
+            editorHost="elementor"
             onStateChange={onStateChange}
             onPublish={onPublish}
             onCompile={onCompile}
             initialCompileStatus={initialCompileStatus}
+            resolveCompileStatus={resolveCompileStatus}
             onHistoryLimitChange={onHistoryLimitChange}
             onFormulaChange={onFormulaChange}
             onUnsavedChange={onUnsavedChange}

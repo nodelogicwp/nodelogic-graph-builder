@@ -12,6 +12,9 @@ add_action('elementor/init', function () {
     // Renderer dla Elementora (mount point dla Reacta)
     require_once __DIR__ . '/logic-render-elementor.php';
 
+    // Element blocks (Seekbar, Number, Select...) as Elementor widgets.
+    require_once __DIR__ . '/elementor-elements.php';
+
     /**
      * Rejestracja kategorii "NodeLogic"
      */
@@ -195,6 +198,11 @@ add_action('elementor/init', function () {
                 }
 
                 $graph_state = $settings['graph_state'] ?? '{}';
+
+                // The runtime loads only where NodeLogic renders (no-op in the editor).
+                if (function_exists('nodelogic_graph_builder_enqueue_frontend')) {
+                    nodelogic_graph_builder_enqueue_frontend();
+                }
 
                 if (\Elementor\Plugin::$instance->editor->is_edit_mode()) {
                     ?>

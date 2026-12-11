@@ -71,3 +71,30 @@ The `real_editor_*` suites need `dist/build/elementor.js` up to date — run
 | `send_email_live_smoke` | reported "Send Email doesn't email the user / Status doesn't update live": an AJAX form (page code calls preventDefault -- Elementor Form, WP form plugins) now runs the graph on the SAME page with no leftover resume marker, repeat submissions each send, recalculations never re-send; Status (sending/ok/error) updates live through Unzip -> Output; new Sending / Sent / Failed event outputs deliver payloads through Event Processor; a server refusal shows the server's own reason; an Elementor Form widget whose CSS ID is on the wrapper div (fields `form_fields[...]`) is captured correctly |
 | `unzip_schema_snapshot_smoke` | reported "Unzip wires from Form Data are lost after saving": Unzip keeps a snapshot of its live-detected source schema (Form Data fields / DB Select First Row), so a re-open without the form in the preview keeps the email -> Send Email wire and an identical formula; legacy graphs without a snapshot are never type-pruned; a transient "nothing detected" never overwrites a good snapshot. (Send Email being compiled even when nothing reads its Status: `form_email_capture_resume_smoke` scenario J) |
 | `element_node_value_smoke` | legacy Element node returns the element's live VALUE (via `__nodeGetElement` + `__nodeGetElementProp`), never an event object, even with stale `eventType` data |
+| `elementor_element_detection_smoke` | the logic editor in Elementor lists the NodeLogic element widgets (Seekbar, Number, Select... from `elementor-elements.php`) like Gutenberg blocks: Elementor document (current `documents.getCurrent().container` and legacy `elementor.elements`) -> block-like objects; empty Element ID -> `nodelogic_<elementor id>`, empty repeater item id -> `<fallback>_<n>`, identical to the PHP render; the rebuilt `dist/build/elementor.js` contains it |
+
+| `ai_assistant_bridge_smoke` | real bundle: `window.nodelogicGraphEditorBridge` (used by the PRO AI assistant) registers each page graph editor and removes it on unmount; `getGraph` returns a copy of WORK, `getNodeCatalog` lists every palette node with its real pins (labels, accepted / output types, `dynamicInputs`) and default settings, `inspectGraph` describes the pins of a proposed graph; `applyGraph` refuses non-graphs, duplicate ids and loops without touching WORK, applies a valid proposal (groups kept, dangling wires dropped with a warning) as one undo step and never publishes MAIN |
+| `node_title_and_autocompile_smoke` | real bundle: selecting a node shows the side panel "Node title" field, typing renames the node (canvas + saved graph), an empty title falls back on blur; Save Graph also compiles (the host's `onCompile` gets the published state + formula, no separate Compile click) |
+| `preset_id_dedupe_smoke` | a preset inserted (or duplicated) on a page that already uses its element ids gets suffixed ids, and its graph, formula (including char-code encoded loop bodies) and outputConfigs are rewritten to them; the renamed copy runs in the real `frontend.js` |
+| `runtime_rest_nonce_smoke` | the runtime sends the page config's REST nonce (logged-in users only) as X-WP-Nonce when it loads a graph, so previews and drafts load theirs; visitors send none; a refused request names the server's reason (e.g. `nodelogic_not_compiled`) in the console |
+
+## PHP suites (no WordPress needed)
+
+```
+php tests/php/presets-test.php        # presets end to end + compile on save
+php tests/php/integrations-test.php   # Elementor element widgets (real block templates) + Blocksy
+```
+
+`presets-test.php`: every preset from `presets/presets.json` is rendered with the real block templates (nested containers included) and its editor-compiled formula runs in the real `frontend.js` (jsdom, `tests/php/presets-e2e.js`): each preset's `checks` (default values, typing, selecting, clicking) must show the expected text / visibility / style. It also enforces the preset rules (no hidden constants inside Calculation nodes, every node in a group with an English description, every target exists), that `presets.json` is up to date with `tools/presets/definitions.js`, and the compile-on-save behaviour (Gutenberg, Elementor, synced patterns, removed blocks, permissions).
+
+`integrations-test.php` loads the real `block.json` files and renders the real block templates through `render_block()`: widget controls (ID, repeaters, colors, Style tab), settings -> attributes coercion, escaping, the Array List markup, and the Blocksy content-block logic source + palette colors.
+
+## Presets
+
+Preset sources live in `tools/presets/definitions.js`. After changing them (or the editor), rebuild:
+
+```
+npm run build:elementor
+node tools/build-presets.js          # opens each graph in the real editor, Save Graph, writes presets/presets.json
+node tools/build-presets.js --check  # fails when presets.json is out of date
+```

@@ -182,7 +182,7 @@ export function ArrayListEdit({ attributes = {}, setAttributes, clientId }) {
                         <TextControl __next40pxDefaultSize __nextHasNoMarginBottom label="Bottom" type="number" value={String(paddingBottom ?? attributes.padding ?? 0)} onChange={(value) => setAttributes({ paddingBottom: Number(value) || 0 })} />
                         <TextControl __next40pxDefaultSize __nextHasNoMarginBottom label="Left" type="number" value={String(paddingLeft ?? attributes.padding ?? 0)} onChange={(value) => setAttributes({ paddingLeft: Number(value) || 0 })} />
                     </div>
-                    <SelectControl
+                    <SelectControl __nextHasNoMarginBottom
                         __next40pxDefaultSize
                         label="Background mode"
                         value={resolvedBackgroundMode}
@@ -232,7 +232,7 @@ export function ArrayListEdit({ attributes = {}, setAttributes, clientId }) {
                         value={String(borderWidth || 0)}
                         onChange={(value) => setAttributes({ borderWidth: Number(value) || 0 })}
                     />
-                    <SelectControl
+                    <SelectControl __nextHasNoMarginBottom
                         __next40pxDefaultSize
                         label="Border style"
                         value={borderStyle}

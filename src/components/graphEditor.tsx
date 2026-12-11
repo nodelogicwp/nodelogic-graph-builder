@@ -1033,6 +1033,78 @@ const detectElementFromBlock = (block: any): DetectedElement | null => {
     }
 };
 
+/**
+ * Elementor document -> block-like objects ({ name, attributes, innerBlocks })
+ * for the NodeLogic element widgets listed in `widgetMap`
+ * (window.nodelogicElementorElements: widget name -> { block, idKey }).
+ * An empty ID setting falls back to `nodelogic_<elementor id>`, exactly like
+ * the widget's PHP render (nodelogic_elementor_fallback_id).
+ */
+const collectElementorElementBlocks = (elementorApi: any, widgetMap: Record<string, { block?: string; idKey?: string }>): any[] => {
+    const toPlain = (value: any): any => {
+        try {
+            const raw = value && typeof value.toJSON === 'function' ? value.toJSON() : value;
+            return JSON.parse(JSON.stringify(raw ?? {}));
+        } catch {
+            return {};
+        }
+    };
+    const blocks: any[] = [];
+    const visit = (id: string, widgetType: string, settings: any) => {
+        const config = widgetMap[widgetType];
+        if (!config || !config.block) return;
+        const idKey = String(config.idKey || 'sliderId');
+        const attributes = { ...(settings && typeof settings === 'object' ? settings : {}) };
+        const fallbackId = `nodelogic_${String(id || '').toLowerCase().replace(/[^a-z0-9_-]/g, '')}`;
+        if (!String(attributes[idKey] || '').trim()) {
+            attributes[idKey] = fallbackId;
+        }
+        // Same as the PHP render: repeater items with an empty id (Trigger
+        // Group items, Button Group buttons) get `<fallback>_<n>`.
+        Object.keys(attributes).forEach((key) => {
+            const value = attributes[key];
+            if (!Array.isArray(value)) return;
+            attributes[key] = value.map((item: any, index: number) => (
+                item && typeof item === 'object' && 'id' in item && !String(item.id || '').trim()
+                    ? { ...item, id: `${fallbackId}_${index + 1}` }
+                    : item
+            ));
+        });
+        blocks.push({ name: config.block, attributes, innerBlocks: [] });
+    };
+    const walkContainers = (containers: any[]) => {
+        (Array.isArray(containers) ? containers : []).forEach((container) => {
+            const model = container?.model;
+            const widgetType = String(model?.get?.('widgetType') || '');
+            if (widgetType) {
+                visit(String(container?.id || model?.get?.('id') || ''), widgetType, toPlain(container?.settings || model?.get?.('settings')));
+            }
+            walkContainers(container?.children || []);
+        });
+    };
+    const walkModels = (models: any[]) => {
+        (Array.isArray(models) ? models : []).forEach((model) => {
+            const widgetType = String(model?.get?.('widgetType') || '');
+            if (widgetType) {
+                visit(String(model?.get?.('id') || model?.id || ''), widgetType, toPlain(model?.get?.('settings')));
+            }
+            const children = model?.get?.('elements');
+            walkModels(children?.models || (Array.isArray(children) ? children : []));
+        });
+    };
+    try {
+        const container = elementorApi?.documents?.getCurrent?.()?.container;
+        if (container && Array.isArray(container.children)) {
+            walkContainers(container.children);
+        } else if (elementorApi?.elements?.models) {
+            walkModels(elementorApi.elements.models);
+        }
+    } catch {
+        return blocks;
+    }
+    return blocks;
+};
+
 const collectDetectedElementsFromBlocks = (blocks: any[]): DetectedElement[] => {
     const results: DetectedElement[] = [];
     const seen = new Set<string>();
@@ -1217,6 +1289,13 @@ interface GraphEditorProps {
     /** Compile the current working graph into the server-side runtime artifact. */
     onCompile?: (payload: GraphPublishPayload) => boolean | Promise<boolean>;
     initialCompileStatus?: 'not-compiled' | 'compiled';
+    /**
+     * Asks the host whether the saved graph is already compiled on the
+     * server (e.g. compiled when the page was saved, which cannot update the
+     * block's compiledGraphHash). Called once on open when the initial status
+     * is 'not-compiled'.
+     */
+    resolveCompileStatus?: () => Promise<'compiled' | 'not-compiled' | null> | 'compiled' | 'not-compiled' | null;
     onHistoryLimitChange?: (limit: number) => void;
     /** Legacy publish callback (state only, no history). */
     onStateChange?: (state: SavedState) => void;
@@ -1231,6 +1310,10 @@ interface GraphEditorProps {
     editingNodeId?: string;
     liveStateSync?: boolean;
     mainElementType?: 'range' | 'seekbar' | 'number' | 'checkbox' | 'info' | 'template' | 'logic';
+    // Which page builder mounted the editor. Elementor passes 'elementor':
+    // the editor must not guess from wp.data, because Elementor (or another
+    // plugin) can load the core/block-editor store inside the Elementor editor.
+    editorHost?: 'gutenberg' | 'elementor';
 }
 
 const INPUT_MAIN_TYPES = new Set<GraphEditorProps['mainElementType']>([
@@ -1346,6 +1429,7 @@ const GraphEditor: React.FC<GraphEditorProps> = ({
     onPublish,
     onCompile,
     initialCompileStatus = 'not-compiled',
+    resolveCompileStatus,
     onHistoryLimitChange,
     onStateChange,
     onUnsavedChange,
@@ -1357,6 +1441,7 @@ const GraphEditor: React.FC<GraphEditorProps> = ({
     editingNodeId = '',
     liveStateSync = true,
     mainElementType = 'info',
+    editorHost,
 }) => {
     // Pre-v2 storage keys: read once (as legacy recovery candidates), never written.
     const SAVE_KEY = `formulaEditor.save.${editorId}`;
@@ -1379,6 +1464,21 @@ const GraphEditor: React.FC<GraphEditorProps> = ({
 
     const [unsavedChanges, setUnsavedChanges] = useState(false);
     const [compileStatus, setCompileStatus] = useState<'not-compiled' | 'new' | 'compiled' | 'error'>(initialCompileStatus);
+    // The block attribute only knows about compiles done from this editor;
+    // the server may have compiled the saved graph when the page was saved.
+    useEffect(() => {
+        if (initialCompileStatus === 'compiled' || typeof resolveCompileStatus !== 'function') return undefined;
+        let alive = true;
+        Promise.resolve()
+            .then(() => resolveCompileStatus())
+            .then((status) => {
+                if (alive && status === 'compiled') {
+                    setCompileStatus((previous) => (previous === 'not-compiled' ? 'compiled' : previous));
+                }
+            })
+            .catch(() => {});
+        return () => { alive = false; };
+    }, []);
     const [sidebarOpen, setSidebarOpen] = useState(true);
     const [groupPanelOpen, setGroupPanelOpen] = useState(false);
     const [selectedGroupId, setSelectedGroupId] = useState<string | null>(null);
@@ -1454,9 +1554,32 @@ const GraphEditor: React.FC<GraphEditorProps> = ({
 
         const wpAny = (window as any).wp;
         const dataApi = wpAny?.data;
-        const selectStore = dataApi?.select?.('core/block-editor');
+        const selectStore = editorHost === 'elementor' ? null : dataApi?.select?.('core/block-editor');
         if (!selectStore?.getBlocks || !dataApi?.subscribe) {
-            return;
+            // Elementor: the NodeLogic element widgets (elementor-elements.php)
+            // are read from the Elementor document and mapped to the blocks
+            // they render, so the element list matches the Gutenberg editor.
+            const elementorAny = (window as any).elementor;
+            const widgetMap = (window as any).nodelogicElementorElements;
+            if (!elementorAny || !widgetMap || typeof widgetMap !== 'object') {
+                return;
+            }
+            const syncElementorElements = () => {
+                const blocks = collectElementorElementBlocks(elementorAny, widgetMap);
+                const nextDetectedElements = collectDetectedElementsFromBlocks(blocks);
+                const nextSignature = nextDetectedElements
+                    .map((item) => `${item.id}:${item.type}:${item.name}`)
+                    .join('|');
+                if (nextSignature !== detectedElementsSignatureRef.current) {
+                    detectedElementsSignatureRef.current = nextSignature;
+                    setDetectedElements(nextDetectedElements);
+                }
+            };
+            syncElementorElements();
+            // Elementor has no single change subscription across versions;
+            // a cheap poll while the logic editor is open keeps the list fresh.
+            const timer = window.setInterval(syncElementorElements, 1500);
+            return () => window.clearInterval(timer);
         }
 
         const syncDetectedElements = () => {
@@ -1717,9 +1840,11 @@ const GraphEditor: React.FC<GraphEditorProps> = ({
     // switch with only one working position -- confusing dead UI, not a
     // real choice. Every shared Element-ID control skips straight to manual
     // ID entry (no dropdown, no toggle) outside a real Gutenberg host.
-    const isGutenbergHost = typeof window !== 'undefined'
-        && typeof (window as any).wp?.data?.select === 'function'
-        && !!(window as any).wp.data.select('core/block-editor')?.getBlocks;
+    const isGutenbergHost = editorHost
+        ? editorHost === 'gutenberg'
+        : (typeof window !== 'undefined'
+            && typeof (window as any).wp?.data?.select === 'function'
+            && !!(window as any).wp.data.select('core/block-editor')?.getBlocks);
     const [connections, setConnectionsState] = useState<Connection[]>([]);
     const [groups, setGroupsState] = useState<GraphGroupLike[]>([]);
     const [connectionInProgress, setConnectionInProgress] = useState<{
@@ -6561,8 +6686,6 @@ const GraphEditor: React.FC<GraphEditorProps> = ({
             case 'array-remove-index':
             case 'array-replace-index':
                 return 'Array';
-            case 'array-get-index':
-                return 'Item';
             case 'image-from-link':
             case 'image-from-element':
                 return 'Image';
@@ -8740,9 +8863,6 @@ const GraphEditor: React.FC<GraphEditorProps> = ({
                     valueType = detectedCount > 1 ? 'array' : 'element';
                     break;
                 }
-                case 'get-children':
-                    valueType = getChildrenOutputsArray(el.data) ? 'array' : 'element';
-                    break;
                 case 'event-processor': {
                     const payloadType = getConnectedType(el.id, 'input1');
                     valueType = payloadType || 'string';
@@ -9196,7 +9316,11 @@ const GraphEditor: React.FC<GraphEditorProps> = ({
                     name: typeof element.name === 'string' ? element.name : type,
                     x: Number.isFinite(Number(element.x)) ? Number(element.x) : 0,
                     y: Number.isFinite(Number(element.y)) ? Number(element.y) : 0,
-                    data: element.data && typeof element.data === 'object' ? element.data : {},
+                    // PHP turns an empty JSON object into [] whenever WordPress
+                    // re-serializes block attributes (parse_blocks /
+                    // serialize_blocks: block patterns, Block Hooks, REST
+                    // round trips). Node settings are always an object.
+                    data: element.data && typeof element.data === 'object' && !Array.isArray(element.data) ? element.data : {},
                 };
             });
         // Legacy normalization: element-property -> single; get-children -> all/children
@@ -11714,6 +11838,16 @@ const GraphEditor: React.FC<GraphEditorProps> = ({
             prunedRevisions: plan.pruned.map((entry) => entry.revision),
         });
         refreshBackups();
+        // Save Graph also compiles: the page runs only compiled graphs, and a
+        // separate Compile step was easy to forget. (Saving the page compiles
+        // its graphs on the server too - nodelogic_compile_post_graphs().)
+        if (onCompileRef.current) {
+            showInfoNotice(plan.unchanged
+                ? 'Graph saved (no changes since the last save) - compiling...'
+                : 'Graph saved to the block - compiling...');
+            void handleCompile();
+            return;
+        }
         showInfoNotice(plan.unchanged
             ? 'Graph saved (no changes since the last save).'
             : 'Graph saved to the block. Update the page to make it live.');
@@ -12701,6 +12835,155 @@ const GraphEditor: React.FC<GraphEditorProps> = ({
     // interactions released outside the canvas through the latest handler.
     canvasMouseUpRef.current = handleMouseUp;
 
+    // ── AI assistant bridge ──────────────────────────────────────────────────
+    // A small, versioned API other plugins (NodeLogic PRO's AI assistant) use
+    // to read the graph, the node catalog and the page elements, and to
+    // replace the WORKING copy after the user confirmed a proposal. It only
+    // ever goes through the same path as Import (strict validation, the
+    // editor's normalizer, a backup + one undo step); MAIN changes only via
+    // Save Graph. Page graph editors only (not the template/custom-node ones).
+    const aiBridgeImplRef = useRef<any>(null);
+    aiBridgeImplRef.current = {
+        getGraph: () => JSON.parse(JSON.stringify(currentWorkContent())),
+        getPageElements: () => (detectedElementsRef.current || []).map((item) => ({
+            id: item.id,
+            type: item.type,
+            name: item.name,
+            outputs: Array.isArray(item.outputs) ? item.outputs.map((output) => ({ name: output.name, type: output.type })) : [],
+        })),
+        describeElement: (element: CanvasElement) => {
+            const safe = (fn: () => any, fallback: any) => {
+                try { return fn(); } catch (error) { return fallback; }
+            };
+            const inputCount = Math.max(0, Number(safe(() => getInputCount(element), 0)) || 0);
+            // These nodes grow a new input pin for every wired one (the listed pins are the minimum).
+            const dynamicInputs = ['calculation', 'bool-count', 'switch', 'switch-branch', 'main'].includes(String(element.type));
+            const outputCount = Math.max(0, Number(safe(() => getOutputCount(element), 0)) || 0);
+            return {
+                ...(dynamicInputs ? { dynamicInputs: true } : {}),
+                inputs: Array.from({ length: Math.min(inputCount, 64) }, (_, index) => ({
+                    pin: `input${index}`,
+                    label: String(safe(() => getInputLabel(element, index), '') || ''),
+                    accepts: safe(() => getAcceptedTypesForPin(element, index), []),
+                })),
+                outputs: Array.from({ length: Math.min(outputCount, 64) }, (_, index) => ({
+                    pin: `output${index}`,
+                    label: String(safe(() => getOutputLabel(element, index), '') || ''),
+                    type: safe(() => getOutputPinType(element, index), undefined) || null,
+                })),
+            };
+        },
+        getNodeCatalog: () => {
+            const nodes: any[] = [];
+            const seenTypes = new Set<string>();
+            const walk = (items: TreeItem[], path: string[]) => {
+                (Array.isArray(items) ? items : []).forEach((item) => {
+                    if (!item) return;
+                    if (item.type === 'folder') {
+                        walk((item.children || []) as TreeItem[], [...path, item.name]);
+                        return;
+                    }
+                    const key = item.customNodeId ? `custom-node:${item.customNodeId}` : String(item.type);
+                    if (seenTypes.has(key)) return;
+                    seenTypes.add(key);
+                    let sample: CanvasElement | null = null;
+                    try { sample = createElementFromTreeItem(item, 0, 0); } catch (error) { sample = null; }
+                    const pins = sample ? aiBridgeImplRef.current.describeElement(sample) : { inputs: [], outputs: [] };
+                    nodes.push({
+                        type: item.type,
+                        name: item.name,
+                        category: path.join(' / '),
+                        ...(item.customNodeId ? { customNodeId: item.customNodeId } : {}),
+                        locked: Boolean(isNodeLockedForCurrentPlan(item)),
+                        defaultData: sample ? JSON.parse(JSON.stringify(sample.data || {})) : {},
+                        ...(pins.dynamicInputs ? { dynamicInputs: true } : {}),
+                        inputs: pins.inputs,
+                        outputs: pins.outputs,
+                    });
+                });
+            };
+            walk(sidebarTreeData as TreeItem[], []);
+            return nodes;
+        },
+        inspectGraph: (content: any) => {
+            const result: Record<string, any> = {};
+            const list = Array.isArray(content?.elements) ? content.elements : [];
+            const proposalConnections = (Array.isArray(content?.connections) ? content.connections : [])
+                .filter((c: any) => c && typeof c.fromId === 'string' && typeof c.toId === 'string') as Connection[];
+            let typed = list.slice(0, 2000)
+                .filter((raw: any) => raw && typeof raw.id === 'string' && typeof raw.type === 'string')
+                .map((raw: any) => ({ x: 0, y: 0, name: '', ...raw, data: (raw.data && typeof raw.data === 'object' && !Array.isArray(raw.data)) ? raw.data : {} } as CanvasElement));
+            // Output pin types come from valueType, which the editor computes only
+            // for nodes on the canvas. Compute it for the proposal too (a few
+            // passes so types flow along wires), or String Constant / Number To
+            // String look like numbers and every "text + zł" wire is rejected.
+            for (let pass = 0; pass < 3; pass += 1) {
+                try { typed = updateElementValueTypes(typed, proposalConnections); } catch (error) { break; }
+            }
+            typed.forEach((element) => {
+                result[element.id] = { type: element.type, ...aiBridgeImplRef.current.describeElement(element) };
+            });
+            return result;
+        },
+        applyGraph: (raw: any, options?: { label?: string }) => {
+            const label = String(options?.label || 'AI assistant graph').slice(0, 120);
+            // normalizeSnapshot() would drop groups, so only the JSON text is parsed here;
+            // validateGraphContent + normalizeGraphContent do the rest (as Import does).
+            let state: any = raw;
+            if (typeof state === 'string') {
+                try { state = JSON.parse(state); } catch (error) { state = null; }
+            }
+            if (!state || typeof state !== 'object' || Array.isArray(state)) {
+                return { ok: false, errors: ['The proposed graph is not a valid graph.'], warnings: [] };
+            }
+            state = { elements: state.elements, connections: state.connections, customNodeUi: state.customNodeUi ?? null, groups: Array.isArray(state.groups) ? state.groups : [] };
+            const validation = validateGraphContent(state, { strict: true });
+            if (!validation.ok || !validation.content) {
+                persistLog('import-validation-failed', { source: 'ai-assistant', errors: validation.errors });
+                return { ok: false, errors: validation.errors, warnings: validation.warnings };
+            }
+            let content: GraphContent;
+            try {
+                content = normalizeGraphContent(validation.content);
+            } catch (error) {
+                return { ok: false, errors: [`The proposed graph could not be converted: ${(error as Error)?.message || String(error)}`], warnings: validation.warnings };
+            }
+            const stored = replaceWorkingGraph(content, 'import', label);
+            showInfoNotice('AI proposal applied to the working copy. Undo restores the previous graph; Save Graph publishes it.');
+            return { ok: true, stored: stored !== false, errors: [], warnings: validation.warnings };
+        },
+    };
+
+    useEffect(() => {
+        if (typeof window === 'undefined' || !persistenceEnabled) return undefined;
+        const host = window as any;
+        const bridge = host.nodelogicGraphEditorBridge && typeof host.nodelogicGraphEditorBridge === 'object'
+            ? host.nodelogicGraphEditorBridge
+            : (host.nodelogicGraphEditorBridge = { version: 1, editors: {} as Record<string, any>, activeEditorId: '' });
+        if (!bridge.editors || typeof bridge.editors !== 'object') bridge.editors = {};
+        const api = {
+            editorId,
+            host: isGutenbergHost ? 'gutenberg' : 'elementor',
+            getGraph: () => aiBridgeImplRef.current.getGraph(),
+            getPageElements: () => aiBridgeImplRef.current.getPageElements(),
+            getNodeCatalog: () => aiBridgeImplRef.current.getNodeCatalog(),
+            inspectGraph: (content: unknown) => aiBridgeImplRef.current.inspectGraph(content),
+            applyGraph: (content: unknown, options?: { label?: string }) => aiBridgeImplRef.current.applyGraph(content, options),
+        };
+        bridge.editors[editorId] = api;
+        bridge.activeEditorId = editorId;
+        try { window.dispatchEvent(new CustomEvent('nodelogic:graph-editor-ready', { detail: { editorId } })); } catch (error) { /* old browsers */ }
+        return () => {
+            if (bridge.editors[editorId] === api) {
+                delete bridge.editors[editorId];
+                if (bridge.activeEditorId === editorId) {
+                    bridge.activeEditorId = Object.keys(bridge.editors).pop() || '';
+                }
+                try { window.dispatchEvent(new CustomEvent('nodelogic:graph-editor-closed', { detail: { editorId } })); } catch (error) { /* old browsers */ }
+            }
+        };
+    }, [editorId, persistenceEnabled]);
+
     return (
 
         <div
@@ -12950,6 +13233,43 @@ const GraphEditor: React.FC<GraphEditorProps> = ({
                 </button>
                 {sidebarOpen && (
                     <div className="tree-container">
+                        {(() => {
+                            // Node title: rename the single selected node. The
+                            // title is only a label (canvas header, groups,
+                            // element lists); it never changes what the node does.
+                            const ids = Array.from(selectedIds).filter((id) => id !== 'main-block');
+                            if (ids.length !== 1) return null;
+                            const node = elements.find((item) => item.id === ids[0]);
+                            if (!node) return null;
+                            return (
+                                <div className="nl-node-title-editor" style={{ padding: '10px 14px 12px', borderBottom: '1px solid rgba(255,255,255,0.08)' }}>
+                                    <label htmlFor="nl-node-title-input" style={{ display: 'block', color: '#cfd8dc', fontSize: '12px', marginBottom: '6px' }}>
+                                        Node title <span style={{ color: '#64748b' }}>({node.type})</span>
+                                    </label>
+                                    <input
+                                        id="nl-node-title-input"
+                                        type="text"
+                                        className="input-control"
+                                        value={String(node.name ?? '')}
+                                        maxLength={120}
+                                        onFocus={(event) => { event.currentTarget.dataset.previousTitle = String(node.name ?? ''); }}
+                                        onChange={(event) => {
+                                            const value = event.target.value;
+                                            setElements((prev) => prev.map((item) => (item.id === node.id ? { ...item, name: value } : item)));
+                                        }}
+                                        onBlur={(event) => {
+                                            // An empty title would leave a blank node header: keep the previous one.
+                                            if (event.target.value.trim() === '') {
+                                                const previous = event.currentTarget.dataset.previousTitle || node.type;
+                                                setElements((prev) => prev.map((item) => (item.id === node.id ? { ...item, name: previous } : item)));
+                                            }
+                                        }}
+                                        onKeyDown={(event) => { if (event.key === 'Enter') (event.target as HTMLInputElement).blur(); }}
+                                        style={{ width: '100%', boxSizing: 'border-box' }}
+                                    />
+                                </div>
+                            );
+                        })()}
                         <div style={{ padding: '10px 14px 12px', borderBottom: '1px solid rgba(255,255,255,0.08)' }}>
                             <input
                                 type="text"
@@ -14089,7 +14409,23 @@ const GraphEditor: React.FC<GraphEditorProps> = ({
                                     e.stopPropagation();
                                 }}
                             >
-                                <div className="node-header">{el.name}</div>
+                                <div
+                                    className="node-header"
+                                    title="Double-click to rename"
+                                    onDoubleClick={(event) => {
+                                        // Rename: select only this node and focus the
+                                        // side panel's "Node title" field.
+                                        event.stopPropagation();
+                                        const ownerDocument = event.currentTarget.ownerDocument || document;
+                                        setSelectedIds(new Set([el.id]));
+                                        setSidebarOpen(true);
+                                        window.setTimeout(() => {
+                                            const field = ownerDocument.getElementById('nl-node-title-input') as HTMLInputElement | null;
+                                            field?.focus();
+                                            field?.select();
+                                        }, 50);
+                                    }}
+                                >{el.name}</div>
                                 {el.type === 'calculation' && calcSegments.length > 0 && (
                                     <svg
                                         className="calc-flow-overlay"

@@ -12,7 +12,8 @@ const { JSDOM } = require('jsdom');
 
 const ROOT = path.resolve(__dirname, '..');
 const FRONT = fs.readFileSync(path.join(ROOT, 'frontend.js'), 'utf8');
-const MAIN = fs.readFileSync(path.join(ROOT, 'nodelogic-graph-builder.php'), 'utf8');
+// The page config is added where the runtime is enqueued (frontend-assets.php).
+const MAIN = ['nodelogic-graph-builder.php', 'frontend-assets.php'].map((f) => fs.readFileSync(path.join(ROOT, f), 'utf8')).join('\n');
 let pass = 0;
 let fail = 0;
 const ok = (label, condition, detail = '') => { (condition ? pass++ : fail++); console.log(`${condition ? 'PASS' : 'FAIL'}  ${label}${condition ? '' : `  (${detail})`}`); };

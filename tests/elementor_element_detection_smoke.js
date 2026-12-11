@@ -84,5 +84,15 @@ check("PHP fallback is 'nodelogic_' . sanitize_key(id)", php.includes("return 'n
 const bundle = fs.readFileSync(path.join(ROOT, 'dist', 'build', 'elementor.js'), 'utf8');
 check('dist/build/elementor.js is rebuilt with the detection', bundle.includes('nodelogicElementorElements'));
 
+// Elementor (or another plugin) can load wp.data's core/block-editor store
+// inside the Elementor editor. The host must come from the mount, not from
+// that store: otherwise the editor reports "gutenberg" (AI assistant context)
+// and reads an empty Gutenberg block list instead of the Elementor widgets.
+const mount = fs.readFileSync(path.join(ROOT, 'src', 'elementor', 'elementor-editor.jsx'), 'utf8');
+check('Elementor mount passes editorHost="elementor"', /<GraphEditor[\s\S]*?editorHost="elementor"[\s\S]*?\/>/.test(mount));
+check('isGutenbergHost follows editorHost before guessing from wp.data', /const isGutenbergHost = editorHost\s*\?\s*editorHost === 'gutenberg'/.test(source));
+check("element detection skips the block-editor store when editorHost is 'elementor'", source.includes("const selectStore = editorHost === 'elementor' ? null : dataApi?.select?.('core/block-editor');"));
+check('dist/build/elementor.js is rebuilt with editorHost="elementor"', bundle.includes('editorHost:"elementor"'));
+
 console.log(`\n${pass} passed, ${fail} failed`);
 process.exit(fail > 0 ? 1 : 0);

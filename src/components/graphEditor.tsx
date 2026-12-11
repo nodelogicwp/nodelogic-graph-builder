@@ -1310,6 +1310,10 @@ interface GraphEditorProps {
     editingNodeId?: string;
     liveStateSync?: boolean;
     mainElementType?: 'range' | 'seekbar' | 'number' | 'checkbox' | 'info' | 'template' | 'logic';
+    // Which page builder mounted the editor. Elementor passes 'elementor':
+    // the editor must not guess from wp.data, because Elementor (or another
+    // plugin) can load the core/block-editor store inside the Elementor editor.
+    editorHost?: 'gutenberg' | 'elementor';
 }
 
 const INPUT_MAIN_TYPES = new Set<GraphEditorProps['mainElementType']>([
@@ -1437,6 +1441,7 @@ const GraphEditor: React.FC<GraphEditorProps> = ({
     editingNodeId = '',
     liveStateSync = true,
     mainElementType = 'info',
+    editorHost,
 }) => {
     // Pre-v2 storage keys: read once (as legacy recovery candidates), never written.
     const SAVE_KEY = `formulaEditor.save.${editorId}`;
@@ -1549,7 +1554,7 @@ const GraphEditor: React.FC<GraphEditorProps> = ({
 
         const wpAny = (window as any).wp;
         const dataApi = wpAny?.data;
-        const selectStore = dataApi?.select?.('core/block-editor');
+        const selectStore = editorHost === 'elementor' ? null : dataApi?.select?.('core/block-editor');
         if (!selectStore?.getBlocks || !dataApi?.subscribe) {
             // Elementor: the NodeLogic element widgets (elementor-elements.php)
             // are read from the Elementor document and mapped to the blocks
@@ -1835,9 +1840,11 @@ const GraphEditor: React.FC<GraphEditorProps> = ({
     // switch with only one working position -- confusing dead UI, not a
     // real choice. Every shared Element-ID control skips straight to manual
     // ID entry (no dropdown, no toggle) outside a real Gutenberg host.
-    const isGutenbergHost = typeof window !== 'undefined'
-        && typeof (window as any).wp?.data?.select === 'function'
-        && !!(window as any).wp.data.select('core/block-editor')?.getBlocks;
+    const isGutenbergHost = editorHost
+        ? editorHost === 'gutenberg'
+        : (typeof window !== 'undefined'
+            && typeof (window as any).wp?.data?.select === 'function'
+            && !!(window as any).wp.data.select('core/block-editor')?.getBlocks);
     const [connections, setConnectionsState] = useState<Connection[]>([]);
     const [groups, setGroupsState] = useState<GraphGroupLike[]>([]);
     const [connectionInProgress, setConnectionInProgress] = useState<{
@@ -12901,10 +12908,20 @@ const GraphEditor: React.FC<GraphEditorProps> = ({
         inspectGraph: (content: any) => {
             const result: Record<string, any> = {};
             const list = Array.isArray(content?.elements) ? content.elements : [];
-            list.slice(0, 2000).forEach((raw: any) => {
-                if (!raw || typeof raw.id !== 'string' || typeof raw.type !== 'string') return;
-                const element = { x: 0, y: 0, name: '', ...raw, data: (raw.data && typeof raw.data === 'object') ? raw.data : {} } as CanvasElement;
-                result[raw.id] = { type: raw.type, ...aiBridgeImplRef.current.describeElement(element) };
+            const proposalConnections = (Array.isArray(content?.connections) ? content.connections : [])
+                .filter((c: any) => c && typeof c.fromId === 'string' && typeof c.toId === 'string') as Connection[];
+            let typed = list.slice(0, 2000)
+                .filter((raw: any) => raw && typeof raw.id === 'string' && typeof raw.type === 'string')
+                .map((raw: any) => ({ x: 0, y: 0, name: '', ...raw, data: (raw.data && typeof raw.data === 'object' && !Array.isArray(raw.data)) ? raw.data : {} } as CanvasElement));
+            // Output pin types come from valueType, which the editor computes only
+            // for nodes on the canvas. Compute it for the proposal too (a few
+            // passes so types flow along wires), or String Constant / Number To
+            // String look like numbers and every "text + zł" wire is rejected.
+            for (let pass = 0; pass < 3; pass += 1) {
+                try { typed = updateElementValueTypes(typed, proposalConnections); } catch (error) { break; }
+            }
+            typed.forEach((element) => {
+                result[element.id] = { type: element.type, ...aiBridgeImplRef.current.describeElement(element) };
             });
             return result;
         },

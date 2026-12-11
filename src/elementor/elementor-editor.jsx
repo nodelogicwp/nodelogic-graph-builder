@@ -34,6 +34,7 @@ export function mountElementorLogicEditor(
             liveStateSync={false}
             showTemplateTools={true}
             mainElementType="logic"
+            editorHost="elementor"
             onStateChange={onStateChange}
             onPublish={onPublish}
             onCompile={onCompile}

@@ -199,6 +199,11 @@ add_action('elementor/init', function () {
 
                 $graph_state = $settings['graph_state'] ?? '{}';
 
+                // The runtime loads only where NodeLogic renders (no-op in the editor).
+                if (function_exists('nodelogic_graph_builder_enqueue_frontend')) {
+                    nodelogic_graph_builder_enqueue_frontend();
+                }
+
                 if (\Elementor\Plugin::$instance->editor->is_edit_mode()) {
                     ?>
                     <div class="nodelogic-logic-elementor-ui">

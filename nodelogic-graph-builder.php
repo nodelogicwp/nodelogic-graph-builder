@@ -1,9 +1,9 @@
 <?php
 /**
- * Plugin Name: NodeLogic Graph Builder
+ * Plugin Name: NodeLogic Graph Builder – Calculator & Conditional Logic
  * Description: Visual no-code calculator and workflow builder for Gutenberg blocks with conditional logic, dynamic content, and reusable presets.
  * Plugin URI: https://nodelogicwp.com
- * Version: 1.7.0
+ * Version: 1.7.1
  * Author: Volodymyr Diadiunov
  * Author URI: https://nodelogicwp.com
  * License: GPL-2.0-or-later
@@ -18,7 +18,7 @@ if (!defined('ABSPATH')) {
 }
 
 if (!defined('NODELOGIC_VERSION')) {
-    define('NODELOGIC_VERSION', '1.7.0');
+    define('NODELOGIC_VERSION', '1.7.1');
 }
 
 /**
@@ -534,44 +534,17 @@ add_action('enqueue_block_assets', function () {
     
 });
 
-// FRONTEND — działa tylko na stronie, NIE w Elementorze
+// FRONTEND runtime (frontend.js): registered on init and enqueued only while
+// a NodeLogic block or widget renders - see frontend-assets.php. Never in the
+// Elementor editor.
+require_once __DIR__ . '/frontend-assets.php';
+
+// FRONTEND styles — działa tylko na stronie, NIE w Elementorze
 add_action('wp_enqueue_scripts', function () {
 
-    // Elementor is an optional integration — this plugin is Gutenberg-first.
-    // Guard the class reference so the site frontend does not fatal when
-    // Elementor is inactive. is_edit_mode() is only ever true in the Elementor
-    // editor, so "Elementor missing" always means "not the editor".
-    if (
-        class_exists('\Elementor\Plugin')
-        && isset(\Elementor\Plugin::$instance->editor)
-        && \Elementor\Plugin::$instance->editor
-        && \Elementor\Plugin::$instance->editor->is_edit_mode()
-    ) {
+    if (nodelogic_graph_builder_in_elementor_editor()) {
         return; // nie ładujemy runtime w edytorze
     }
-
-    wp_enqueue_script(
-        'nodelogic-frontend',
-        plugins_url('frontend.js', __FILE__),
-        [],
-        filemtime(__DIR__ . '/frontend.js'),
-        true
-    );
-    // Debug nodes show their output only to people who can edit content
-    // (unless a node is set to "Everyone"). A page cached for visitors
-    // carries false -- the safe direction.
-    wp_add_inline_script(
-        'nodelogic-frontend',
-        'window.nodelogicFrontendConfig = ' . wp_json_encode([
-            'logicEndpoint' => rest_url('nodelogic/v1/logic'),
-            // Logged-in users only: lets the REST request run as that user,
-            // so previews and unpublished pages (which need read permission)
-            // load their graph. Visitors (cacheable pages) get no nonce.
-            'restNonce' => is_user_logged_in() ? wp_create_nonce('wp_rest') : '',
-        ]) . ';' .
-        'window.nodelogicFrontendDebug = ' . wp_json_encode(['canDebug' => is_user_logged_in() && current_user_can('edit_posts')]) . ';',
-        'before'
-    );
 
     wp_enqueue_style(
         'nodelogic-frontend-style',

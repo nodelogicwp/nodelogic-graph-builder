@@ -362,6 +362,11 @@ if (class_exists('\Elementor\Widget_Base') && !class_exists('NodeLogic_Elementor
         protected function render()
         {
             $config = $this->nodelogic_config();
+            // The runtime loads only where NodeLogic renders (no-op in the
+            // editor). Array List skips render_block(), so not left to it.
+            if (function_exists('nodelogic_graph_builder_enqueue_frontend')) {
+                nodelogic_graph_builder_enqueue_frontend();
+            }
             $attributes = nodelogic_elementor_settings_to_attributes(
                 (array) $this->get_settings_for_display(),
                 nodelogic_elementor_block_attributes($config['block']),

@@ -305,6 +305,7 @@ export default function LogicEdit({ attributes = {}, setAttributes, clientId }) 
                         liveStateSync={false}
                         showTemplateTools={true}
                         mainElementType="logic"
+                        editorHost="gutenberg"
                         onPublish={handlePublish}
                         onCompile={handleCompile}
                         onHistoryLimitChange={handleHistoryLimitChange}
